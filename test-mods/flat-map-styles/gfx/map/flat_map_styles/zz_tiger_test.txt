@@ -1,0 +1,11 @@
+﻿# OK: the undocumented requires_newsletter, as in vanilla 1.21's newsletter style
+zz_flat_map_ok = {
+	texture = "titus_flatmap_newsletter.dds"
+	requires_newsletter = yes
+}
+
+# Mistake: requires_newsletter that isn't a bool
+zz_flat_map_bad = {
+	texture = "titus_flatmap_newsletter.dds"
+	requires_newsletter = sometimes
+}

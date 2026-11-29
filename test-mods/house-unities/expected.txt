@@ -1,0 +1,4 @@
+warning missing-file common/house_unities/zz_tiger_test.txt:12:10: file gfx/interface/icons/currencies/house_unity/zz_no_such_icon.dds does not exist
+warning missing-file common/house_unities/zz_tiger_test.txt:12:10: file gfx/interface/illustrations/decisions/fp3/zz_no_such_icon.dds does not exist
+warning missing-file common/house_unities/zz_tiger_test.txt:12:10: file gfx/interface/progressbars/house_unity/zz_no_such_icon.dds does not exist
+warning missing-file common/house_unities/zz_tiger_test.txt:20:10: file gfx/interface/icons/flat_icons/zz_no_such_icon.dds does not exist

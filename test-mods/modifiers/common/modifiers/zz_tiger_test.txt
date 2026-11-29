@@ -1,0 +1,22 @@
+﻿# valid: show_base_value in a scale block
+zz_tiger_test_modifier = {
+	scale = {
+		value = 1
+		show_base_value = no
+	}
+	monthly_prestige = 1
+}
+
+# deliberate mistake: show_base_value isn't a bool
+zz_tiger_test_modifier_2 = {
+	scale = {
+		value = 1
+		show_base_value = maybe
+	}
+	monthly_prestige = 1
+}
+
+# A modifier that the 1.21 patch notes say was removed; the game still accepts it
+zz_tiger_test_discovery = {
+	scheme_discovery_chance_mult = 0.5
+}

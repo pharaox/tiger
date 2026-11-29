@@ -1,0 +1,2 @@
+error validation common/court_positions/types/zz_tiger_test.txt:3:21: expected exactly 1 of parameter, not_parameter
+warning missing-localization common/court_positions/types/zz_tiger_test.txt:2:1: missing english localization key zz_court_position_desc

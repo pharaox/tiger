@@ -1,0 +1,46 @@
+﻿# OK: a regular district with its own buildings
+zz_district_ok = {
+	primary_building = zz_building_ok
+	buildings = { zz_building_line }
+	unlocked_by = guild_district
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/gdp_artisans_street_asia_crowd.dds"
+	}
+}
+
+# Mistakes: no loc, an unknown type, no primary building, a rebuild trigger and cost outside a
+# great district, a background without a reference, and an asset with a domicile building
+zz_district_bad = {
+	type = zz_bogus
+	can_rebuild = { always = yes }
+	rebuild_cost = { gold = 10 }
+	background = { trigger = { always = yes } }
+	asset = {
+		type = pdxmesh
+		name = "western_walls_00_mesh"
+		domicile_building = estate_main_01
+	}
+}
+
+# Mistakes: vanilla's primary building of guild_district, which is also listed here, a building
+# listed twice, an upgrade listed, and an unknown unlocking district
+zz_district_lists = {
+	primary_building = pb_guild_01
+	buildings = { pb_guild_01 zz_building_line zz_building_line pb_guild_02 }
+	unlocked_by = zz_no_such_district
+}
+
+# Mistake: zz_building_line is also in the regular zz_district_ok
+zz_district_special = {
+	type = special
+	primary_building = zz_building_special
+	buildings = { zz_building_line }
+}
+
+# OK: a great district with a rebuild cost
+zz_district_great = {
+	type = great_district
+	primary_building = zz_building_great
+	can_rebuild = { always = yes }
+	rebuild_cost = { gold = 10 }
+}

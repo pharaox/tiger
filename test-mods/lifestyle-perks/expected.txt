@@ -1,0 +1,4 @@
+error validation common/lifestyle_perks/zz_tiger_test.txt:5:31: expected exactly 1 of parameter, not_parameter
+warning missing-file common/lifestyle_perks/zz_tiger_test.txt:2:1: file gfx/interface/icons/lifestyles_perks/zz_perk.dds does not exist
+warning missing-file common/lifestyle_perks/zz_tiger_test.txt:4:9: file gfx/interface/icons/lifestyle_tree_backgrounds/diplomat.dds does not exist
+warning missing-localization common/lifestyle_perks/zz_tiger_test.txt:4:9: missing english localization key diplomat_name

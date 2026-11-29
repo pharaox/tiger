@@ -1,0 +1,37 @@
+﻿# valid: a set for specific roads, with entry level blocks and every tier block
+zz_tiger_test_road_modifiers = {
+	type = { zz_tiger_test_road }
+	province_modifier = { monthly_commerce_tax = 0.1 }
+	tier_0 = {
+		modifier = { road_construction_speed = 0.1 }
+		province_modifier = { monthly_commerce_tax = 0.1 }
+		trade_route_modifier = { trade_route_length_mult = 0.05 }
+		travel_modifier = { travel_speed_mult = 0.05 }
+		character_modifier = { movement_speed = 0.1 }
+	}
+	tier_5 = {
+		# deliberate mistakes: only movement_speed has an effect here, a province modifier, and an
+		# unknown modifier (each reported once)
+		character_modifier = {
+			monthly_prestige = 1
+			monthly_commerce_tax = 0.1
+			zz_no_such_modifier = 1
+		}
+	}
+	# deliberate mistake: travel_modifier is per tier only
+	travel_modifier = { travel_speed_mult = 0.05 }
+	# deliberate mistake: there is no tier 6
+	tier_6 = { }
+}
+
+# deliberate mistakes: an unknown road, a road another set claims, a sea road, and a road listed
+# twice. The descriptor replaces vanilla's sets, so road_modifiers_default is missing (reported at
+# zz_tiger_test_road_modifiers).
+zz_tiger_test_road_modifiers_2 = {
+	type = { zz_no_such_road zz_tiger_test_road zz_tiger_test_sea_road zz_tiger_test_road_2 zz_tiger_test_road_2 }
+}
+
+# deliberate mistake: no roads in `type`
+zz_tiger_test_road_modifiers_3 = {
+	tier_1 = { province_modifier = { monthly_commerce_tax = 0.1 } }
+}

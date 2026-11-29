@@ -1,0 +1,5 @@
+error choice common/confederation_types/zz_tiger_test.txt:38:23: expected one of character, house, title
+error validation common/confederation_types/zz_tiger_test.txt:11:3: `leading_house_head = ` is only for house based confederations
+error validation common/confederation_types/zz_tiger_test.txt:32:3: `member_title_holder = ` is only for title based confederations
+error validation common/confederation_types/zz_tiger_test.txt:43:2: `house_based_confederation` has been replaced by confederation_base
+warning field-missing common/confederation_types/zz_tiger_test.txt:37:21: required field `diplomatic_icon_frame_index` missing

@@ -1,0 +1,19 @@
+﻿# OK: the undocumented accessory variation colors, as vanilla 1.21 has them
+zz_bm_portrait_ok = {
+	type = male
+	override = {
+		accessory_variation_override = {
+			colors = { { 0.500000 0.129400 0.129400 1.000000 } { 0.000000 0.000000 0.000000 0.000000 } }
+		}
+	}
+}
+
+# Mistake: a color with three values
+zz_bm_portrait_bad = {
+	type = male
+	override = {
+		accessory_variation_override = {
+			colors = { { 0.5 0.5 0.5 } }
+		}
+	}
+}

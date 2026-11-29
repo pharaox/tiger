@@ -1,0 +1,10 @@
+error choice common/governments/zz_tiger_test.txt:16:42: expected one of piety, prestige, renown, gold, influence, herd, treasury, merit, barter_goods
+error field-missing common/governments/zz_tiger_test.txt:3:1: administrative governments need `title_maa_setup`
+error validation common/governments/zz_tiger_test.txt:10:2: `administrative_title_maa_setup` has been replaced by title_maa_setup
+error validation common/governments/zz_tiger_test.txt:27:20: `main_tier_and_top_liege` is only for administrative governments
+error validation common/governments/zz_tiger_test.txt:6:3: `affected_by_development` has been replaced by affected_by_prosperity
+warning field-missing common/governments/zz_tiger_test.txt:22:1: governments with `noble_families` should have `house_power`
+warning missing-localization common/governments/zz_tiger_test.txt:14:10: missing english localization key zz_house_power_desc
+warning missing-localization common/governments/zz_tiger_test.txt:3:1: missing english localization key zz_government_adjective
+warning missing-localization common/governments/zz_tiger_test.txt:3:1: missing english localization key zz_government_desc
+warning missing-localization common/governments/zz_tiger_test.txt:3:1: missing english localization key zz_government_realm

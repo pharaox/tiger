@@ -1,0 +1,15 @@
+﻿# Mistakes: c_roma twice, and k_france is not a county
+zz_good_ok = {
+	counties = {
+		c_roma
+		c_roma
+		k_france
+	}
+}
+
+# Mistake: not a trade good type
+zz_no_such_good = {
+	counties = {
+		c_roma
+	}
+}

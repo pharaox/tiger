@@ -1,0 +1,11 @@
+﻿# OK: the undocumented control_value, which vanilla 1.21 sets in most types
+zz_maa_ok = {
+	type = skirmishers
+	control_value = 2
+}
+
+# Mistake: a control_value that isn't a number
+zz_maa_bad = {
+	type = skirmishers
+	control_value = high
+}

@@ -1,0 +1,2 @@
+error validation gfx/portraits/accessories/zz_tiger_test.txt:11:30: missing closing parenthesis
+warning missing-item gfx/portraits/accessories/zz_tiger_test.txt:9:34: accessory tag zz_no_such_tag not defined in gfx/portraits/accessories/

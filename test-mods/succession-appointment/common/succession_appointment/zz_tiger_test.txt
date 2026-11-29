@@ -1,0 +1,5 @@
+﻿# Mistake: removed in 1.21
+zz_appointment = {
+	limit_to_de_jure = no
+	keep_top_tier_titles_together = yes
+}

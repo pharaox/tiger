@@ -1,0 +1,24 @@
+﻿# valid: the documented bool form of requires_approve, with ai_approval
+zz_tiger_test_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	requires_approve = yes
+	ai_approval = { value = 1 }
+	effect = { add_prestige = 1 }
+	ai_check_interval = 0
+}
+
+# deliberate mistake: requires_approve without ai_approval
+zz_tiger_test_decision_2 = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	requires_approve = { always = yes }
+	effect = { add_prestige = 1 }
+	ai_check_interval = 0
+}
+
+# deliberate mistake: ai_approval without requires_approve
+zz_tiger_test_decision_3 = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	ai_approval = { value = 1 }
+	effect = { add_prestige = 1 }
+	ai_check_interval = 0
+}

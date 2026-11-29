@@ -1,0 +1,5 @@
+﻿# Mistake: is_beneficiary_relationship is only for tributaries
+zz_tiger_test_group = {
+	is_tributary = no
+	is_beneficiary_relationship = yes
+}

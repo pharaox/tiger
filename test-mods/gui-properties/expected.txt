@@ -1,0 +1,2 @@
+error structure gui/zz_tiger_test.gui:16:25: expected block, found value
+error structure gui/zz_tiger_test.gui:17:17: expected block, found value

@@ -1,0 +1,36 @@
+﻿# valid: the fields vanilla uses
+zz_tiger_test_spline_style = {
+	id = 20
+	terrain_types = { wetlands }
+	spline = {
+		uv_scale = 0.015625
+		width = 2
+		uv_rounding = no
+		smooth_iterations = 0
+		tesselation_max_distance = .25
+	}
+	effect = {
+		effectname = "SingleTexturePass"
+		shaderfile = "gfx/FX/spline_network_shaders/road_mulpass.shader"
+		texture_set = {
+			name = ""
+			texture = { file = "gfx/map/spline_network/road_dirt_diffuse.dds" }
+			texture = { file = "gfx/map/spline_network/road_dirt_normal.dds" srgb = no }
+		}
+	}
+	connections = none
+	max_connection_angle = 180
+}
+
+zz_tiger_test_spline_style_bad = {
+	id = 21
+	# deliberate mistakes: an unknown terrain, a terrain listed twice, and terrains that other
+	# styles map (vanilla's and the one above)
+	terrain_types = { zz_no_such_terrain plains plains desert wetlands }
+	effect = {
+		texture_set = {
+			# deliberate mistake: a missing file
+			texture = { file = "gfx/map/spline_network/zz_no_such_texture.dds" }
+		}
+	}
+}

@@ -1,0 +1,21 @@
+﻿# valid: every documented field
+zz_tiger_test_aspiration = {
+	show_in_main_hud = yes
+	is_default = no
+	is_shown = { always = yes }
+	level = {
+		confederation_leader_modifier = { monthly_prestige = 1 }
+		confederation_member_modifier = { monthly_prestige = 1 }
+		ai_score = { value = 10 }
+		parameters = { zz_tiger_test_parameter }
+		can_request_great_project_contributions_from_allies = yes
+	}
+	illustration = "gfx/interface/_debug/placeholder.dds"
+	cooldown = { years = 5 }
+	on_changed = { scope:confederation = { save_scope_as = zz_changed } }
+}
+
+# deliberate mistakes: no level and no illustration
+zz_tiger_test_empty = {
+	cooldown = { days = 7 }
+}

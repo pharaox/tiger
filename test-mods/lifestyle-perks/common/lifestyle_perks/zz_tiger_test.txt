@@ -1,0 +1,10 @@
+﻿# Mistake: both parameter and not_parameter
+zz_perk = {
+	lifestyle = diplomacy_lifestyle
+	tree = diplomat
+	culture_character_modifier = {
+		parameter = can_castrate_prisoners
+		not_parameter = can_castrate_prisoners
+		monthly_prestige = 1
+	}
+}

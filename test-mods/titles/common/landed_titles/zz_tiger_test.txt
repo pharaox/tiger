@@ -1,0 +1,61 @@
+﻿# OK: counties without baronies that are landless through their title type, by prefix
+c_nf_zz_family = {
+	color = { 1 1 1 }
+	capital = c_tigre
+}
+c_zztest_family = {
+	color = { 1 1 1 }
+	capital = c_tigre
+}
+
+# Mistake: a county without baronies that isn't landless
+c_zz_empty = {
+	color = { 1 1 1 }
+}
+
+# Mistake: an explicit type that the key's prefix contradicts
+c_nf_zz_mismatch = {
+	type = title_type_merchant_family
+	color = { 1 1 1 }
+	capital = c_tigre
+}
+
+# Mistakes: an unknown title type, a market capital outside a duchy, and a landless title
+# without a capital
+c_zz_bad_type = {
+	type = zz_no_such_type
+	market_capital = b_aksum
+	landless = yes
+	color = { 1 1 1 }
+}
+
+# Mistake: a market capital that isn't a barony
+d_zz_duchy = {
+	color = { 1 1 1 }
+	market_capital = c_tigre
+}
+
+# Mistake: a market capital outside the duchy's de jure land
+d_zz_duchy_2 = {
+	color = { 1 1 1 }
+	market_capital = b_aksum
+}
+
+# OK: a house title (a noble family, by prefix) without `_adj` loc, for which the game uses the name
+c_nf_zz_no_adj = {
+	color = { 1 1 1 }
+	capital = c_tigre
+}
+
+# Mistake: a property before `type`, which the title type's properties override
+c_nf_zz_property_first = {
+	definite_form = no
+	type = title_type_noble_family
+	color = { 1 1 1 }
+	capital = c_tigre
+}
+
+# Mistake: a title that isn't a house title, without `_adj` loc
+d_zz_no_adj = {
+	color = { 1 1 1 }
+}

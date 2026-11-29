@@ -1,0 +1,7 @@
+﻿# Mistakes: unknown keys in the trade prefixes and triggers
+zz_tiger_test_trade_trigger = {
+	exists = toll_level:zz_no_such_level
+	exists = trade_good_type:zz_no_such_good
+	exists = trade_good_category:zz_no_such_category
+	is_trade_monopoly_for_trade_good_category = zz_no_such_category
+}

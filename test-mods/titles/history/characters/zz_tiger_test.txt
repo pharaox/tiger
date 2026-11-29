@@ -1,0 +1,54 @@
+﻿zz_tiger_test_char = {
+	name = "Godric"
+	culture = anglo_saxon
+	faith = catholic
+	1100.1.1 = { birth = yes }
+	# OK: a betrothal to another man, which works in 1.21
+	# Mistakes: an unknown character, and two betrothals in one entry
+	1110.1.1 = { create_betrothal = anglo_saxon_finchale_1 }
+	1111.1.1 = { break_betrothal = zz_no_such_char }
+	1112.1.1 = {
+		create_betrothal = zz_tiger_test_woman
+		create_betrothal_matrilineal = zz_tiger_test_woman_2
+	}
+	1180.1.1 = { death = yes }
+}
+
+zz_tiger_test_woman = {
+	name = "Edith"
+	female = yes
+	culture = anglo_saxon
+	faith = catholic
+	1100.1.1 = { birth = yes }
+	1180.1.1 = { death = yes }
+}
+
+zz_tiger_test_woman_2 = {
+	name = "Edith"
+	female = yes
+	culture = anglo_saxon
+	faith = catholic
+	1100.1.1 = { birth = yes }
+	1180.1.1 = { death = yes }
+}
+
+zz_tiger_test_portrait = {
+	name = "Hu"
+	culture = french
+	faith = catholic
+	1040.1.1 = { birth = yes }
+	# OK: the undocumented accessory variation colors, as in vanilla 1.21's han.txt
+	portrait_override = {
+		accessory_variation_override = {
+			colors = { { 0.500000 0.129400 0.129400 1.000000 } }
+		}
+	}
+	# Mistake: a color with three values
+	1060.1.1 = {
+		portrait_override = {
+			accessory_variation_override = {
+				colors = { { 0.5 0.5 0.5 } }
+			}
+		}
+	}
+}

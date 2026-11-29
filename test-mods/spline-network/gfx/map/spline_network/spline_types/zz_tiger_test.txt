@@ -1,0 +1,15 @@
+﻿# valid: the fields vanilla uses
+zz_tiger_test_spline_type = {
+	id = 20
+	default_style = 0
+	color = { 0.75 0.75 0 }
+	merge_with_types = { 0 1 }
+	anchor_sparsity = 1
+	anchor_type = 0
+}
+
+zz_tiger_test_spline_type_bad = {
+	id = 21
+	# deliberate mistake: types are given by id
+	merge_with_types = { dirtroad }
+}

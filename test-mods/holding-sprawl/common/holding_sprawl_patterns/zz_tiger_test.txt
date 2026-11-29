@@ -1,0 +1,6 @@
+﻿zz_tiger_test_pattern = {
+	# valid: two coordinates and an angle, with 6 decimals as in vanilla
+	node = { 3.635730 1.670010 2.751386 }
+	# deliberate mistake: only two numbers
+	node = { 1.0 2.0 }
+}

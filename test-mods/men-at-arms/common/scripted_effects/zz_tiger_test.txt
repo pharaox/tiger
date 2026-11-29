@@ -1,0 +1,10 @@
+﻿# OK: a men-at-arms scope in spawn_army
+zz_tiger_test_spawn_effect = {
+	spawn_army = {
+		location = capital_province
+		men_at_arms = {
+			type = men_at_arms:light_footmen
+			stacks = 1
+		}
+	}
+}

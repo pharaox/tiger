@@ -1,0 +1,26 @@
+﻿# OK: the undocumented trade category and hook
+zz_scheme_ok = {
+	category = trade
+	on_push_for_advantages = {
+		scheme_owner = { add_prestige = 1 }
+	}
+}
+
+# Mistake: an unknown category
+zz_scheme_bad = {
+	category = zz_bogus
+}
+
+# OK: no success_desc for a scheme that targets nothing, as in vanilla 1.21's trader schemes
+zz_scheme_nothing = {
+	target_type = nothing
+	desc = zz_scheme_nothing_desc
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+}
+
+# Mistake: no success_desc for a scheme with a target
+zz_scheme_target = {
+	target_type = character
+	desc = zz_scheme_target_desc
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+}

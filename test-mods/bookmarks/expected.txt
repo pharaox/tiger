@@ -1,0 +1,16 @@
+error choice common/bookmarks/bookmarks/zz_tiger_test.txt:69:27: expected one of default, landless_adventurer, merchant, noble_family, none
+error validation common/bookmark_portraits/zz_tiger_test.txt:16:15: expected 4 numbers
+fatal crash common/bookmarks/bookmarks/zz_tiger_test.txt:57:11: bookmark portrait for zz_bm_existing not found in common/bookmark_portraits
+untidy deprecated history/characters/zz_tiger_test.txt:5:2: should use `faith` instead of `religion`
+warning bookmarks common/bookmarks/bookmarks/zz_tiger_test.txt:48:14: rite is carolingian_christianity in bookmark but roman_rite in character history at 1066.9.15
+    history/faiths/00_christianity.txt:80:21 (history)
+    common/bookmarks/bookmarks/zz_tiger_test.txt:46:11 (character)
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:1:1: file gfx/interface/bookmarks/start_buttons/zz_bm_test.dds does not exist
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:1:1: file gfx/interface/bookmarks/zz_bm_test.dds does not exist
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:1:1: file gfx/interface/icons/bookmark_buttons/zz_bm_test.dds does not exist
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:22:11: file gfx/interface/bookmarks/zz_bm_test_zz_bm_adventurer.dds does not exist
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:35:11: file gfx/interface/bookmarks/zz_bm_test_zz_bm_portrait_ok.dds does not exist
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:46:11: file gfx/interface/bookmarks/zz_bm_test_zz_bm_portrait_bad.dds does not exist
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:57:11: file gfx/interface/bookmarks/zz_bm_test_zz_bm_existing.dds does not exist
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:68:11: file gfx/interface/bookmarks/zz_bm_test_zz_bm_bogus.dds does not exist
+warning missing-file common/bookmarks/bookmarks/zz_tiger_test.txt:9:11: file gfx/interface/bookmarks/zz_bm_test_zz_bm_merchant.dds does not exist

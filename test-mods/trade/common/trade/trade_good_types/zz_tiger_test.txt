@@ -1,0 +1,10 @@
+﻿zz_good_ok = {
+	base_price = 0.05
+	origin = { 100 200 }
+	is_basic = yes
+}
+
+# Mistakes: no loc, no base_price, origin with 3 numbers
+zz_good_bad = {
+	origin = { 1 2 3 }
+}

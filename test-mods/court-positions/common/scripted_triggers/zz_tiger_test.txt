@@ -1,0 +1,7 @@
+﻿# OK: a court position type scope in aptitude
+zz_tiger_test_aptitude_trigger = {
+	aptitude = {
+		court_position = court_position_type:court_physician_court_position
+		value >= 1
+	}
+}

@@ -1,0 +1,62 @@
+﻿zz_caravan = {
+	# deliberate mistake: an unknown spline type
+	valid_spline_types = { "dirtroad" "zz_no_such_spline_type" }
+	speed = 0.5
+	min_caravan_distance = 10.0
+	max_count = 5
+	max_path_length = 4
+	possible = {
+		is_ruler = yes
+	}
+	tags = {
+		zz_tag = {
+			trigger = {
+				is_ai = yes
+			}
+		}
+	}
+	route_entities = {
+		# Mistake: count with path_offset
+		lead = {
+			tags = { zz_tag }
+			entity = "gdp_chinese_merchant_cart_01_entity"
+			position = 0
+			entity_length = 0.7
+			path_offset = 0
+			count = {
+				integer_range = { min = 1 max = 2 }
+			}
+		}
+		# Mistakes: an undefined tag, an unknown entity, a negative position, a zero length,
+		# and no path_offset although lead has one
+		second = {
+			tags = { zz_no_such_tag }
+			entity = "zz_no_such_entity"
+			position = -1
+			entity_length = 0
+		}
+		# Mistakes: no entity and no entity_length, and a negative scale
+		third = {
+			position = 2
+			path_offset = -7
+			scale = -1
+		}
+		# Mistake: no position
+		fourth = {
+			entity = "gdp_chinese_merchant_cart_01_entity"
+			entity_length = 0.7
+			path_offset = 1
+		}
+	}
+}
+
+# Mistake: no route entities
+zz_caravan_empty = {
+	route_entities = {
+	}
+}
+
+# Mistake: no route_entities
+zz_caravan_none = {
+	speed = 0.5
+}

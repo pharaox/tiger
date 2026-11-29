@@ -1,0 +1,78 @@
+﻿zz_bm_test = {
+	start_date = 1066.9.15
+	is_playable = yes
+	group = bm_group_1066
+
+	# OK: a designed merchant (undocumented, as in the vanilla merchant bookmark), with no
+	# bookmark portrait
+	character = {
+		name = "zz_bm_merchant"
+		character_design_type = merchant
+		title = k_transoxiana
+		dynasty = new_merchant_dynasty
+		dynasty_splendor_level = 1
+		government = merchant_government
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		religion = "BOOKMARK_CHARACTER_ANY_FAITH"
+		position = { 880 170 }
+	}
+
+	# OK: a designed adventurer, with no bookmark portrait
+	character = {
+		name = "zz_bm_adventurer"
+		character_design_type = landless_adventurer
+		title = k_france
+		dynasty = new_adventurer_dynasty
+		dynasty_splendor_level = 1
+		government = landless_adventurer_government
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		religion = "BOOKMARK_CHARACTER_ANY_FAITH"
+		position = { 600 455 }
+	}
+
+	# OK: the rite of a character whose history gives the faith with `religion`
+	character = {
+		name = "zz_bm_portrait_ok"
+		history_id = zz_bm_history
+		religion = roman_rite
+		title = k_france
+		government = feudal_government
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		position = { 600 455 }
+	}
+
+	# Mistake: a rite that isn't the main rite of the character's faith
+	character = {
+		name = "zz_bm_portrait_bad"
+		history_id = zz_bm_history
+		religion = carolingian_christianity
+		title = k_france
+		government = feudal_government
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		position = { 600 455 }
+	}
+
+	# Mistakes: an existing character without a bookmark portrait, and an unknown design type
+	character = {
+		name = "zz_bm_existing"
+		character_design_type = none
+		title = k_france
+		dynasty = new_adventurer_dynasty
+		dynasty_splendor_level = 1
+		government = feudal_government
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		religion = "BOOKMARK_CHARACTER_ANY_FAITH"
+		position = { 600 455 }
+	}
+	character = {
+		name = "zz_bm_bogus"
+		character_design_type = zz_bogus
+		title = k_france
+		dynasty = new_adventurer_dynasty
+		dynasty_splendor_level = 1
+		government = feudal_government
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		religion = "BOOKMARK_CHARACTER_ANY_FAITH"
+		position = { 600 455 }
+	}
+}

@@ -1,0 +1,2 @@
+error validation common/modifiers/zz_tiger_test.txt:14:21: expected yes or no
+untidy unneeded common/modifiers/zz_tiger_test.txt:21:2: scheme_discovery_chance_mult may have no effect

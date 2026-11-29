@@ -1,0 +1,4 @@
+﻿l_english:
+ zz_data_binding_ok: "[ZzSecondName( GetPlayer, GetPlayer )]"
+ # Mistake: one argument for two parameters
+ zz_data_binding_bad: "[ZzSecondName( GetPlayer )]"

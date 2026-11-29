@@ -1,0 +1,29 @@
+﻿# The descriptor replaces vanilla's graphics, so `default` is missing (reported at zz_graphics_ok)
+zz_graphics_ok = {
+	trade_good_type = zz_good_ok
+	minimum_produced = minimum_produced_default
+	asset = "building_resource_fruit_mesh"
+	graphical_culture = {
+		mena_building_gfx
+	}
+}
+
+# Mistakes: an unknown trade good type, mesh and building gfx
+zz_graphics_bad = {
+	trade_good_type = zz_no_such_good
+	asset = "zz_no_such_mesh"
+	graphical_culture = {
+		zz_no_such_gfx
+	}
+}
+
+# Mistakes: no trade_good_type and no asset
+zz_graphics_empty = {
+}
+
+# Mistake: a script value with logic, which the game rejects (it takes a number or a named value)
+zz_graphics_dynamic = {
+	trade_good_type = zz_good_ok
+	minimum_produced = { value = 100 add = 10 }
+	asset = "building_resource_fruit_mesh"
+}

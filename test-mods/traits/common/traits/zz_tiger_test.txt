@@ -1,0 +1,15 @@
+﻿# Mistakes: both parameter and not_parameter, and neither
+zz_trait = {
+	culture_modifier = {
+		parameter = can_castrate_prisoners
+		not_parameter = can_castrate_prisoners
+		monthly_prestige = 1
+	}
+	rite_modifier = {
+		monthly_piety = 1
+	}
+	culture_modifier = {
+		not_parameter = can_castrate_prisoners
+		monthly_prestige = 1
+	}
+}

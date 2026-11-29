@@ -1,0 +1,38 @@
+﻿# valid
+zz_tiger_test_road = {
+	tier = 5
+	spline_asset_id = 0
+	provinces = { 2092 2097 }
+}
+
+zz_tiger_test_sea_road = {
+	tier = 1
+	spline_asset_id = 1
+	provinces = { 2092 2097 }
+}
+
+zz_tiger_test_road_2 = {
+	tier = 0
+	provinces = { 2092 2683 2088 }
+}
+
+# deliberate mistakes: a tier above 5, an asset id other than 0 or 1, one province
+zz_tiger_test_bad_road = {
+	tier = 6
+	spline_asset_id = 2
+	provinces = { 2092 }
+}
+
+# deliberate mistakes: a province listed twice, and no provinces in the next road
+zz_tiger_test_loop_road = {
+	provinces = { 2092 2097 2092 }
+}
+
+zz_tiger_test_empty_road = {
+	tier = 1
+}
+
+# deliberate mistake: Eschweiler is no market capital
+zz_tiger_test_short_road = {
+	provinces = { 2092 2683 }
+}

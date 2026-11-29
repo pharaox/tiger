@@ -1,0 +1,14 @@
+﻿# required_tags can negate a tag as not(tag), as vanilla 1.21 hairstyles.txt does
+zz_tiger_test_hair = {
+	set_tags = "zz_tiger_tag"
+	# valid: a tag and a negated tag
+	entity = { required_tags = "no_hair,not(hooded_cloaks)" shared_pose_entity = head }
+	# valid: a negated tag that this mod sets
+	entity = { required_tags = "not(zz_tiger_tag)" shared_pose_entity = head }
+	# deliberate mistake: an unknown negated tag
+	entity = { required_tags = "not(zz_no_such_tag)" shared_pose_entity = head }
+	# deliberate mistake: no closing parenthesis
+	entity = { required_tags = "not(hooded_cloaks" shared_pose_entity = head }
+	# valid: inherit_scale, as vanilla 1.21 props.txt has
+	entity = { required_tags = "" node = ground_joint inherit_scale = no inherit_rotation = no entity = "gdp_donkey_saddle_02_entity" }
+}

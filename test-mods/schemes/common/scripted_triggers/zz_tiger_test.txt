@@ -1,0 +1,15 @@
+﻿# OK: a scheme that targets nothing, as vanilla 1.21's trader schemes do
+zz_can_start_ok_trigger = {
+	can_start_scheme = {
+		type = zz_scheme_ok
+		targets_nothing = yes
+	}
+}
+
+# Mistake: targets_nothing that isn't a bool
+zz_can_start_bad_trigger = {
+	can_start_scheme = {
+		type = zz_scheme_ok
+		targets_nothing = maybe
+	}
+}

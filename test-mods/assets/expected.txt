@@ -1,0 +1,3 @@
+error choice gfx/models/zz_tiger_test/zz_tiger_test.asset:12:14: expected one of Never, persistent
+warning missing-file gfx/models/zz_tiger_test/zz_tiger_test.asset:11:10: file gfx/models/zz_tiger_test/zz_tiger_test.mesh does not exist
+warning missing-file gfx/models/zz_tiger_test/zz_tiger_test.asset:4:10: file gfx/models/zz_tiger_test/zz_tiger_test.mesh does not exist

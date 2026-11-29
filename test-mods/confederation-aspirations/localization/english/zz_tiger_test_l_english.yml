@@ -1,0 +1,4 @@
+﻿l_english:
+ # valid, then a deliberate mistake: an unknown aspiration
+ zz_tiger_test_aspiration_name: "[GetConfederationAspiration('zz_tiger_test_aspiration').GetName]"
+ zz_tiger_test_no_such_aspiration_name: "[GetConfederationAspiration('zz_no_such_aspiration').GetName]"

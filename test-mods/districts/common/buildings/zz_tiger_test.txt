@@ -1,0 +1,100 @@
+﻿# OK: the 1.21 fields
+zz_building_ok = {
+	district_level_requirement = 1
+	triggered_name = {
+		trigger = { is_coastal = yes }
+		reference = zz_building_ok_coastal
+	}
+	effect_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:holder = { is_ai = no } }
+				desc = zz_building_ok_coastal
+			}
+		}
+	}
+	market_modifier = { trade_good_wine_sell_price_mult = 0.1 }
+	market_rite_modifier = {
+		not_parameter = textiles_in_demand
+		trade_good_wine_sell_price_mult = 0.1
+	}
+	market_size_modifier = {
+		province_size = 2
+		trade_good_wine_sell_price_mult = 0.1
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_wine
+		trade_good_wine_production_add = 1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = basic_resource_need
+		can_be_filled_multiple_times = 2
+		skip_internal_fulfillment = yes
+		province_size = 3
+		situation_parameter = good_phase
+		dynasty_perk = fp2_urbanism_legacy_1
+		is_riverside = yes
+		modifiers = {
+			market_modifier = { trade_good_wine_sell_price_mult = 0.1 }
+		}
+	}
+	override_modifiers = {
+		requires_dlc_flag = holy_buildings
+		character_modifier = { monthly_prestige = 1 }
+	}
+	override_modifiers = {
+		requires_dlc_flag = khans_of_the_steppe
+		character_modifier = { monthly_prestige = 1 }
+	}
+}
+
+# Mistakes: the 1.20 type and rebuild fields; needs with both a good and a category, with
+# neither, of 0, and of a category that isn't need-type; the docs spellings of
+# skip_internal_fulfillment, market_rite_modifier and character_rite_modifier; parameter and
+# not_parameter together; a market size modifier without the size; duchy capital and great
+# building fields outside such districts; and a triggered name without a reference
+zz_building_line = {
+	type = special
+	triggered_name = {
+		trigger = { is_coastal = yes }
+	}
+	character_faith_modifier = { parameter = textiles_in_demand }
+	can_rebuild = { always = yes }
+	rebuild_cost = { gold = 10 }
+	trade_good_need = {
+		trade_good = trade_good_wine
+		trade_good_category = trade_category_alcohol
+	}
+	trade_good_need = { amount = 1 }
+	trade_good_need = {
+		trade_good = trade_good_wine
+		amount = 0
+		skip_internal_fullfilment = yes
+	}
+	trade_good_need = { trade_good_category = trade_category_all }
+	market_faith_modifier = { parameter = textiles_in_demand }
+	character_culture_modifier = {
+		parameter = can_castrate_prisoners
+		not_parameter = can_castrate_prisoners
+		monthly_prestige = 1
+	}
+	province_terrain_modifier = {
+		parameter = can_castrate_prisoners
+		not_parameter = can_castrate_prisoners
+		fort_level = 1
+	}
+	market_size_modifier = { trade_good_wine_sell_price_mult = 0.1 }
+	duchy_capital_county_modifier = { prosperity_growth_factor = 0.1 }
+	great_project_type = gdp_republic_expand_great_plaza_project
+}
+
+# Mistake: only the 1.20 loc key building_zz_building_special
+zz_building_special = {
+}
+
+# Mistake: a fixed cost for a great building
+zz_building_great = {
+	great_project_type = gdp_republic_expand_great_plaza_project
+	cost = { gold = 10 }
+}

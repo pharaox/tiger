@@ -1,0 +1,69 @@
+error conflict common/trade/trade_good_categories/zz_tiger_test.txt:14:3: trade good type trade_good_wine is in two need-type categories
+    common/trade/trade_good_categories/01_need_type_trade_good_categories.txt:14:3 (other one)
+error conflict common/trade_tasks/zz_tiger_test.txt:17:2: only one trade task can have `default = yes`
+    common/trade_tasks/00_trade_tasks.txt:25:2 (other one)
+error field-missing common/scripted_effects/zz_tiger_test.txt:19:34: must have 1 of days, weeks, months, or years
+error field-missing common/trade/trade_good_types/zz_tiger_test.txt:8:15: required field `base_price` missing
+error field-missing common/trade_goods_graphics/zz_tiger_test.txt:21:21: required field `asset` missing
+error field-missing common/trade_goods_graphics/zz_tiger_test.txt:21:21: required field `trade_good_type` missing
+error field-missing gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:39:11: required field `entity_length` missing
+error field-missing gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:39:11: required field `entity` missing
+error field-missing gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:45:12: required field `position` missing
+error field-missing gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:60:19: required field `route_entities` missing
+error missing-item common/modifiers/zz_tiger_test.txt:10:2: could not find lifestyle or trade good category zz_no_such_category
+error missing-item common/modifiers/zz_tiger_test.txt:7:2: could not find trade good type or trade good category zz_no_such_category
+error missing-item common/modifiers/zz_tiger_test.txt:8:2: could not find trade good type zz_no_such_good
+error missing-item common/modifiers/zz_tiger_test.txt:9:2: could not find trade good category zz_no_such_category
+error missing-item common/scripted_triggers/zz_tiger_test.txt:3:22: toll level zz_no_such_level not defined in common/trade/trade_market_toll_levels/
+error missing-item common/scripted_triggers/zz_tiger_test.txt:4:27: trade good type zz_no_such_good not defined in common/trade/trade_good_types/
+error missing-item common/scripted_triggers/zz_tiger_test.txt:5:31: trade good category zz_no_such_category not defined in common/trade/trade_good_categories/
+error missing-item common/trade/county_potential_trade_goods/zz_tiger_test.txt:11:1: trade good type zz_no_such_good not defined in common/trade/trade_good_types/
+error missing-item common/trade/trade_good_categories/zz_tiger_test.txt:39:3: trade good type zz_no_such_good not defined in common/trade/trade_good_types/
+error missing-item common/trade_goods_graphics/zz_tiger_test.txt:13:20: trade good type zz_no_such_good not defined in common/trade/trade_good_types/
+error missing-item common/trade_goods_graphics/zz_tiger_test.txt:14:11: pdxmesh zz_no_such_mesh not defined in gfx/models/
+error missing-item common/trade_goods_graphics/zz_tiger_test.txt:2:1: trade goods graphics `default` is missing
+error missing-item gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:33:13: tag zz_no_such_tag is not defined in `tags` of zz_caravan
+error missing-item gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:34:14: entity zz_no_such_entity not defined in gfx/models/
+error missing-item gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:3:37: spline type zz_no_such_spline_type not defined in gfx/map/spline_network/spline_types/
+error range common/trade/trade_good_categories/zz_tiger_test.txt:46:17: should be at least 1
+error range common/trade/trade_market_toll_levels/zz_tiger_test.txt:15:26: should be between 0 (inclusive) and 1 (inclusive)
+error range gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:35:15: should be at least 0
+error range gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:36:20: should be more than 0
+error range gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:42:12: should be at least 0 (inclusive)
+error title-tier common/trade/county_potential_trade_goods/zz_tiger_test.txt:6:3: expected a county
+error unknown-field common/scripted_effects/zz_tiger_test.txt:21:18: unknown token `trade_good_grain`
+error unknown-field common/scripted_triggers/zz_tiger_test.txt:6:46: unknown token `zz_no_such_category`
+error unknown-field common/trade/trade_good_categories/zz_tiger_test.txt:40:3: unknown field `zz_good_ok`
+error unknown-field common/trade_tasks/zz_tiger_test.txt:11:3: unknown field `awful`
+error validation common/trade/trade_good_types/zz_tiger_test.txt:9:11: expected 2 integers
+error validation common/trade_goods_graphics/zz_tiger_test.txt:27:21: dynamic script values are not allowed here
+error validation gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:32:3: second has no `path_offset`, but lead has one
+    gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:20:3 (has one)
+error validation gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:55:19: no route entities to spawn
+fatal crash common/trade/trade_good_categories/zz_tiger_test.txt:26:3: zz_category_later_sell_price_mult names trade good category zz_category_later, which comes after zz_category_need
+    common/trade/trade_good_categories/zz_tiger_test.txt:37:1 (defined here)
+untidy duplicate-item common/trade/county_potential_trade_goods/zz_tiger_test.txt:5:3: county c_roma is listed twice
+    common/trade/county_potential_trade_goods/zz_tiger_test.txt:4:3 (first one)
+untidy duplicate-item common/trade/trade_good_categories/zz_tiger_test.txt:16:3: trade good type zz_good_ok is listed twice
+    common/trade/trade_good_categories/zz_tiger_test.txt:15:3 (first one)
+untidy duplicate-item common/trade/trade_good_categories/zz_tiger_test.txt:4:2: trade good type zz_good_ok is listed twice
+    common/trade/trade_good_categories/zz_tiger_test.txt:3:2 (first one)
+warning field-missing common/trade/trade_good_categories/zz_tiger_test.txt:42:2: `per_level_interval` needs the category to have `levels`
+warning field-missing common/trade/trade_good_categories/zz_tiger_test.txt:45:2: `milestone_interval` needs the category to have `levels`
+warning missing-file common/trade/trade_good_types/zz_tiger_test.txt:1:1: file gfx/interface/icons/trade/trade_goods/zz_good_ok.dds does not exist
+warning missing-file common/trade/trade_good_types/zz_tiger_test.txt:1:1: file gfx/interface/icons/trade/trade_goods/zz_good_ok_small.dds does not exist
+warning missing-file common/trade/trade_good_types/zz_tiger_test.txt:8:1: file gfx/interface/icons/trade/trade_goods/zz_good_bad.dds does not exist
+warning missing-file common/trade/trade_good_types/zz_tiger_test.txt:8:1: file gfx/interface/icons/trade/trade_goods/zz_good_bad_small.dds does not exist
+warning missing-item common/modifiers/zz_tiger_test.txt:10:2: modifier format zz_no_such_category_xp_gain_add not defined in common/modifier_definition_formats/
+warning missing-item common/modifiers/zz_tiger_test.txt:7:2: modifier format zz_no_such_category_sell_price_mult not defined in common/modifier_definition_formats/
+warning missing-item common/modifiers/zz_tiger_test.txt:8:2: modifier format zz_no_such_good_production_flat not defined in common/modifier_definition_formats/
+warning missing-item common/modifiers/zz_tiger_test.txt:9:2: modifier format zz_no_such_category_xp_decline_add not defined in common/modifier_definition_formats/
+warning missing-item common/trade/trade_good_categories/zz_tiger_test.txt:26:3: modifier format zz_category_later_sell_price_mult not defined in common/modifier_definition_formats/
+warning missing-item common/trade/trade_good_categories/zz_tiger_test.txt:30:3: modifier format zz_category_need_xp_gain_mult not defined in common/modifier_definition_formats/
+warning missing-item common/trade_goods_graphics/zz_tiger_test.txt:16:3: building gfx zz_no_such_gfx not defined in common/culture/cultures/
+warning missing-item common/trade_tasks/zz_tiger_test.txt:8:14: portrait animation zz_no_such_animation not defined in gfx/portraits/portrait_animations/
+warning missing-localization common/trade/trade_good_types/zz_tiger_test.txt:8:1: missing english localization key zz_good_bad
+warning missing-localization common/trade/trade_good_types/zz_tiger_test.txt:8:1: missing english localization key zz_good_bad_desc
+warning missing-localization common/trade/trade_market_toll_levels/zz_tiger_test.txt:14:1: missing english localization key zz_toll_bad
+warning missing-localization common/trade_tasks/zz_tiger_test.txt:2:1: missing english localization key zz_task_gui_name
+warning validation gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:26:4: `count` has no effect with `path_offset`

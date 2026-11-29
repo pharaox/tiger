@@ -1,0 +1,8 @@
+﻿zz_tiger_test_set_aspiration_effect = {
+	house.house_confederation = {
+		# valid
+		set_confederation_aspiration = { type = zz_tiger_test_aspiration }
+		# deliberate mistake: an unknown aspiration
+		set_confederation_aspiration = { type = zz_no_such_aspiration }
+	}
+}

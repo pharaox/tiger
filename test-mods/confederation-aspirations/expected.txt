@@ -1,0 +1,4 @@
+error field-missing common/confederation_aspirations/zz_tiger_test.txt:19:23: required field `level` missing
+error missing-item common/scripted_effects/zz_tiger_test.txt:6:43: confederation aspiration zz_no_such_aspiration not defined in common/confederation_aspirations/
+error missing-item localization/english/zz_tiger_test_l_english.yml:4:71: confederation aspiration zz_no_such_aspiration not defined in common/confederation_aspirations/
+warning field-missing common/confederation_aspirations/zz_tiger_test.txt:19:23: required field `illustration` missing

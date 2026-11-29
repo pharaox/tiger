@@ -1,0 +1,12 @@
+﻿# Mistake: both parameter and not_parameter
+zz_court_position = {
+	culture_modifier = {
+		parameter = can_castrate_prisoners
+		not_parameter = can_castrate_prisoners
+		monthly_prestige = 1
+	}
+	rite_modifier = {
+		not_parameter = textiles_in_demand
+		monthly_piety = 1
+	}
+}

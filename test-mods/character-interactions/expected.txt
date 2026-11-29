@@ -1,0 +1,8 @@
+error conflict common/character_interactions/zz_tiger_test.txt:36:16: government merchant_government is in more than one override
+    common/character_interactions/zz_tiger_test.txt:26:16 (first one)
+error field-missing common/character_interactions/zz_tiger_test.txt:25:2: needs `ai_frequency` or `ai_frequency_by_tier` for the other governments
+error field-missing common/character_interactions/zz_tiger_test.txt:25:45: required field `hegemony` missing
+tips suggest-localization common/character_interactions/zz_tiger_test.txt:23:1: you can define localization `zz_interaction_bad_desc`
+tips suggest-localization common/character_interactions/zz_tiger_test.txt:2:1: you can define localization `zz_interaction_ok_desc`
+untidy duplicate-item common/character_interactions/zz_tiger_test.txt:28:16: government feudal_government is listed twice
+    common/character_interactions/zz_tiger_test.txt:27:16 (first one)

@@ -1,0 +1,36 @@
+error field-missing common/landed_titles/zz_tiger_test.txt:25:1: landless titles need a `capital`
+error field-missing common/scripted_effects/zz_tiger_test.txt:17:10: title type title_type_zz_test is landless, so `holder` is required
+error field-missing history/provinces/zz_tiger_test.txt:25:16: required field `owner` missing
+error missing-item common/landed_titles/zz_tiger_test.txt:26:9: title type zz_no_such_type not defined in common/title_types/
+error missing-item common/scripted_triggers/zz_tiger_test.txt:3:22: title type zz_no_such_type not defined in common/title_types/
+error missing-item history/characters/zz_tiger_test.txt:9:33: character zz_no_such_char not defined in history/characters/
+error range history/provinces/zz_tiger_test.txt:20:13: should be at least 1
+error range history/provinces/zz_tiger_test.txt:41:18: should be between 1 and 12 (inclusive)
+error range history/provinces/zz_tiger_test.txt:7:18: should be between 1 and 12 (inclusive)
+error title-tier common/landed_titles/zz_tiger_test.txt:35:19: market capital must be a barony
+error unknown-field common/scripted_effects/zz_tiger_test.txt:12:10: unknown token `zz_no_such_type`
+error validation common/landed_titles/zz_tiger_test.txt:12:1: county with no baronies!
+error validation common/landed_titles/zz_tiger_test.txt:27:2: `market_capital = ` is only for duchies
+error validation history/characters/zz_tiger_test.txt:50:16: expected 4 numbers
+error validation history/provinces/zz_tiger_test.txt:16:24: mandala_capital_01_district is a district of type great_district, which can't be used here
+error validation history/provinces/zz_tiger_test.txt:17:24: city_holding_district is not the holding district of castle_holding
+error validation history/provinces/zz_tiger_test.txt:21:19: castle_garrison_1 is not a building of guild_district
+    history/provinces/zz_tiger_test.txt:19:12 (district)
+error validation history/provinces/zz_tiger_test.txt:25:25: guild_district is a district of type regular, which can't be used here
+error validation history/provinces/zz_tiger_test.txt:30:15: districts need an explicit holding
+error validation history/provinces/zz_tiger_test.txt:45:24: mine_district is a resource district, but province 8290 is not a county capital
+error validation history/provinces/zz_tiger_test.txt:46:24: governance_district is a duchy_capital district, but province 8290 is not a duchy capital
+error validation history/provinces/zz_tiger_test.txt:4:2: `buildings` has been replaced by districts
+error validation history/provinces/zz_tiger_test.txt:5:26: guild_district is a district of type regular, which can't be used here
+error validation history/provinces/zz_tiger_test.txt:6:27: guild_district is a district of type regular, which can't be used here
+error validation history/titles/zz_tiger_test.txt:3:15: `change_development_level` has been replaced by change_prosperity_level
+tips suggest-localization common/landed_titles/zz_tiger_test.txt:17:1: you can define localization `c_nf_zz_mismatch_article`
+tips suggest-localization common/landed_titles/zz_tiger_test.txt:2:1: you can define localization `c_nf_zz_family_article`
+tips suggest-localization common/landed_titles/zz_tiger_test.txt:45:1: you can define localization `c_nf_zz_no_adj_article`
+warning conflict common/landed_titles/zz_tiger_test.txt:18:9: title type title_type_merchant_family differs from title_type_noble_family, which the key implies
+    common/title_types/00_title_types.txt:72:1 (implied type)
+warning conflict common/landed_titles/zz_tiger_test.txt:52:2: `definite_form` before `type` is overridden by title_type_noble_family
+    common/title_types/00_title_types.txt:78:3 (title type's property)
+warning history history/characters/zz_tiger_test.txt:12:3: only one betrothal can be created per date entry
+warning missing-localization common/landed_titles/zz_tiger_test.txt:59:1: missing english localization key d_zz_no_adj_adj
+warning title-tier common/landed_titles/zz_tiger_test.txt:41:19: market capital `b_aksum` is not in de jure `d_zz_duchy_2`

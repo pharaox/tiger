@@ -1,0 +1,11 @@
+﻿# valid: the 1.21 target_titles value all_landed
+zz_tiger_test_cb = {
+	icon = claim_cb
+	group = conquest
+	target_titles = all_landed
+	war_name = zz_tiger_test_cb_war_name
+	on_victory_desc = zz_tiger_test_cb_desc
+	on_defeat_desc = zz_tiger_test_cb_desc
+	on_white_peace_desc = zz_tiger_test_cb_desc
+	on_invalidated_desc = zz_tiger_test_cb_desc
+}

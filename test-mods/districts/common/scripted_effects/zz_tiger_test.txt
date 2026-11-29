@@ -1,0 +1,17 @@
+﻿zz_tiger_test_district_effect = {
+	add_great_district = zz_district_great
+	remove_district_type = zz_district_ok
+	build_random_district_building = { district = zz_district_ok }
+	add_special_district = zz_district_special
+	# OK: set_great_district takes other districts too
+	set_great_district = zz_district_special
+	# Mistakes: not a great, entrepot, trade post or special district, and an unknown district
+	add_great_district = zz_district_ok
+	add_special_district_slot = zz_district_ok
+	add_entrepot_district = zz_district_ok
+	add_trade_post_district = {
+		district = zz_district_ok
+		owner = root
+	}
+	add_regular_district = zz_no_such_district
+}

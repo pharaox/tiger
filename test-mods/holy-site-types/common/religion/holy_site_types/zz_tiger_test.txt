@@ -1,4 +1,5 @@
-﻿# faith_character_modifier takes no name
+﻿# faith_character_modifier takes a name again in 1.21 (undocumented; vanilla uses it); the game
+# doesn't show it, so it needs no loc
 zz_tiger_test_site = {
 	county = c_roma
 	faith_character_modifier = {

@@ -1,0 +1,4 @@
+﻿zz_law_group = {
+	default = zz_law
+	can_propose = { always = yes }
+}

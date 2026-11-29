@@ -1,0 +1,9 @@
+error field-missing common/situation/situations/zz_tiger_test.txt:3:16: required field `sub_regions` missing
+error missing-item common/situation/situations/zz_tiger_test.txt:19:21: unknown dlc feature zz_no_such_dlc
+error missing-item common/situation/situations/zz_tiger_test.txt:4:13: religion zz_no_such_religion not defined in common/religion/religion_types/
+warning missing-localization common/situation/situations/zz_tiger_test.txt:13:3: missing english localization key zz_situation_zz_phase_situation_phase
+warning missing-localization common/situation/situations/zz_tiger_test.txt:27:6: missing english localization key zz_situation_zz_group
+warning missing-localization common/situation/situations/zz_tiger_test.txt:42:3: missing english localization key zz_situation_2_sub_region_zz_sub_region
+warning missing-localization common/situation/situations/zz_tiger_test.txt:7:3: missing english localization key zz_situation_participant_group_zz_group
+warning missing-localization common/situation/situations/zz_tiger_test.txt:7:3: missing english localization key zz_situation_participant_group_zz_group_desc
+warning validation common/situation/situations/zz_tiger_test.txt:55:24: negative `takeover_points` need `allow_negative_progress = yes`

@@ -1,0 +1,16 @@
+﻿# Mistakes: an unknown initial building, a main and an internal one, header and frame files that
+# don't exist, and a map entity without a reference
+zz_domicile_type = {
+	initial_buildings = { zz_no_such_building estate_main_01 living_quarters_01 }
+	header = "gfx/zz_no_such_file.dds"
+	frame = {
+		trigger = { always = yes }
+		reference = "gfx/zz_no_such_file.dds"
+	}
+	map_entity = {
+		trigger = { always = yes }
+	}
+	move_instantly = yes
+	on_move_start = { }
+	on_move_end = { }
+}

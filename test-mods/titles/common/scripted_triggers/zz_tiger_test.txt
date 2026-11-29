@@ -1,0 +1,4 @@
+﻿# Mistake: an unknown title type
+zz_tiger_test_title_trigger = {
+	exists = title_type:zz_no_such_type
+}

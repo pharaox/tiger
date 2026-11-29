@@ -1,0 +1,11 @@
+﻿zz_tiger_test_army_trigger = {
+	any_army = {
+		# OK: the link form
+		army_number_maa_regiments_of_type:light_footmen >= 1
+		# Mistake: the block form, which only the character version takes
+		army_number_maa_regiments_of_type = {
+			type = light_footmen
+			value >= 1
+		}
+	}
+}

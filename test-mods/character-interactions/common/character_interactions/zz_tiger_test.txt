@@ -1,0 +1,74 @@
+﻿# OK: the trade market interface sets scope:trade_market
+zz_interaction_ok = {
+	category = interaction_category_diplomacy
+	interface = trade_market
+	target_type = trade_good_type
+	ai_frequency = 12
+	ai_frequency_by_tier_government_override = {
+		government = merchant_government
+		barony = 0
+		county = 100
+		duchy = 20
+		kingdom = 10
+		empire = 10
+		hegemony = 10
+	}
+	on_accept = {
+		scope:trade_market = { save_scope_as = zz_market }
+	}
+}
+
+# Mistakes: an override without a fallback frequency (reported once) and with a tier missing, a
+# government in two overrides, and a government listed twice in one override
+zz_interaction_bad = {
+	category = interaction_category_diplomacy
+	ai_frequency_by_tier_government_override = {
+		government = merchant_government
+		government = feudal_government
+		government = feudal_government
+		barony = 0
+		county = 100
+		duchy = 20
+		kingdom = 10
+		empire = 10
+	}
+	ai_frequency_by_tier_government_override = {
+		government = merchant_government
+		barony = 0
+		county = 100
+		duchy = 20
+		kingdom = 10
+		empire = 10
+		hegemony = 10
+	}
+}
+
+# OK: a trade market target, and the 1.21 AI targets
+zz_interaction_market = {
+	category = interaction_category_diplomacy
+	target_type = trade_market
+	target_filter = domain_trade_markets
+	can_be_picked_trade_market = {
+		scope:target = { has_complete_trade_monopoly = no }
+	}
+	ai_targets = {
+		ai_recipients = merchants_in_owned_markets
+		ai_recipients = market_owners_on_routes
+	}
+	ai_frequency = 12
+}
+
+# OK: a district target
+zz_interaction_district = {
+	category = interaction_category_diplomacy
+	target_type = district
+	target_filter = trade_post
+	on_accept = {
+		scope:target = {
+			if = {
+				limit = { has_free_building_slot = yes }
+				save_scope_as = zz_district
+			}
+		}
+	}
+}

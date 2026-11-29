@@ -1,0 +1,34 @@
+﻿# Mistakes: no _gui_name loc, an unknown animation, and a scaling level that doesn't exist
+zz_task = {
+	aptitude = {
+		value = diplomacy
+	}
+	aptitude_level_breakpoints = { 5 8 13 21 }
+	icon = "gfx/interface/icons/trade/acumen.dds"
+	animation = zz_no_such_animation
+	scaling_modifiers = {
+		terrible = { trade_capacity_mult = 0.01 }
+		awful = { trade_capacity_mult = 0.01 }
+	}
+}
+
+# Mistake: a second default task, after vanilla's negotiate_deals
+zz_default_task = {
+	default = yes
+	aptitude = {
+		value = diplomacy
+	}
+	aptitude_level_breakpoints = { 5 8 13 21 }
+	icon = "gfx/interface/icons/trade/acumen.dds"
+	animation = trade_deal
+}
+
+# OK: a name (`_gui_name`) and a description without the bare key, which the game doesn't read
+zz_task_no_key = {
+	aptitude = {
+		value = diplomacy
+	}
+	aptitude_level_breakpoints = { 5 8 13 21 }
+	icon = "gfx/interface/icons/trade/acumen.dds"
+	animation = trade_deal
+}

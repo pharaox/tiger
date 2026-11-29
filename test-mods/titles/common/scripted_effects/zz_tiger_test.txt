@@ -1,0 +1,19 @@
+﻿zz_tiger_test_title_effect = {
+	create_dynamic_title = {
+		tier = duchy
+		name = zz_tiger_test_title_name
+		type = title_type_holy_order
+		holder = root
+	}
+	# Mistakes: an unknown title type, and a landless title type without a holder
+	create_dynamic_title = {
+		tier = duchy
+		name = zz_tiger_test_title_name
+		type = zz_no_such_type
+	}
+	create_dynamic_title = {
+		tier = duchy
+		name = zz_tiger_test_title_name
+		type = title_type_zz_test
+	}
+}

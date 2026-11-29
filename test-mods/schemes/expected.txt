@@ -1,0 +1,17 @@
+error choice common/schemes/scheme_types/zz_tiger_test.txt:11:13: expected one of personal, contract, hostile, political, trade
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:10:17: required field `desc` missing
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:10:17: required field `illustration` missing
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:10:17: required field `success_desc` missing
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:10:17: required field `target_type` missing
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:22:20: required field `success_desc` missing
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:2:16: required field `desc` missing
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:2:16: required field `illustration` missing
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:2:16: required field `success_desc` missing
+error field-missing common/schemes/scheme_types/zz_tiger_test.txt:2:16: required field `target_type` missing
+error unknown-field common/scripted_triggers/zz_tiger_test.txt:13:21: unknown token `maybe`
+warning missing-file common/schemes/scheme_types/zz_tiger_test.txt:10:1: file gfx/interface/icons/scheme_types/zz_scheme_bad.dds does not exist
+warning missing-file common/schemes/scheme_types/zz_tiger_test.txt:15:1: file gfx/interface/icons/scheme_types/zz_scheme_nothing.dds does not exist
+warning missing-file common/schemes/scheme_types/zz_tiger_test.txt:22:1: file gfx/interface/icons/scheme_types/zz_scheme_target.dds does not exist
+warning missing-file common/schemes/scheme_types/zz_tiger_test.txt:2:1: file gfx/interface/icons/scheme_types/zz_scheme_ok.dds does not exist
+warning missing-localization common/schemes/scheme_types/zz_tiger_test.txt:10:1: missing english localization key zz_scheme_bad_action
+warning missing-localization common/schemes/scheme_types/zz_tiger_test.txt:2:1: missing english localization key zz_scheme_ok_action

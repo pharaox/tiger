@@ -1,0 +1,2 @@
+error modifiers map_data/geographical_regions/zz_tiger_test.txt:7:3: `monthly_prestige` is a modifier for character but expected province
+error validation map_data/geographical_regions/zz_tiger_test.txt:3:2: `generate_modifiers` has been replaced by generate_prosperity_modifiers

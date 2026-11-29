@@ -1,0 +1,16 @@
+﻿zz_toll_ok = {
+	route_owner_toll_rate = 0.1
+	market_owner_toll_rate = 0.05
+	ai_market_owner_desire = {
+		value = 10
+		if = {
+			limit = { exists = scope:trade_market }
+			add = 5
+		}
+	}
+}
+
+# Mistakes: no loc, and a rate above 1
+zz_toll_bad = {
+	route_owner_toll_rate = 1.5
+}

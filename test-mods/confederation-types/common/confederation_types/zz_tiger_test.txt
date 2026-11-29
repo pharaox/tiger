@@ -1,0 +1,45 @@
+﻿# valid: a title based confederation with the 1.21 fields
+zz_tiger_test_league = {
+	confederation_base = title
+	diplomatic_icon_frame_index = 6
+	cohesion_base_change_per_title_monthly = { value = scope:title.tier }
+	cohesion_level = {
+		cohesion_threshold = 0
+		leading_title_holder = { monthly_prestige = 1 }
+		member_title_landed_vassal = { monthly_prestige = 1 }
+		# deliberate mistake: a house based modifier in a title based confederation
+		leading_house_head = { monthly_prestige = 1 }
+	}
+	can_receive_modifiers_from_confederation = {
+		scope:character = { is_ruler = yes }
+		exists = scope:house
+	}
+	member_would_join_war = {
+		scope:ally = { is_at_war = no }
+		scope:enemy = { is_ruler = yes }
+	}
+	is_valid_member_title = { scope:title = { tier >= tier_county } }
+	on_member_title_joined = { scope:title = { save_scope_as = zz_joined } }
+}
+
+zz_tiger_test_bloc = {
+	confederation_base = house
+	diplomatic_icon_frame_index = 7
+	cohesion_level = {
+		cohesion_threshold = 0
+		any_member_house_member = { monthly_prestige = 1 }
+		# deliberate mistake: a title based modifier in a house based confederation
+		member_title_holder = { monthly_prestige = 1 }
+	}
+}
+
+# deliberate mistakes: an unknown base, and no diplomatic_icon_frame_index
+zz_tiger_test_bad = {
+	confederation_base = dynasty
+}
+
+# deliberate mistake: the 1.20 field
+zz_tiger_test_old = {
+	house_based_confederation = yes
+	diplomatic_icon_frame_index = 5
+}

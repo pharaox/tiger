@@ -1,0 +1,11 @@
+﻿zz_tiger_test_trade_modifier = {
+	trade_category_alcohol_xp_gain_add = 1
+	trade_category_alcohol_xp_gain_mult = 0.1
+	trade_category_alcohol_sell_price_mult = 0.1
+	trade_good_wine_buy_price_add = 1
+	# Mistakes: an unknown category or good in each pattern
+	zz_no_such_category_sell_price_mult = 0.1
+	zz_no_such_good_production_flat = 1
+	zz_no_such_category_xp_decline_add = 1
+	zz_no_such_category_xp_gain_add = 1
+}

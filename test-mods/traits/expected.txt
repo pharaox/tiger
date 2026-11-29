@@ -1,0 +1,3 @@
+error field-missing common/traits/zz_tiger_test.txt:8:18: expected exactly 1 of parameter, not_parameter
+error validation common/traits/zz_tiger_test.txt:3:21: expected exactly 1 of parameter, not_parameter
+warning missing-file common/traits/zz_tiger_test.txt:2:1: file gfx/interface/icons/traits/zz_trait.dds does not exist

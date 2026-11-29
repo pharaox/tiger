@@ -1,0 +1,5 @@
+error choice common/laws/zz_tiger_test.txt:37:22: expected one of liege, vassals, courtiers, baronies
+warning scopes common/laws/zz_tiger_test.txt:12:33: `tier` is for landed title but scope seems to be character
+    common/laws/zz_tiger_test.txt:5:2 (scope was supplied by the game engine)
+warning scopes common/laws/zz_tiger_test.txt:25:14: `is_ai` is for character but scope seems to be landed title
+    common/laws/zz_tiger_test.txt:18:2 (scope was supplied by the game engine)

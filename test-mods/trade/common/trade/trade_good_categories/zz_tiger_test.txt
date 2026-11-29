@@ -1,0 +1,49 @@
+﻿# The documented form: the goods directly in the category. Mistake: zz_good_ok listed twice
+zz_category_docs = {
+	zz_good_ok
+	zz_good_ok
+}
+
+# The vanilla form. Mistakes: trade_good_wine is in the need-type trade_category_alcohol too,
+# zz_good_ok is listed twice (only untidy), and the modifier names zz_category_later, which
+# comes after this category
+zz_category_need = {
+	need = yes
+	color = { 0.8 0.6 0.2 1 }
+	trade_goods = {
+		trade_good_wine
+		zz_good_ok
+		zz_good_ok
+	}
+	levels = {
+		l1 = {
+			character_modifier = {
+				trade_route_length_mult = 0.1
+			}
+		}
+	}
+	per_level_interval = {
+		zz_category_later_sell_price_mult = 0.01
+	}
+	milestone_interval = {
+		every_level = 5
+		zz_category_need_xp_gain_mult = 0.1
+		trade_category_alcohol_buy_price_mult = -0.01
+	}
+}
+
+# Mistakes: an unknown good, an assignment in trade_goods, per_level_interval and
+# milestone_interval without levels, and every_level 0
+zz_category_later = {
+	trade_goods = {
+		zz_no_such_good
+		zz_good_ok = yes
+	}
+	per_level_interval = {
+		trade_route_length_mult = 0.05
+	}
+	milestone_interval = {
+		every_level = 0
+		trade_route_length_mult = 0.05
+	}
+}

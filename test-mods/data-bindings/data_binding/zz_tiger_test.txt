@@ -1,0 +1,6 @@
+﻿# OK: a second parameter after ", ", as in vanilla's MerchantHasCharterFromScopePatron
+macro = {
+	description = "The first name of the second character"
+	definition = "ZzSecondName(First, Second)"
+	replace_with = "Second.GetFirstName"
+}

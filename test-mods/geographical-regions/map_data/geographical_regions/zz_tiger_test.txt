@@ -1,0 +1,10 @@
+﻿# Mistakes: renamed in 1.21, and a character modifier in province_modifier
+zz_region = {
+	generate_modifiers = yes
+	duchies = { d_aksum }
+	province_modifier = {
+		supply_limit = 500
+		monthly_prestige = 1
+	}
+	county_modifier = { popular_opinion_add = 5 }
+}

@@ -1,0 +1,44 @@
+﻿# Mistakes: scope:proposer used as a title, and a character trigger in the title root of
+# term_length
+zz_law = {
+	law_group_type = zz_law_group
+	ai_approval = {
+		value = 1
+		if = {
+			limit = { scope:proposer ?= root }
+			add = 1
+		}
+		if = {
+			limit = { scope:proposer = { tier = tier_county } }
+			add = 1
+		}
+	}
+	manual_law_change = { always = no }
+	voting_session = { always = no }
+	term_length = {
+		value = 60
+		if = {
+			limit = { tier = tier_county }
+			add = 1
+		}
+		if = {
+			limit = { is_ai = yes }
+			add = 1
+		}
+	}
+	succession = {
+		order_of_succession = election
+		allow_same_successor = yes
+		take_realm_capital = yes
+	}
+	# Mistake: an unknown assembly source
+	assembly = {
+		major = {
+			sources = { liege zz_bogus }
+		}
+	}
+	assembly_voting_thresholds = {
+		law_votes = 1
+		decree_votes = 1
+	}
+}

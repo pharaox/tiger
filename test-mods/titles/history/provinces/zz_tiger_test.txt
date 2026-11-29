@@ -1,0 +1,49 @@
+﻿# Aksum, a castle holding
+8289 = {
+	# Mistakes: a 1.20 field, the slots of districts of the wrong kind, and a province size above the maximum (12 in this mod)
+	buildings = { castle_01 }
+	special_district_slot = guild_district
+	entrepot_district_slot = guild_district
+	province_size = 13
+	1100.1.1 = {
+		districts = {
+			district = {
+				type = castle_holding_district
+				level = 2
+			}
+			# Mistakes: a great district, the holding district of another holding, a level of 0,
+			# and a building of another district
+			district = { type = mandala_capital_01_district }
+			district = { type = city_holding_district }
+			district = {
+				type = guild_district
+				level = 0
+				buildings = { castle_garrison_1 }
+			}
+		}
+		# Mistakes: not a trade post district, and no owner
+		trade_post = { type = guild_district }
+	}
+	# Mistake: districts without a holding
+	1200.1.1 = {
+		holding = none
+		districts = {
+			district = { type = guild_district }
+		}
+	}
+}
+
+# South Seraye, a city holding, but neither a county nor a duchy capital
+8290 = {
+	# OK: `religion`, undocumented, but it sets the faith
+	religion = catholic
+	# Mistake: a province size of 0
+	province_size = 0
+	# Mistakes: a resource district and a duchy capital district
+	1100.1.1 = {
+		districts = {
+			district = { type = mine_district }
+			district = { type = governance_district }
+		}
+	}
+}

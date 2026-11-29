@@ -1,0 +1,8 @@
+﻿# The faith through `religion`, the compatibility alias in the docs, as in vanilla 1.21's new
+# characters
+zz_bm_history = {
+	name = "Hu"
+	religion = catholic
+	culture = french
+	1040.1.1 = { birth = yes }
+}

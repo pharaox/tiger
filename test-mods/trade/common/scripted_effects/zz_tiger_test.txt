@@ -1,0 +1,24 @@
+﻿zz_tiger_test_trade_effect = {
+	random_held_trade_market = {
+		# OK: duration_desc, which the docs don't mention
+		add_competitiveness_modifier_for_character = {
+			character = root
+			modifier = gdp_unity_irregularities_failure_modifier
+			years = 1
+			duration_desc = zz_tiger_test_duration
+		}
+		save_scope_as = market
+	}
+	create_commission_trade_route = {
+		commissioner = liege
+		primary_good = trade_good_type:trade_good_grain
+		destination = scope:market
+		years = 1
+	}
+	# Mistakes: a trade good key, which the game doesn't take, and no duration
+	create_commission_trade_route = {
+		commissioner = liege
+		primary_good = trade_good_grain
+		destination = scope:market
+	}
+}

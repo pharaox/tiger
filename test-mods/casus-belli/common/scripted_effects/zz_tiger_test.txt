@@ -1,0 +1,8 @@
+﻿# OK: casus belli scopes, which the 1.21 patch notes announce
+zz_tiger_test_cb_effect = {
+	if = {
+		limit = { has_cb_on = { target = root cb = casus_belli_type:claim_cb } }
+		start_war = { cb = casus_belli_type:claim_cb target = root }
+	}
+	ai_start_best_war = { cb = { casus_belli_type:claim_cb claim_cb } }
+}

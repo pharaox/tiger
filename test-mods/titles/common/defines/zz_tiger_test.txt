@@ -1,0 +1,4 @@
+﻿# The province history test uses a province size above this
+NProvince = {
+	MAX_PROVINCE_SIZE_LEVEL = 12
+}

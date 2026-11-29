@@ -1,0 +1,13 @@
+﻿# OK: streaming = persistent, as in vanilla 1.21's selection marker
+pdxmesh = {
+	name = "zz_tiger_test_ok_mesh"
+	file = "zz_tiger_test.mesh"
+	streaming = persistent
+}
+
+# Mistake: an unknown streaming value
+pdxmesh = {
+	name = "zz_tiger_test_bad_mesh"
+	file = "zz_tiger_test.mesh"
+	streaming = always
+}

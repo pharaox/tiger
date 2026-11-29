@@ -1,0 +1,8 @@
+error field-missing common/domiciles/types/zz_tiger_test.txt:10:15: required field `reference` missing
+error missing-item common/domiciles/types/zz_tiger_test.txt:4:24: domicile building zz_no_such_building not defined in common/domiciles/buildings/
+error validation common/domiciles/types/zz_tiger_test.txt:4:44: estate_main_01 has slot type main, but these are external
+    common/domiciles/buildings/00_estate_buildings.txt:11:14 (slot type)
+error validation common/domiciles/types/zz_tiger_test.txt:4:59: living_quarters_01 has slot type internal, but these are external
+    common/domiciles/buildings/00_estate_buildings.txt:429:14 (slot type)
+warning missing-file common/domiciles/types/zz_tiger_test.txt:5:12: file gfx/zz_no_such_file.dds does not exist
+warning missing-file common/domiciles/types/zz_tiger_test.txt:8:16: file gfx/zz_no_such_file.dds does not exist

@@ -1,0 +1,1 @@
+error validation gfx/map/flat_map_styles/zz_tiger_test.txt:10:24: expected yes or no

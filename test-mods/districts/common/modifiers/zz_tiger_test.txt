@@ -1,0 +1,5 @@
+﻿zz_modifier = {
+	zz_district_ok_district_build_speed = 0.1
+	# Mistake: no such district or holding type
+	zz_no_such_district_build_speed = 0.1
+}

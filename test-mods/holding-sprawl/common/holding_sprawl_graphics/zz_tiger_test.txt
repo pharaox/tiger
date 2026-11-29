@@ -1,0 +1,26 @@
+﻿# The descriptor replaces vanilla's graphics, so `default` is missing (reported at
+# zz_tiger_test_sprawl)
+
+# valid: the fields vanilla uses
+zz_tiger_test_sprawl = {
+	tiers_to_randomize = 1
+	minimum_population = 40
+	graphical_culture = { western_building_gfx }
+	specific_provinces = { 496 }
+	tier = {
+		priority = 0
+		population_ratio = 0.6
+		population_per_building = 1.5
+		meshes = { "building_western_sprawl_01_mesh" }
+	}
+	sprawl_patterns = { western_pattern zz_tiger_test_pattern }
+}
+
+zz_tiger_test_sprawl_bad = {
+	tier = {
+		# deliberate mistake: an unknown mesh
+		meshes = { "zz_no_such_mesh" }
+	}
+	# deliberate mistake: an unknown pattern
+	sprawl_patterns = { zz_no_such_pattern }
+}

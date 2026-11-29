@@ -1,0 +1,9 @@
+﻿# Mistakes: the 1.20 fields, vanilla's primary district of castle_holding, which is also listed
+# here, and a district listed twice
+zz_holding = {
+	primary_building = castle_01
+	buildings = { castle_01 }
+	primary_district = castle_holding_district
+	districts = { castle_holding_district zz_district_ok zz_district_ok }
+	parameters = { no_buildings }
+}

@@ -1,0 +1,3 @@
+error unknown-field common/scripted_triggers/zz_tiger_test.txt:7:4: unknown token `type`
+error validation common/men_at_arms_types/zz_tiger_test.txt:10:18: expected number
+error validation common/scripted_triggers/zz_tiger_test.txt:8:4: expected `value =` or `?=`, found `>=`

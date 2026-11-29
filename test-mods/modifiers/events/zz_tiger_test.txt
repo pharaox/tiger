@@ -1,0 +1,10 @@
+﻿namespace = zz_tiger_test
+
+# Applies the modifiers, so that their scale blocks are validated
+zz_tiger_test.1 = {
+	hidden = yes
+	immediate = {
+		add_character_modifier = zz_tiger_test_modifier
+		add_character_modifier = zz_tiger_test_modifier_2
+	}
+}

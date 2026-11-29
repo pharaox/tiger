@@ -1,0 +1,60 @@
+﻿# Mistakes: an unknown religion, an unknown DLC feature, and group modifiers without a name
+# (zz_group2 has a name through its phase and set)
+zz_situation = {
+	religion = zz_no_such_religion
+	allow_negative_progress = yes
+	participant_groups = {
+		zz_group = {
+		}
+		zz_group2 = {
+		}
+	}
+	phases = {
+		zz_phase = {
+			future_phases = {
+				zz_phase = {
+					takeover_type = points
+					takeover_points = -10
+					dlc_catalysts = {
+						dlc_feature = zz_no_such_dlc
+						dlc_enabled_catalysts = { }
+						fallback_catalysts = { }
+					}
+				}
+			}
+			modifier_sets = {
+				zz_set = {
+					zz_group = {
+						character_modifier = { monthly_prestige = 1 }
+					}
+					zz_group2 = {
+						character_modifier = { monthly_prestige = 1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Mistake: negative takeover points without allow_negative_progress
+zz_situation_2 = {
+	sub_regions = {
+		zz_sub_region = {
+			geographical_regions = { world_europe }
+		}
+	}
+	participant_groups = {
+		zz_group = {
+		}
+	}
+	phases = {
+		zz_phase = {
+			future_phases = {
+				zz_phase = {
+					takeover_type = points
+					takeover_points = -10
+				}
+			}
+		}
+	}
+}

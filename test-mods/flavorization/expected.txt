@@ -1,0 +1,2 @@
+error field-missing common/flavorization/zz_tiger_test.txt:11:17: required field `domicile_type` missing
+error validation common/flavorization/zz_tiger_test.txt:13:2: `title_laws = ` is only for type = character or title

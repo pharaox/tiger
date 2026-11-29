@@ -1,0 +1,29 @@
+﻿# Mistakes: the 1.20 names, an administrative government without title_maa_setup, an unknown
+# build queue category, and a house power desc without loc
+zz_government = {
+	mechanic_type = administrative
+	government_rules = {
+		affected_by_development = yes
+		uses_assembly = yes
+		can_sponsor_construction = yes
+	}
+	administrative_title_maa_setup = main_tier_and_top_liege
+	house_power = {
+		value = 1
+		# Mistake: a desc without loc
+		desc = zz_house_power_desc
+	}
+	build_queue_reserve_categories = { gold zz_bogus }
+	color = { 1 1 1 }
+}
+
+# Mistakes: main_tier_and_top_liege outside administrative governments, and noble families
+# without house power
+zz_government_2 = {
+	mechanic_type = feudal
+	government_rules = {
+		noble_families = yes
+	}
+	title_maa_setup = main_tier_and_top_liege
+	color = { 1 1 1 }
+}

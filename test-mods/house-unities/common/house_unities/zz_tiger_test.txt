@@ -1,0 +1,21 @@
+﻿# valid: an icon, as every vanilla 1.21 house unity has, and a stage whose files are named after
+# its icon, as the 1.21 merchant stages do
+zz_tiger_test_unity = {
+	default_value = 0
+	icon = "gfx/interface/icons/flat_icons/house_unity.dds"
+	zz_tiger_test_stage = {
+		icon = divided
+		points = 40
+	}
+	# deliberate mistake: an icon whose files don't exist
+	zz_tiger_test_stage_2 = {
+		icon = zz_no_such_icon
+		points = 60
+	}
+}
+
+zz_tiger_test_unity_2 = {
+	default_value = 0
+	# deliberate mistake: a missing file
+	icon = "gfx/interface/icons/flat_icons/zz_no_such_icon.dds"
+}

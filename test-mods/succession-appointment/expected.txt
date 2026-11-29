@@ -1,0 +1,1 @@
+error validation common/succession_appointment/zz_tiger_test.txt:4:2: `keep_top_tier_titles_together` has been replaced by `limit_to_de_jure`, with the opposite meaning

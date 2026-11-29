@@ -1,0 +1,14 @@
+﻿# OK
+zz_flavor_ok = {
+	type = character
+	gender = male
+	tier = duchy
+	realm_laws = { male_only_law }
+	title_laws = { male_only_law }
+}
+
+# Mistake: title_laws only apply to characters and titles
+zz_flavor_bad = {
+	type = domicile
+	title_laws = { male_only_law }
+}

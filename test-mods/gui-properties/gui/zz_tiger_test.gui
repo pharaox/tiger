@@ -1,0 +1,19 @@
+﻿window = {
+	name = "zz_tiger_test_window"
+
+	widget = {
+		# valid: the blocks vanilla 1.21 uses
+		draggable_behavior = {
+			draggable_id = "zz_tiger_test"
+		}
+		drop_target = {
+			accept_draggable_id = "zz_tiger_test"
+		}
+	}
+
+	widget = {
+		# deliberate mistakes: values instead of blocks
+		draggable_behavior = "zz_tiger_test"
+		drop_target = yes
+	}
+}

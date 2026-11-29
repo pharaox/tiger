@@ -1,0 +1,12 @@
+﻿# OK: a title type with properties
+title_type_zz_test = {
+	prefix = zztest
+	trade_post = yes
+	domicile_type = estate
+	landless = yes
+	house_title = no
+	properties = {
+		landless = yes
+		can_use_nomadic_naming = no
+	}
+}
