@@ -3,7 +3,8 @@
 
 Usage: python3 test_mods.py TIGER GAME_DIR [--write] [MOD_DIR...]
 A test mod is a folder with a descriptor.mod, the test files and an expected.txt. Without
-MOD_DIR, runs every folder in .claude/test-mods. Tiger runs single-threaded with an empty config.
+MOD_DIR, runs every folder in .claude/test-mods. Tiger runs multi-threaded (the reports are
+sorted) with an empty config.
 --write saves the reports as expected.txt instead of comparing.
 """
 import difflib, json, os, signal, subprocess, sys, tempfile
@@ -18,9 +19,8 @@ def fmt(loc):
 
 def reports(tiger, game, mod):
     with tempfile.NamedTemporaryFile(suffix=".conf") as conf:
-        env = dict(os.environ, RAYON_NUM_THREADS="1")
         cmd = [tiger, "--game", game, "--config", conf.name, "--json", os.path.join(mod, "descriptor.mod")]
-        out = subprocess.run(cmd, capture_output=True, text=True, env=env, check=True).stdout
+        out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
     lines = []
     for r in json.loads(out):
         locs = r.get("locations") or [{"path": "?"}]

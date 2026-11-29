@@ -66,7 +66,7 @@ Follow upstream's conventions for marking judgement calls:
 - **Guess**: `TODO: verify ...` (`# TODO: verify scope type` in `on_action.rs`). This includes following vanilla where the docs are silent and vanilla uses the form only a few times (e.g. an undocumented root), which only a game test can settle.
 - **Version markers**: `LAST UPDATED <GAME> VERSION <version>` above a table means the whole table was checked against the source its comment names, for that version. Update the marker only after such a check.
 - **Argument types** in the trigger and effect tables:
-  - Triggers follow the `Traits:` line of the docs: "Database key" means `Item`, scope or target means `Scope`, both mean `ScopeOrItem`.
+  - Triggers follow the `Traits:` line of the docs: "Database key" means `Item`, or `ScopeOrItem` when the entry also has a `Supported Targets:` line; "scope" or "target" means `Scope`.
   - Effects follow the docs examples plus vanilla usage. If vanilla uses bare keys anywhere, use `ScopeOrItem`. Confirm with a vanilla run.
 
 ### Idioms

@@ -35,11 +35,11 @@ Update tiger's CK3 support to a new game version: the engine tables, the loaders
 
 ## Guidelines
 
-- **Stop at the end of every workflow step**, not after every sub-step. Within a step, work on your own: apply the rules already agreed, and log every judgement call in the plan instead of stopping: the docs text, the vanilla evidence, what you did, and whether a game test could settle it. At the stop, show what changed, explain the tiger concepts involved, and go through the logged calls. Commit only after the user has reviewed the step.
+- **Stop at the end of every workflow step**, not after every sub-step. Within a step, work on your own: apply the rules already agreed, and record each judgement call in the update's plan instead of stopping, with the docs text, the vanilla evidence and what you did. A question that a game test can settle is not a judgement call: write it up as a game test (see below). Leave out straightforward calls, such as a rename that vanilla's own diff shows. At the stop, show what changed, explain the tiger concepts involved, and go through the new calls and tests. Commit only after the user has reviewed the step.
 - **Self-audit before showing a step.** Check it against the [Conventions](../../CLAUDE.md#conventions). Confirm any decision that makes a check stricter, e.g. making an argument scope-only, with a vanilla run.
 - **Fix only false positives caused by the update.** Pre-existing tiger gaps are out of scope, except mismatches between the tables and the logs or game files, and contradictions between the docs (old or new) and tiger that vanilla settles in favour of the docs. Fix those alongside, and give each a row in the catalogue of changed checks. Record the other pre-existing gaps you find in [follow-up.md](../../docs/follow-up.md).
 - **Keep upstream bugs out of the update.** A bug found along the way that the update didn't cause goes in a separate commit. Don't trust a helper's name: read what it does.
-- **Keep a working plan** in `.claude/plans/ck3-<version>-update.md` with progress, run results and the report group changes of each step, findings, the judgement calls, and a "How to resume" section. Update it after every step. The 1.20 plan (`.claude/plans/ck3-1.20-update.md`) shows the structure.
+- **Keep a working plan** in `.claude/plans/ck3-<version>-update.md` with progress, run results and the report group changes of each step, findings, references to the judgement calls and game tests, and a "How to resume" section. Update it after every step. The 1.20 plan (`.claude/plans/ck3-1.20-update.md`) shows the structure.
 - **Keep a catalogue of changed pre-existing checks** in [changed-checks.md](../../docs/changed-checks.md): a new section for the version, one row per change, with its direction (relaxed, tightened, both), evidence and commit. Include gaps fixed alongside and checks the update had silently disabled. Update it after every step; it is what reviewers need most.
 - **Game tests**: When the docs, vanilla and the binary don't settle a question, write an in-game test in [game-tests.md](../../docs/game-tests.md) under the next T number: the files to create, a control that must work and one that must fail, and how to read the result. Ask the user to run it, then record the result there and apply it.
 - **Keep this skill up to date.** After every step, add new lessons here or to [examples.md](examples.md).
@@ -67,17 +67,22 @@ RAYON_NUM_THREADS=1 ./target/release/ck3-tiger --game <game-dir> --config <empty
 
 Summarize them with `scripts/groups.py`.
 
+For the mod baselines, run copies of each mod's conf (full, and without the block that hides the outdated tiger's false positives). Tiger resolves a relative `load_mod` `modfile` from the conf's folder, so make it absolute in the copies.
+
 ### 3. Mechanical Update
 
-One commit per sub-step.
+One commit per sub-step. Since the review comes at the end of the step, snapshot the changed files after each sub-step (`tmp/step3/snap-3.N/`) and commit from the snapshots in order after the review. Insert new table entries at their place instead of re-sorting a table: tables that look sorted often aren't quite, and a re-sort moves unrelated lines.
 
 1. **Version**: `GAME_CONSTS.version` in `ck3-tiger/src/lib.rs`.
 2. **Datatypes**: Run `cargo run -p utils --bin munch-data-types -- --game ck3 --logs <logs>/data_types --out tiger-tables/src/ck3/include/`. Review the diff, restore any hand refinements the tool overwrote, and add new datatypes until it compiles.
+   - Refinements of renamed datafunctions vanish with the old name: carry them over (1.21: `GetBuilding` became `GetBuildingType`, and lost its `IType(Item::Building)`).
+   - The dump gives no argument types, so every argument comes out `DType(Unknown)`. The dump calls key lookups "Get the X object with the provided key in their database": type the new ones as `IType(Item::X)` when tiger loads the item, and list the others in the plan for step 5 (`scripts/check_tables.py todos`).
 3. **Scopes**: Add and remove `Scopes` flags in `src/scopes.rs`, together with the CK3 name and display mappings, then follow the compile errors. Give new flags the bits that removed flags freed, so that no gaps remain. Add the new prefixed links to `needs_prefix` in `src/ck3/scopes.rs` too; nothing fails without them, but the hint for a bare key is lost.
 4. **Event targets** (`src/ck3/tables/targets.rs`, from `event_targets.log`):
    - Targets with `Requires Data: yes` go in `SCOPE_PREFIX`, all others in `SCOPE_TO_SCOPE`.
    - Removed targets go in `SCOPE_TO_SCOPE_REMOVED`.
    - Check existing targets for changed input or output scopes.
+   - Links written as a call (1.21: `variable_map(name|key)`) don't fit the prefix table; record them as a follow-up.
 5. **On actions** (`src/ck3/tables/on_action.rs`, from `on_actions.log`):
    - Add the `From Code: Yes` entries, with scopes from the comments in vanilla `common/on_action`.
    - Mark scopes that are used but undocumented with `# undocumented`, scopes the docs say may not be set with `# may be unset`, and guessed scope types with `# TODO: verify scope type`.
@@ -85,26 +90,34 @@ One commit per sub-step.
 6. **Modifiers** (`src/ck3/tables/modifs.rs`, from `modifiers.log`):
    - Check the `lookup_modif` patterns first, since many modifiers are generated (per terrain, per skill, ...).
    - Renamed modifiers go in `MODIF_REMOVED_TABLE`.
-   - Check every static modifier against the localization. A modifier without the standard keys usually needs a `SPECIAL_MODIF_LOC_TABLE` entry.
+   - Check every static modifier against the localization. A modifier without the standard keys usually needs a `SPECIAL_MODIF_LOC_TABLE` entry. Run the check for both versions and diff the misses: loc keys renamed for existing modifiers show up only that way (1.21: `MOD_CONSTRUCTION_*` became `MOD_BUILDING_CONSTRUCTION_*`). Fix the misses that the old version already had too, before the table's marker claims a full check.
+   - New use areas in the log (1.21: `trade_route`, `trade_market`, `road`) need new `ModifKinds` in `src/ck3/modif.rs`, with their display names, and the effects that add such modifiers need their kind in `get_modif_kinds` (`src/ck3/data/modifiers.rs`). Changed use areas of generated modifiers are in the `lookup_modif` patterns.
 7. **Triggers, effects, iterators**: Run `cargo run -p utils --bin munch-script-docs -- --game ck3 --gamefiles <new-game-dir> --logs <logs> --out src/ck3/tables`. It adds `UncheckedTodo` entries for new items and marks removed ones with `// TODO: REMOVED`. Then, by hand:
-   - Give every new entry real validation, based on the docs and vanilla usage. A worksheet with the docs entry, any reference entry, and the vanilla usage per name helps.
+   - Give every new entry real validation, based on the docs and vanilla usage. A worksheet with the docs entry, any reference entry, and the vanilla usage per name helps. Scan the game files once with a combined regex; a scan per name takes over ten minutes.
+     - The tool leaves new iterators' output scopes as `UncheckedTodo`: take them from "Supported Targets". Fields of their own (in the docs' examples) go in `validate_iterator_fields`, and targets evaluated in the outer scope in `precheck_iterator_fields`.
+     - A compare trigger whose docs show a `target` and `value` block is a block trigger, whatever its `Traits:` line says. Vanilla may also use it as `trigger(target)`: list vanilla's `name(...)` forms that `TRIGGER_COMPLEX` lacks.
+     - Only the entries the tool added in this update are in scope; older `UncheckedTodo` entries are upstream's.
      - Complex block effects get a function in `src/ck3/effect_validation.rs`.
      - Fields specific to an iterator go in `validate_inside_iterator` (`src/ck3/validate.rs`).
      - New `trigger(arg)` forms go in `TRIGGER_COMPLEX`.
-   - Turn `// TODO: REMOVED` markers into `Removed(...)` entries or `ITERATOR_REMOVED` entries.
+   - Read each new entry's whole docs text, not only its `Traits:` line: fields named in the description (1.21: "Use 'include_inactive = yes'"), the `name(arg)` form after the usage, and the forms of the examples. Fields that the docs and vanilla don't show aren't added by analogy with a similar effect.
+   - Turn `// TODO: REMOVED` markers into `Removed(...)` entries or `ITERATOR_REMOVED` entries. Search all of `src/` for each removed name: it can also be in `TRIGGER_COMPLEX` or in a value table (1.21: `county_opinion` in `DANGER_TYPES`).
    - The tool **doesn't detect changed docs** of existing entries. Diff the old and new logs per entry and review each change.
    - Values of item types that aren't loaded yet stay `Unchecked` with a `TODO: <version>` marker, to be resolved in step 5.
    - Split this into several commits, e.g. iterators and removals, new entries, changed entries.
 8. **Common dirs**: Regenerate `COMMON_DIRS` in `src/ck3/tables/misc.rs` from `find game/common -type d`, then prune by hand.
 9. **Defines** (`src/ck3/tables/defines.rs`): Run `scripts/defines_diff.py <old-root> <new-root>`. Add the new defines in sorted order, with the types of their closest siblings in the table (upstream uses `Number` even for whole numbers), and remove the ones the new version dropped. A vanilla run shows missing ones as "unknown define".
+   - `defines_diff.py` gives lists as `NumberList`. Colors are `Color3` (3 numbers) or `Color` (4), like their siblings.
    - Each root needs its own copy of `jomini/`, frozen with `game/`. Roots that link the live `jomini/` hide every jomini change (1.20 was diffed this way).
    - A file in `game/common/defines` replaces the `jomini/common/defines` file of the same path, so the replaced file's defines don't count.
 10. **Other per-version tables**:
     - **Sounds** (`src/ck3/tables/sounds.rs`): the bank files store event names compressed, so ask the user for a dump. In game with `-debug_mode`, the console command `explorer` opens the object explorer; its "Audio Events" table can be dumped to CSV (rows with a `Path` are the events and snapshots). Merge the new paths next to their neighbours.
     - **DLC music** (`DLC_MUSIC` in `src/ck3/tables/misc.rs`): the top-level keys under `game/dlc/*/music/`, except `music_player_categories`.
     - **Religion terms** (`CUSTOM_RELIGION_LOCAS` in `tiger-tables/src/ck3/misc.rs`): the `Faith.random_` values in the datatypes dump.
-    - **Loc tables** (`src/ck3/tables/localization.rs`): code-supplied `$PARAM$` placeholders (`BUILTIN_MACROS`) and `#TOOLTIP:` tags (`COMPLEX_TOOLTIPS`, from `localization/english/tooltip_structs_l_english.yml`). Upstream confirmed the tag value types in game.
-    - **Version markers**: list every `LAST UPDATED CK3 VERSION` below the new version (`grep -rn 'LAST UPDATED CK3' src tiger-tables`). Check each table against the source its comment names, and update the marker only for tables checked in full (see the [Conventions](../../CLAUDE.md#conventions)).
+    - **Loc tables** (`src/ck3/tables/localization.rs`): code-supplied `$PARAM$` placeholders (`BUILTIN_MACROS`) and `#TOOLTIP:` tags (`COMPLEX_TOOLTIPS`, from `localization/english/tooltip_structs_l_english.yml`). Upstream confirmed the tag value types in game. Add every tag that the tooltip structs use; a tag whose value type is unknown gets `None` and a TODO, since a missing tag's value is checked as a loc key.
+    - **Version markers**: list every `LAST UPDATED CK3 VERSION` below the new version (`grep -rn 'LAST UPDATED CK3' src tiger-tables`). Check each table against the source its comment names, and update the marker only for tables checked in full (see the [Conventions](../../CLAUDE.md#conventions)). `scripts/check_tables.py markers` tells which sources didn't change.
+
+Before showing the step, run `scripts/check_tables.py all` and resolve or explain every line. It finds the gaps that a vanilla run can't show, because vanilla doesn't use the construct (1.21: on the first step-3 result, it found the table gaps that a second, independent update of tiger had found, and one that both had missed).
 
 ### 4. Checkpoint
 
@@ -165,9 +178,10 @@ The scripts are in `scripts/` in this skill's folder.
 
 - `scripts/groups.py <run>.json <out>.txt`: Report counts by severity and key, and by group.
 - `scripts/compare_runs.py <old>.json <new>.json [--min N] [--area <prefix>]`: Group count changes between two runs, largest first.
-- `scripts/test_mods.py <tiger> <game-dir> [--write] [<mod-dir>...]`: Runs the test mods in `.claude/test-mods/` (or the ones given) and compares their reports with their `expected.txt`, or writes it with `--write`. All of them take about two minutes.
+- `scripts/test_mods.py <tiger> <game-dir> [--write] [<mod-dir>...]`: Runs the test mods in `.claude/test-mods/` (or the ones given) and compares their reports with their `expected.txt`, or writes it with `--write`. Tiger runs multi-threaded there, about 5 s per test mod; pass only the test mods a change affects.
 - `scripts/same_reports.py <old>.json <new>.json [--list N]`: Whether two runs have exactly the same reports, in the same order, and the largest groups of those that differ (including severity changes).
 - `scripts/timeline.py <V_old>.json <V_new0>.json <step>.json ... [--up|--down] [--key REGEX]`: For each group that changed between the first and the last run, whether vanilla or a tiger step changed it, and the steps where its count changed. Loading many runs takes a minute or two.
 - `scripts/defines_diff.py <old-root> <new-root> [<table>]`: Defines added and removed between two game versions, compared with tiger's defines table.
+- `scripts/check_tables.py <check> --old <old-logs> --new <new-logs> [--all] [--base <rev>] [--game <game-repo> --old-tag <tag> --new-tag <tag>]`: Cross-checks the tables against the script docs: trigger argument types against their `Traits:` lines (`traits`), dropped names still in `src/` (`removed`), docs fields against validator fields (`params`), `name(arg)` forms (`calls`), open TODOs and untyped key lookups (`todos`), and the sources of version markers (`markers`). By default it checks only entries that are new or changed in the new docs; `--all` checks every entry. Every line is something to look at, not necessarily a bug.
 - `scripts/toplevel.py <file>... [--field <name>]`: How many items use each top-level field, or the values of one field. Its `items()` function parses a file for ad hoc surveys of vanilla usage.
 - `scripts/deterministic-hasher.patch`: The local patch for byte-identical runs (see [Context](#context)).
