@@ -250,6 +250,7 @@ These TODOs follow a form vanilla already uses, so a normal observer-mode run te
 - Check: start a game and look at Paris: what is its faith? Also `error.log` for `2333`, `religion` or `zz_tiger_test_provinces`.
 - Orthodox: `religion` still works; warn Deprecated ("should use `faith` instead of `religion`"), as for characters. Catholic (the vanilla rite) or no faith: stop accepting it. If Paris keeps its vanilla buildings, the file merged with vanilla's instead of replacing it, and the test is void.
 - **Result (1.20.1.2):** Paris had no Notre Dame, so the test entry replaced vanilla's, and Paris was catholic with no errors: `religion` has no effect. Tiger reports it as unknown (`f063dca0`).
+- 1.21 vanilla uses `religion` again, in 267 provinces, always with a `rite`; T73b tests it on 1.21.
 
 ### T18. Default icon for doctrines and doctrine groups without their own icon
 
@@ -1441,3 +1442,238 @@ Outcomes:
 - No "override: fired", or the vanilla event window opens, and no errors that settle it: the override didn't take. Rerun with the file in the vanilla file's folder. If it works there, overrides must be in the same folder, and tiger should report one that isn't.
 
 **Result (1.20.1.2):** the game logs the same 7 errors as tiger, at the same lines: "Unknown trigger: ecumenical_council_is_elderly_trigger" and "Unknown effect: save_major_scopes_effect" in the override file, and the vanilla local trigger and the missing trigger in the other file. There is no duplicate-event error. The override fired from `events/`, so it can be in another folder. The own local trigger gave only "= no: passes", matching the control (age under 50). For both the vanilla local trigger and the missing trigger, both "= yes" and "= no" passed: the game drops an unknown trigger, and the limit passes. An override sees only the local triggers and effects of its own file, as tiger assumes, so tiger stays as it is. A mod that overrides an event must copy the local triggers and effects it uses; one it misses loses its condition.
+
+## CK3 1.21: update (T66 and later)
+
+Questions from the 1.21 update that the docs, vanilla and the binary don't settle. Files use the prefix `zz_tiger_test5`.
+
+Running order for the open tests (one session, four starts; the files are in `tmp/test_mod`). After each start, check `error.log` for `zz_tiger_test5` first.
+
+1. **1066, a Catholic count or duke** (e.g. in France): T66, T68, T69, T75, T77 (in `capital_province`), T78, T79, T80, T81, T82, T83, T84, T85, T86 a to c, T72a, T73b, T74.
+2. **867, any ruler:** T73a (Aksum), T72b (a tribal county with furs).
+3. **1066 merchants bookmark** (`bm_1066_merchants`, needs EP5): T86d with the custom merchant; then a merchant company head with a trade route, an army and a domicile for T70 and T71.
+4. **A Japan start with house blocs** (TGP): T76, as a member of a bloc.
+
+Run on 2026-11-29 by Claude with Unop's `unop-drive-game` skill (playset Unop, Debug Toggle and the test mod). The evidence (logs, console run files, screenshots) is listed in `tmp/game-test-results.md`. T76 stays open.
+
+### T66. `scheme_discovery_chance_mult` after 1.21
+
+- The 1.21 patch notes say "Removed the deprecated scheme_discovery_chance_mult modifier", but the 1.21 `modifiers.log` still lists it (use area character), the binary has the string, and vanilla still uses it: `common/religion/holy_site_types/00_holy_site_types.txt` (two `faith_character_modifier_scaled` blocks) and `common/modifier_definition_formats/00_definitions.txt`. Tiger accepts it as a character modifier (`src/ck3/tables/modifs.rs`).
+- File `common/modifiers/zz_tiger_test5_modifiers.txt`:
+
+  ```paradox
+  zz_tiger_test5_discovery = {
+  	scheme_discovery_chance_mult = 0.5
+  }
+  zz_tiger_test5_control = {
+  	zz_tiger_test5_no_such_modifier_mult = 0.5
+  }
+  ```
+
+- File `localization/english/zz_tiger_test5_l_english.yml`, with `l_english:`, `zz_tiger_test5_discovery: "T66 discovery"` and `zz_tiger_test5_control: "T66 control"`.
+- Tiger reports only the control's unknown modifier on the test mod.
+
+Check:
+1. `error.log` right after loading: the control must be reported, which shows how the game reports an unknown modifier. Look for any error that names `scheme_discovery_chance_mult`, in the test file or in vanilla's holy site types.
+2. `effect = { add_character_modifier = zz_tiger_test5_discovery }`, then hover the modifier on your character: is there a line for scheme discovery chance (+50%)?
+3. Start a hostile scheme (e.g. Murder) against a courtier, and compare its discovery or secrecy breakdown before and after step 2.
+
+Outcomes:
+- Reported like the control: the modifier is gone. Tiger reports it as removed in 1.21, and the vanilla uses are bugs.
+- No error, the tooltip line shows, and the scheme breakdown changes: it still works, and tiger stays as it is. The patch note is wrong.
+- No error and a tooltip line, but no change to any scheme: the modifier is still registered but does nothing. Tiger warns that it has no effect since 1.21.
+- Result: Partly settled (2026-11-29, by Claude with the drive-game skill): no load error (the control is "Unknown modifier type"), and the modifier's tooltip has "Scheme Discovery Chance: +50%", so it is still registered; but a murder scheme's secrecy and its breakdown don't change. Tiger reports it as untidy, "may have no effect". Whether code reads it elsewhere is untested.
+
+### T67. Audio events of 1.21
+
+- EP5 brings new sound banks, and vanilla 1.21 uses EP5 events that tiger's sounds table lacks (5 in the defines, e.g. `event:/DLC/EP5/SFX/UIX/ep5_uix_trade_route_create`). The bank files store the names compressed, so the table needs a dump, as T19 did for 1.20.
+- No files. Launch with `-debug_mode`, run `explorer`, open the Audio Events table and dump it to CSV, then copy it to `tmp/audio-events-1.21.csv`.
+- Result: the table gets every event and snapshot with a `Path`.
+- **Done** (2026-11-28) with ProZeratul's dump in PR #1 on pharaox/tiger (`6c995c1b`): 108 entries added (nearly all EP5), and 2 EP3 scheme events dropped, which vanilla 1.21 doesn't use. The 151 unknown-sound reports on EP5 events in vanilla are gone.
+
+### T68. Scope arguments that the 1.21 patch notes announce
+
+- The patch notes say "Many triggers and effects now accept scopes, including start_war, has_cb_on, ai_start_best_war, spawn_army, ... and the court position aptitude trigger", but the docs of these didn't change, and vanilla passes only keys. Tiger accepts keys only: `cb`/`casus_belli`, men-at-arms `type`, and `aptitude`'s `court_position`.
+- File `events/zz_tiger_test5_events.txt`, with `namespace = zz_tiger_test5`, and a hidden `zz_tiger_test5.68` character event whose `immediate`:
+  - saves `casus_belli_type:claim_cb`, `men_at_arms:light_footmen` and `court_position_type:court_physician_court_position` as `t68_cb`, `t68_maa` and `t68_cp`;
+  - logs `T68 has_cb_on scope` if `has_cb_on = { target = root cb = scope:t68_cb }` is false (it can't be true on yourself; only errors matter), and the same with `cb = claim_cb` (control) and `cb = scope:t68_maa` (must fail);
+  - logs `T68 aptitude scope` if `aptitude = { court_position = scope:t68_cp value >= 0 }`, with the key as control and `scope:t68_maa` as the must-fail case;
+  - runs `spawn_army = { name = t68 location = capital_province men_at_arms = { type = scope:t68_maa stacks = 1 } }`, and the same with `type = light_footmen`;
+  - has `start_war` with `cb = scope:t68_cb` and `ai_start_best_war` with `cb = { scope:t68_cb }` (its `cb` is a list) under `limit = { always = no }`, so only load errors count.
+- Check: `error.log` at load and after `event zz_tiger_test5.68`, `debug.log` for the `T68` lines, and whether two armies spawned.
+- Outcomes: scope forms that give no errors while the must-fail case does are accepted, and tiger takes `ScopeOrItem` there. Scope forms that error like the must-fail case stay rejected.
+- Result: **Done** (2026-11-29): the scope forms work. `has_cb_on`: `cb = scope` (claim_cb) true like the key, and a scope of a cb the player can't use false like its key; a cb that doesn't resolve counts as true (`scope:t68_maa`, an unknown key), so the must-fail case can't fail. `aptitude`: the scope form false at every level like the key, the men-at-arms scope true at every level (ignored). `spawn_army` with `type = scope:t68_maa`: both armies spawned (+200 special soldiers). `start_war` and `ai_start_best_war`: no load error. Tiger takes `ScopeOrItem` (or item or target) in all five.
+
+### T69. The 1.21 `#TOOLTIP:` tags
+
+- 1.21 adds `DISTRICT`, `TRADE_GOOD_TYPE`, `TRADE_GOOD_CATEGORY_TYPE` and `TRADE_GOOD_CATEGORY_LEVEL` with a `$DESC_KEY$`, and `BUILDING_INSTANCE`, `TRADE_MARKET` and `TRADE_ROUTE` with an `$ID$` (`tooltip_structs_l_english.yml`). Tiger takes the `$ID$` ones as runtime ids and the first three as district and trade good keys (unchecked until those items load), and leaves the value of `TRADE_GOOD_CATEGORY_LEVEL` unchecked.
+- File `localization/english/zz_tiger_test5_l_english.yml`, with a desc `zz_tiger_test5_t69_desc` for a test event `zz_tiger_test5.69`, one line per case:
+  1. `#TOOLTIP:DISTRICT,villages_district Villages#!`
+  2. `#TOOLTIP:TRADE_GOOD_TYPE,trade_good_grain Grain#!`
+  3. `#TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_luxury Luxury#!`
+  4. `#TOOLTIP:TRADE_GOOD_CATEGORY_LEVEL,trade_category_luxury Luxury level#!`
+  5. `#TOOLTIP:DISTRICT,zz_no_such_district Control#!` (must show nothing or an error)
+- Check: `event zz_tiger_test5.69`, hover each line, and `error.log`.
+- Outcomes: a line that shows its item's tooltip confirms that tag's key type; line 4 shows what `TRADE_GOOD_CATEGORY_LEVEL` takes.
+- Result: **Done** (2026-11-29): `DISTRICT`, `TRADE_GOOD_TYPE` and `TRADE_GOOD_CATEGORY_TYPE` show their item's tooltip; `DISTRICT` with a bogus key shows nothing, without an error. `TRADE_GOOD_CATEGORY_LEVEL,trade_category_luxury` shows the raw tag and logs "Unlocalized text"; vanilla never uses it, and tiger leaves its value unchecked.
+
+### T70. Smaller 1.21 questions
+
+- Tiger guesses these; vanilla uses none of them in a way that settles it:
+  - a. `has_trade_good_type`: the docs give `trade_good_type` scope but describe "the scoped Trade Route".
+  - b. `monopoly_type`: settled (2026-11-28) by the docs of `create_trade_monopoly`, whose `type` is `<exploitative/normal>`; no longer part of the test.
+  - c. `army_number_maa_regiments_of_type` and `..._of_base_type`: the docs show only the link form (`army_number_maa_regiments_of_type:crossbowmen`); tiger also accepts the block form of the character versions.
+  - d. `acumen`: the docs say domicile scope; a vanilla decision uses it in character scope (`gdp_merchant_decisions.txt`).
+  - e. `duration_desc` in timed modifiers: the docs of `add_competitiveness_modifier_for_character` and of `add_trade_market_modifier` read like `add_character_modifier`'s, and mention only `desc`. Tiger takes `duration_desc` in the `add_*_modifier` effects (vanilla uses it with `add_county_modifier`), but not in `add_competitiveness_modifier_for_character`.
+  - f. Durations of timed trade effects: tiger takes the duration of `add_trade_good_price_modifier`, `add_price_modifier_for_character` and `create_commission_trade_route` as optional. Their docs show `years = 10` without "optional" (the commission route "expires after the given duration"), and vanilla always gives one (111 of 111, 1 of 1). Run each without a duration and check `error.log` and whether the modifier or route appears.
+- File `events/zz_tiger_test5_events.txt`, hidden event `zz_tiger_test5.70` (play a merchant with a trade route, a raised army and a domicile). It logs a `T70` line for: a. `has_trade_good_type` in a `trade_good_type` scope and in a `random_trade_route`; c. the link form (`set_variable` from `army_number_maa_regiments_of_type:light_footmen`, logged) and the block form (`army_number_maa_regiments_of_type = { type = light_footmen value >= 0 }`) in a `random_army`; d. `acumen >= 0` in character and domicile scope. e. `add_competitiveness_modifier_for_character` with `duration_desc`, in a `random_held_trade_market`. f. `add_trade_good_price_modifier`, `add_price_modifier_for_character` and `create_commission_trade_route` (commissioner your liege, destination that market) without a duration; it logs whether the route was created.
+- Check: `error.log` at load and after the event, and `debug.log`.
+- Outcomes: whatever logs an error like the bogus values is wrong in tiger's table, and the TODOs get resolved either way.
+- Result: **Done** (2026-11-29). a: route scope is a load error ("Inconsistent trigger scopes"); tiger is right. c: the army block form is a load error ("Failed to read 'type'"); tiger now takes a compared value only (the docs' Traits). d: character scope is a load error; tiger is right. e: `duration_desc` runs like `desc`, a bogus key gives "Failed to read"; tiger accepts it. f: no errors without a duration, but the commission route "Ends in 0 days" (with `years = 1`, 12 months); tiger requires the route's duration, and the two price modifiers stay optional (effect untested). Also found: `primary_good = trade_good_grain` is a load error ("Failed to find a valid event target link"), so it takes only a target, despite the docs example.
+
+### T71. Trade loc keys and roots (batch 2)
+
+- Tiger guesses these (`TODO: verify` in `src/ck3/data/trade.rs`). The docs are silent, there's no `.info` for trade tasks and graphics, and vanilla can't settle them:
+  - a. Toll levels: the GUI shows `[TollLevel.GetName]`, and tiger requires the loc key `<key>`, which vanilla has for every level.
+  - b. Trade tasks: the binary reports "No localized name for trade task type" and "No localized description for trade task type", and has a `_gui_name` suffix. Tiger requires `<key>`, `<key>_desc` and `<key>_gui_name`, which vanilla has for every task (only tasks have `_gui_name` keys).
+  - c. Trade task `aptitude`: tiger roots it in the trader (character); vanilla uses `martial`, `intrigue` and `assigned_trade_route` in all 3 tasks.
+  - d. Trade goods graphics `minimum_produced`: tiger roots it in a province; vanilla only uses `minimum_produced_default = 100`.
+- Files:
+  - `localization/replace/english/zz_tiger_test5_replace_l_english.yml` (overrides of vanilla keys need `replace`): `toll_level_low_tolls: "T71 low"`, `negotiate_deals: "T71 name"` and `negotiate_deals_gui_name: "T71 gui name"`; `localization/english/zz_tiger_test5_l_english.yml`: `zz_tiger_test5_task_a: "T71 a"` and `zz_tiger_test5_task_b_desc: "T71 b"`.
+  - `common/trade_tasks/zz_tiger_test5_trade_tasks.txt`: two tasks without `default`, `zz_tiger_test5_task_a` and `zz_tiger_test5_task_b`, copied from vanilla's `oversee_caravans`, whose `aptitude` is `{ value = 0 if = { limit = { is_alive = yes } add = 21 } }`.
+  - `common/trade_goods_graphics/zz_tiger_test5_graphics.txt`: a copy of vanilla's `grain` entry as `zz_tiger_test5_grain`, with `minimum_produced = { value = 100 if = { limit = { is_alive = yes } add = 0 } if = { limit = { is_coastal = yes } add = 0 } if = { limit = { tier = tier_county } add = 0 } }` (character, province and title triggers).
+- Check: `error.log` right after loading. Then play a merchant: open a market's toll level and the trader assignment for a trade route, look at the map where grain is produced, and read `error.log` again.
+- Outcomes:
+  - a. "T71 low" shows as the toll level: the key is right.
+  - b. Load errors give a missing description for task a and a missing name for task b: `<key>` and `<key>_desc` are right. "T71 gui name" shows in the trader UI: `_gui_name` is the task's.
+  - c. Tasks a and b show the top aptitude level (21) with no scope error: the root is the trader. The lowest level and an `is_alive` scope error: it isn't a character.
+  - d. The two triggers whose scope isn't the root give scope errors, and the third doesn't. If all three give errors, there is no root scope.
+- Result: **Done** (2026-11-29). a: `GetTollLevel('toll_level_low_tolls').GetName` = "T71 low"; right. b: the game asks only for `<key>_gui_name` and `<key>_desc`, and the trader's task tooltip shows those; tiger no longer requires `<key>`. c: the test task shows the top level ("Trade Capacity +10%") without errors, so the root is the trader; right. d: an inline block is a load error ("Failed to read named value or literal"), and so is a named script value with logic ("Matching scriptvalue ..., but of wrong type"); tiger now takes a number or a simple named value.
+
+### T72. District loc and county production modifiers (batch 1)
+
+- a. District names: tiger requires the loc key `<key>` (`TODO: verify` in `src/ck3/data/districts.rs`). The docs name no loc, but the GUI shows `[DistrictType.GetNameNoTooltip]` (`cooltip.gui`), loc uses `GetDistrictType(...).GetName`, and vanilla has `<key>` for all 352 districts.
+- b. `trade_good_<good>_production_add` in `county_potential_trade_good_modifier`: the 1.21 `modifiers.log` gives these the use area province only, so tiger reports them in county blocks (215 vanilla uses, in the tribal economy district buildings).
+- Files: `localization/replace/english/zz_tiger_test5_replace_l_english.yml` with `guild_district: "T72 guild"`.
+- Check: a. open the holding view of a city with a guild district. b. In a tribal county whose capital has furs as a potential trade good and a tribal economy district building (`00_tribal_economy_and_prestige_district_buildings.txt:382`, `trade_good_furs_production_add`), compare the furs production breakdown with the building's `county_potential_trade_good_modifier`.
+- Outcomes: a. "T72 guild" shows: the key is right. b. The production shows the county block's modifier: county blocks take province modifiers, and tiger's kind check is wrong there. It doesn't: the vanilla uses are bugs.
+- Result: **Done** (2026-11-29). a: `GetDistrictType('guild_district').GetName` = "T72 guild"; right. b: a hunters' lodge built in Onsthia (867) adds "Hunters' Lodges (Onsthia) +5.0" to the furs breakdown (besides its +5% need bonus), and removing it removes it; tiger accepts province modifiers in `county_potential_trade_good_modifier`.
+
+### T73. Province history: repeated `rite` and `religion` (batch 4)
+
+- a. Vanilla 1.21 sets two rites in 900 provinces, e.g. `rite = coptic_rite` then `rite = ethiopian_rite` in Aksum (8289), mostly as pairs like (`hanafi`, `shafii`) and some exact repeats (`ibadi`, `ibadi`). The docs mention one rite, with a fallback to the faith's mainline rite. Tiger reports the repeat (2,487 reports).
+- b. Vanilla 1.21 uses `religion = <faith>` in 267 new provinces (e.g. `k_baekje.txt`); the province docs give only `faith` (character history has `religion` as a documented compatibility option). Tiger reports `religion` as unknown.
+- a: no files. b: none of the 267 vanilla provinces has `religion` without a `rite`, so the test sets one: `history/provinces/zz_tiger_test5_provinces.txt` with `8283 = { 1066.1.1 = { religion = catholic } }` (Seraye, the capital of `c_serae`; vanilla: Coptic).
+- Check with the console or the county view: a. at 867, the rite of Aksum's county (`c_tigre`, vanilla `rite = coptic_rite` then `rite = ethiopian_rite`); b. at 1066, the faith of `c_serae`.
+- Outcomes: a. the first rite is used: the second is a fallback (tiger should accept repeats); the last is used: the first is dead (tiger is right). b. the faith is the `religion` value: it's an alias like in character history; it isn't: the vanilla uses are bugs.
+- Result: **Done** (2026-11-29). a: Aksum's rite is Ge'ez (`ethiopian_rite`) at 867 and 1066, so the last `rite` wins; right. b: Seraye's province and county faith become Catholicism (rite Roman Rite); tiger accepts `religion` (undocumented).
+
+### T74. Holy site modifier names (batch 6c)
+
+- Vanilla 1.21 adds `name = holy_site_<site>_effect_name` to 268 of the 283 holy site `faith_character_modifier` blocks, but has no loc for any of the 263 keys. The docs don't mention `name`; 1.19 had these keys with loc, and 1.20 dropped both. Tiger takes `name` as a loc key, like `name` in other modifier blocks, and reports the 268 missing keys. The 1.21 patch notes say holy site modifier names "are now localized only when needed".
+- No files. Play a character of a faith that holds Jerusalem (e.g. a Catholic ruler in 1066 with the crusader holy sites), and hover the faith's holy site modifier in the character's modifier list.
+- Outcomes: the raw key `holy_site_jerusalem_effect_name` shows: the names are loc keys and vanilla lacks them (tiger is right). A localized name shows (e.g. the holy site's name): the game falls back, and tiger should accept a missing key.
+- Result: **Done** (2026-11-29): the piety breakdown shows "Holy Site — Rome +20%" (`HOLY_SITE_CHARACTER_MODIFIER_NAME`), both without loc for `holy_site_rome_effect_name` and with it ("T74 Rome name", loaded). Tiger no longer requires the loc.
+
+### T75. Game concepts that share a name with a scope (batch 7)
+
+- 1.21 adds the game concepts `owner` (an alias of `market_owner`, `gdp_game_concepts.txt:62`), `trader` and `interest`. Vanilla loc passes the named scope `owner` to functions as a bare argument, e.g. `SCHEME_OWNER_STUBBORN: "You are [GetTrait('stubborn').GetName( owner )]: $VALUE|+0=$"` (`schemes_l_english.yml:1771`). Tiger lets a game concept win over a named scope of the same name (`src/datatype.rs`, from a pre-1.21 example), and reports 340 such vanilla lines, 307 of them for `owner`: "`owner` is both a named scope and a game concept here" and "owner returns CString but a Character is needed here".
+- In `events/zz_tiger_test5_events.txt`, a character event `zz_tiger_test5.75` whose `immediate` does `save_scope_as = owner`, with desc `zz_tiger_test5_t75_desc` and one option.
+- In `localization/english/zz_tiger_test5_l_english.yml`: `zz_tiger_test5_t75_desc: "Scope: [GetTrait('brave').GetName( owner )]\nControl: [GetTrait('brave').GetName( root )]\nMust fail: [GetTrait('brave').GetName( prosperity )]"`. `prosperity` is a game concept and no scope.
+- Run `event zz_tiger_test5.75` from the console, read the three lines, and check `error.log`.
+- Outcomes: the scope line shows the trait name like the control: the named scope wins as an argument, tiger should check named scopes first there, and the 340 reports go. It looks like the must-fail line (blank, or an error in `error.log`): the game concept wins, and the reports are vanilla bugs.
+- Result: **Done** (2026-11-29): in the event desc, a plain named scope works as a bare argument ("Brave"), but `owner` prints nothing, like the game concept `prosperity`. Tiger is right, and the vanilla reports are vanilla bugs. (In `debug_log`, bare arguments are never named scopes.)
+
+### T76. `scope:house` in confederation aspiration `on_changed` (batch 5)
+
+- The 1.21 `_confederation.info` gives `on_changed` the character as root and `scope:confederation`. Vanilla copied the `on_changed` of the Japanese house aspirations, which have `scope:house`, into the new confederation aspirations (`10_tgp_japan_confederation_aspirations.txt:92`, 6 times). It fires `tgp_house_blocs.0010`, whose `bloc_leader_change_aspiration_cohesion_effect` needs `scope:house`, so tiger reports "expects scope:house to be set" once.
+- File `common/confederation_aspirations/zz_tiger_test5_aspirations.txt`: an aspiration `zz_tiger_test5_aspiration` with `level = { ai_score = { value = 0 } }`, `illustration = "gfx/interface/_debug/placeholder.dds"`, and `on_changed = { debug_log = "T76 on_changed" debug_log_scopes = yes }`.
+- Needs a house bloc (the Japan start, TGP content). Play a member of one and run `effect house.house_confederation = { set_confederation_aspiration = { type = zz_tiger_test5_aspiration } }`; if no `T76` line appears in `debug.log`, change the bloc's aspiration in the UI as its leader instead.
+- Check the scopes `debug_log_scopes` lists: `confederation` must be there (control).
+- Outcomes: `house` is there too: the game sets it, and tiger should add it as undocumented. It isn't: the vanilla effect runs without its house, and tiger is right.
+- Result: Not settled (2026-11-29): `set_confederation_aspiration` sets the aspiration (`Confederation.GetAspiration`) but doesn't run `on_changed`, and there is no UI to choose a confederation aspiration (a bloc shows its leading house's house aspiration). Vanilla's `bloc_*` aspirations have `ai_score` and a 5-year cooldown, so the AI presumably picks them. Next try: an aspiration with a high `ai_score` and an AI-led bloc, run for a while. Tiger keeps the docs' scopes, with a TODO.
+
+### T77. `set_great_district` with a special district (review)
+
+- Tiger reports a district whose `type` isn't `great_district` in `add_great_district(_slot)` and `set_great_district(_slot)`, from their docs ("Add the specified great district"). Vanilla passes `forbidden_city_01_district` (`type = special`) to `set_great_district` (`00_great_project_types.txt:4206`). The binary type-checks entrepot districts ("is not an entrepot district") but has no such message for great districts.
+- No files. In a province with a free great district slot, run `effect set_great_district = forbidden_city_01_district`, then check the holding view and `error.log`.
+- Outcomes: an error, or nothing built: tiger is right and the vanilla use is a bug. The district appears in the great district slot: the effect takes any district, and tiger should accept it.
+- Result: **Done** (2026-11-29): in Praha (no great district slot), `set_great_district = forbidden_city_01_district` builds it as the great district, like the control `mandala_capital_01_district`; no errors. Tiger accepts any district in `set_great_district` (the other great district effects are untested).
+
+### T78. Province history `province_size` 0 and 11 (review)
+
+- Tiger takes 0 to the define `NProvince|MAX_PROVINCE_SIZE_LEVEL` (10 in vanilla: "matches province_size_level_0..province_size_level_10"). The docs give only the default (1), and vanilla uses 1 to 10. The binary has "Trying to set province size to invalid number {} at {}".
+- File `history/provinces/zz_tiger_test5_provinces.txt`: `province_size = 0` in Wiqro (8294, with T80 and T84) and `8290 = { province_size = 11 }` (South Seraye). Aksum is left alone for T73a.
+- Check: `error.log` at load, and the size of both provinces in the province view.
+- Outcomes: 0 loads with the lowest size and 11 logs "invalid number": tiger is right. Otherwise adjust the range to what loads.
+- Result: **Done** (2026-11-29): both 0 and 11 log "invalid number", and both provinces stay at level 1. Tiger takes 1 to the define.
+
+### T79. A title property before `type` (review)
+
+- `_landed_titles.info`: "Any properties defined after this 'type = bla' definition will override the title type's properties." Tiger reads a title's properties wherever they are in its block. All 112 vanilla `type =` lines come first.
+- File `common/landed_titles/zz_tiger_test5_titles.txt`: `d_ho_zz_tiger_test5_order = { color = { 1 1 1 } capital = c_tigre definite_form = no type = title_type_holy_order }` (the `ho` prefix matches the type), with loc `d_ho_zz_tiger_test5_order: "T79 order"` and `d_ho_zz_tiger_test5_order_article: "The "`. `title_type_holy_order` sets `definite_form = yes`.
+- Check: `effect create_title_and_vassal_change = { type = created save_scope_as = change } title:d_ho_zz_tiger_test5_order = { change_title_holder = { holder = root change = scope:change } } resolve_title_and_vassal_change = scope:change`, then look at the title name: "The T79 order" or "T79 order"?
+- Outcomes: "The T79 order": the type's `definite_form` overrides the earlier one, and tiger should warn about properties before `type`. "T79 order": order doesn't matter.
+- Result: **Done** (2026-11-29): with `definite_form = no` before `type` the name is "The T79 order" (the type wins); with it after `type`, "Duchy of The T79 control order". Tiger warns about a property before `type` that the title type also sets.
+
+### T80. Province history `terrain` (review)
+
+- 1.20 removed it (tiger reports "removed in 1.20", `5cfb0a0a`), but the 1.21 docs list `terrain = arctic` again, in the part that is copied to mapped provinces. Vanilla 1.21 doesn't use it.
+- File `history/provinces/zz_tiger_test5_provinces.txt`: `terrain = desert` in Wiqro (8294).
+- Check: the terrain of Wiqro in the province view (vanilla: not desert), and `error.log`.
+- Outcomes: desert: `terrain` works again, and tiger should accept it. No change: the docs line is stale.
+- Result: **Done** (2026-11-29): "Unknown desert" at load, and Wiqro stays mountains. Tiger is right; the docs line is stale.
+
+### T81. Region `generate_modifiers` (review)
+
+- The 1.21 docs renamed it to `generate_prosperity_modifiers`, and tiger reports the old key as replaced. The 1.21 binary still has `generate_modifiers` as a standalone string.
+- File `map_data/geographical_regions/zz_tiger_test5_regions.txt`: `zz_tiger_test5_region = { generate_modifiers = yes duchies = { d_aksum } }`, and `common/modifiers/zz_tiger_test5_modifiers.txt`: `zz_tiger_test5_region_mod = { zz_tiger_test5_region_prosperity_growth = 1 }`.
+- Check: `error.log` at load, then `effect title:c_tigre.title_province = { add_province_modifier = zz_tiger_test5_region_mod }` and hover the modifier.
+- Outcomes: no unknown-modifier error and a prosperity line: the old key still works, as an alias (untidy). An unknown modifier: tiger is right.
+- Result: **Done** (2026-11-29): "Unexpected token: generate_modifiers" at load, and the region's prosperity modifier is unknown. Tiger is right.
+
+### T82. `house_based_confederation` and `title_based_confederation` (review)
+
+- Tiger reports `house_based_confederation` as replaced by `confederation_base` (user decision, batch 5). The 1.21 binary still has `house_based_confederation`, and also `title_based_confederation`, which no docs or vanilla mention.
+- File `common/confederation_types/zz_tiger_test5_confederations.txt`: a copy of a vanilla house-based type (e.g. the Japan house blocs) as `zz_tiger_test5_confederation`, with `confederation_base` removed and `house_based_confederation = yes` added.
+- Check: `error.log` at load; then create one (`effect create_confederation = { type = zz_tiger_test5_confederation name = zz_tiger_test5_confederation }`) and check `is_house_based` on it in the console.
+- Outcomes: no error and house-based: the old key still works, and tiger should report it as deprecated instead (then test `title_based_confederation` the same way). An error or not house-based: tiger is right.
+- Result: **Done** (2026-11-29): "Unexpected token: house_based_confederation" at load. Tiger is right.
+
+### T83. A same-sex `create_betrothal` in character history (review)
+
+- Tiger requires the betrothal target to be of the opposite gender, as for concubines; the docs (`_characters.info`, `effects.log`) don't say. Vanilla has no same-sex betrothal in history.
+- File `history/characters/zz_tiger_test5_characters.txt`: two men born in 1060, `zz_tiger_test5_a` with `1065.1.1 = { create_betrothal = zz_tiger_test5_b }`.
+- Check: start in 1066 and look at `zz_tiger_test5_a` (`character:zz_tiger_test5_a` in the console): is he betrothed? And `error.log`.
+- Outcomes: betrothed: the gender check is wrong. Not betrothed or an error: tiger is right.
+- Result: **Done** (2026-11-29): `zz_tiger_test5_a` is betrothed to `zz_tiger_test5_b`, without errors. Tiger no longer checks the gender of betrothals in history.
+
+### T84. Province history `buildings` in 1.21 (review)
+
+- Tiger reports `buildings`, `special_building_slot`, `special_building` and `duchy_capital_building` as replaced by districts (batch 4): the new part of the 1.21 docs and vanilla use districts, but the structure at the top of the docs still lists the old fields. The binary has none of the history keys, old or new.
+- File `history/provinces/zz_tiger_test5_provinces.txt`: `holding = castle_holding` and `buildings = { castle_02 }` in Wiqro (8294).
+- Check: the buildings of Wiqro's castle at game start, and `error.log`. Also whether Wiqro keeps its vanilla 1066 districts (fish and villages): yes, the game merges a province defined in two files (vanilla 1.21 has 612 such provinces); no, the later definition replaces the earlier.
+- Outcomes: `castle_02` is built: the old field still works, and tiger should accept it (or report it as deprecated). It isn't: tiger is right.
+- Result: **Done** (2026-11-29): "Unknown {" at load, and `castle_02` isn't built. Wiqro keeps its vanilla culture, rite and villages district, so the game merges a province defined in two files, as tiger does. Tiger is right.
+
+### T85. The `_adj` loc of landless family titles (step 6)
+
+- Tiger requires `<title>_adj` for every title above barony (`titles.rs`). Vanilla has none for the 1,750 new 1.21 merchant family counties (`07_starting_merchant_families.txt`, `01_patrician_and_merchant_families.txt`) or for the 780 noble family titles of 1.20 (`04_china_noble_families.txt`). Their names come from the house, e.g. `c_merchant_starting_gaon_thessalonika: "$dynn_Gaon$ $c_merchant_suffix$"`.
+- In `events/zz_tiger_test5_events.txt`, a character event `zz_tiger_test5.85` with desc `zz_tiger_test5_t85_desc` and one option.
+- In `localization/english/zz_tiger_test5_l_english.yml`: `zz_tiger_test5_t85_desc: "Merchant: [GetTitleByKey('c_merchant_starting_gaon_thessalonika').GetAdjective]\nNoble family: [GetTitleByKey('c_nf_ai_827E_2').GetAdjective]\nControl: [GetTitleByKey('k_france').GetAdjective]"`.
+- Run `event zz_tiger_test5.85` from the console in the 1178 start, read the three lines, and check `error.log`. Also look at a merchant family head's character window and realm name for any adjective.
+- Outcomes: the raw key `..._adj` shows: the game reads it, vanilla lacks it, and tiger is right. A name shows (e.g. "Gaon"): the game falls back for these titles, and tiger should accept a missing `_adj` for them (by their title type, e.g. `noble_family` or `landless`).
+- Result: **Done** (2026-11-29): `GetAdjective` without `_adj` gives the name without tier and article, for every title: "Gaon Company", "Yingchuān Ài Family", and the non-house control "T79 control order". Tiger no longer requires `_adj` for house titles (title types with `house_title = yes`), where the name reads well, and still does for the others.
+
+### T86. Undocumented 1.21 forms with little evidence (step 6)
+
+Tiger accepts four forms from vanilla 1.21 that the docs don't have and the binary strings don't settle. Each case pairs the vanilla form with a bogus control, so `error.log` shows whether the game reports such a mistake at all.
+
+- **a. `streaming = persistent` in assets** (`TODO: verify` in `src/data/assets.rs`). Vanilla 1.21 uses it only in `gfx/models/mapitems/selection_marker.asset` (3 times); 1.20 had only `Never`, and `streaming` isn't in the binary strings. File `gfx/models/mapitems/zz_tiger_test5.asset`: two copies of the vanilla `selection_marker_mesh` pdxmesh (same `file = "province_selection.mesh"`), named `zz_tiger_test5_t86_ok_mesh` with `streaming = persistent` and `zz_tiger_test5_t86_bogus_mesh` with `streaming = zz_bogus`.
+- **b. `requires_newsletter` in flat map styles**. Vanilla uses it once (`paper_map_style_newsletter`); the binary has the key, but among DLC feature names. File `gfx/map/flat_map_styles/zz_tiger_test5_flat_map_styles.txt`: `zz_tiger_test5_t86_ok = { texture = "titus_flatmap_newsletter.dds" requires_newsletter = yes }` and `zz_tiger_test5_t86_bogus = { texture = "titus_flatmap_newsletter.dds" zz_bogus_key = yes }`.
+- **c. `targets_nothing` in `can_start_scheme`**. The `start_scheme` docs have it, the trigger's docs only say `target = Y`, and vanilla uses it once (`gdp_trader_can_start_scheme_trigger`). In the console, as any character: `effect if = { limit = { can_start_scheme = { type = gdp_trader_negotiating_with_ruler_scheme targets_nothing = yes } } debug_log = "T86c true" } else = { debug_log = "T86c false" }`, then the same with `zz_bogus_key = yes` in place of `targets_nothing = yes` (logged as "T86c bogus").
+- **d. `character_design_type = merchant`** in bookmarks. Vanilla's 1066 merchants bookmark (`bm_1066_merchants`, needs the EP5 DLC) has a custom merchant with it, and no bookmark portrait; the patch notes say "Merchants can be created in the Ruler Designer". No files: pick the custom Silk Road merchant in that bookmark, make a merchant in the ruler designer, and start.
+- Check: `error.log` after start (a, b), after the console commands (c), and after the start in d; also which branch c's lines took in `debug.log`.
+- Outcomes, for a to c: the bogus control is reported and the vanilla form isn't: tiger is right to accept it (drop the TODO in a). Neither is reported: the test settles nothing, and the TODO stays. The vanilla form is reported: tiger should reject it again. For d: the designer and the start work without a crash or an error about the design type: tiger is right.
+- Result: **Done** (2026-11-29). a: neither `streaming = persistent` nor `streaming = zz_bogus` is reported, so it settles nothing; the TODO stays. b: only the bogus key is reported ("Unexpected token"); right. c: `targets_nothing = yes` gives no error, and the bogus key gives "Failed to read" and "No targets are set. Did you mean to use 'targets_nothing = yes'?"; right. d: the custom merchant goes through the character designer and starts, without related errors; right.
+

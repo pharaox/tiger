@@ -1,6 +1,6 @@
 # `.info` files and the tiger code that validates them
 
-Every `.info` file in the CK3 game folder (203 in 1.20.1.1) and the tiger code that validates its folder. When an update changes an `.info` file, this says which validator to compare it with; when it adds one, add a row. Paths are under `src/ck3/data/` unless given in full. "not loaded" means tiger doesn't read the folder at all (see F6 in [follow-up.md](follow-up.md)).
+Every `.info` file in the CK3 game folder (214 in 1.21.0.3) and the tiger code that validates its folder. When an update changes an `.info` file, this says which validator to compare it with; when it adds one, add a row. Paths are under `src/ck3/data/` unless given in full. "not loaded" means tiger doesn't read the folder at all (see F6 in [follow-up.md](follow-up.md)).
 
 | .info | Tiger code |
 | --- | --- |
@@ -28,6 +28,7 @@ Every `.info` file in the CK3 game folder (203 in 1.20.1.1) and the tiger code t
 | common/bookmarks/challenge_characters/_challenge_characters.info | bookmarks.rs |
 | common/bookmarks/groups/_bookmark_groups.info | bookmarks.rs |
 | common/buildings/_buildings.info | buildings.rs |
+| common/buildings/_old_buildings.info | not documentation: the 1.20 building definitions, kept by 1.21 as a reference |
 | common/casus_belli_groups/_casus_belli_groups.info | casusbelli.rs |
 | common/casus_belli_types/_casus_belli.info | casusbelli.rs |
 | common/character_backgrounds/_character_backgrounds.info | pool.rs |
@@ -37,6 +38,7 @@ Every `.info` file in the CK3 game folder (203 in 1.20.1.1) and the tiger code t
 | common/coat_of_arms/dynamic_definitions/_dynamic_definitions.info | src/data/coa.rs |
 | common/combat_effects/_combat_effects.info | combat_effects.rs |
 | common/combat_phase_events/_combat_phase_events.info | combat.rs |
+| common/confederation_aspirations/_confederation.info | confederations.rs (`ConfederationAspiration`) |
 | common/confederation_types/_confederation_types.info | confederations.rs |
 | common/connection_arrows/_connection_arrows.info | connection_arrows.rs |
 | common/console_groups/_console_groups.info | not loaded |
@@ -64,6 +66,7 @@ Every `.info` file in the CK3 game folder (203 in 1.20.1.1) and the tiger code t
 | common/decisions/_decisions.info | decisions.rs, src/ck3/validate.rs |
 | common/diarchies/diarchy_mandates/_mandates.info | diarchies.rs |
 | common/diarchies/diarchy_types/_diarchies.info | diarchies.rs |
+| common/districts/_districts.info | districts.rs |
 | common/dna_data/_dna_data.info | src/data/dna.rs |
 | common/domiciles/buildings/_domicile_buildings.info | domiciles.rs |
 | common/domiciles/types/_domicile_types.info | domiciles.rs |
@@ -136,6 +139,8 @@ Every `.info` file in the CK3 game folder (203 in 1.20.1.1) and the tiger code t
 | common/religion/rite_names/_rite_names.info | rites.rs |
 | common/religion/rite_types/_rite_types.info | rites.rs |
 | common/religion/tenet_types/_tenet_types.info | tenets.rs |
+| common/roads/road_modifiers/_road_modifiers.info | roads.rs (`RoadModifiers`) |
+| common/roads/road_types/_road_types.info | roads.rs (`RoadType`) |
 | common/ruler_objective_advice_types/_ruler_objective_advice_types.info | ruler_objectives.rs |
 | common/schemes/agent_types/_agent_types.info | schemes.rs |
 | common/schemes/pulse_actions/_pulse_actions.info | schemes.rs |
@@ -164,6 +169,11 @@ Every `.info` file in the CK3 game folder (203 in 1.20.1.1) and the tiger code t
 | common/tax_slots/obligations/_tax_obligation.info | tax_slots.rs |
 | common/tax_slots/types/_tax_slot_type.info | tax_slots.rs |
 | common/terrain_types/_terrains.info | terrain.rs, src/ck3/tables/modifs.rs |
+| common/title_types/_title_types.info | title_types.rs, titles.rs (a title's type and its `landless`) |
+| common/trade/county_potential_trade_goods/county_potential_trade_goods.info | trade.rs |
+| common/trade/trade_good_categories/_trade_good_categories.info | trade.rs, src/ck3/tables/modifs.rs |
+| common/trade/trade_good_types/_trade_good_type.info | trade.rs, src/ck3/tables/modifs.rs |
+| common/trade/trade_market_toll_levels/_toll_levels.info | trade.rs |
 | common/traits/_traits.info | traits.rs |
 | common/travel/point_of_interest_types/_travel_point_of_interest_types.info | points_of_interest.rs |
 | common/travel/travel_options/_travel_options.info | travel.rs |
@@ -185,6 +195,7 @@ Every `.info` file in the CK3 game folder (203 in 1.20.1.1) and the tiger code t
 | gfx/map/environment/environment.info | map_environment.rs |
 | gfx/map/flat_map_styles/_flat_map_styles.info | flatmap.rs |
 | gfx/map/province_effects/_province_effects.info | prov_effects.rs |
+| gfx/map/spline_network/trade_route_entities/_trade_route_entities.info | trade_route_entities.rs |
 | gfx/map/table_styles/_table_styles.info | table_styles.rs |
 | gfx/models/units/_unit_states.info | not loaded |
 | gfx/models/units/entity_links/_entity_links.info | not loaded |

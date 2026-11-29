@@ -26,7 +26,7 @@ The 1.20 event docs say `soundeffect = none` mutes the event, and other values a
 
 **Effort:** M. **Value:** L.
 
-Graphical unit type `default`, the two guest system keys, court scene roles `ruler` and `spouse`, the color palette `coa_designer_background_colors`, every named scripted cost, a customization rule per portrait type group, the activity group types `activities`, `grand`, `unavailable`, `joinable` and `invitations`, and the casus belli groups `religious` and `de_jure`. Needs a location convention for a report about something missing (tiger reports need a token; `prov_terrain.rs` already has a TODO about this) and a cross-item check. Only matters for mods that replace or remove the vanilla files. Vanilla: 0 reports.
+Graphical unit type `default`, the two guest system keys, court scene roles `ruler` and `spouse`, the color palette `coa_designer_background_colors`, every named scripted cost, a customization rule per portrait type group, the activity group types `activities`, `grand`, `unavailable`, `joinable` and `invitations`, the casus belli groups `religious` and `de_jure`, and the title types `title_type_default_static`, `title_type_default_dynamic`, `title_type_mercenary_company`, `title_type_holy_order`, `title_type_landless_adventurer`, `title_type_nomad` and `title_type_noble_family` (1.21 binary; vanilla "used by code, and must not be removed"). Needs a location convention for a report about something missing (tiger reports need a token; `prov_terrain.rs` already has a TODO about this) and a cross-item check. Only matters for mods that replace or remove the vanilla files. Vanilla: 0 reports.
 
 ## F5. Geographical region loops and nesting depth
 
@@ -143,6 +143,8 @@ Tested in game (T51): storing several types in one variable works, but every com
 **Effort:** M. **Value:** H. **Issue:** [amtep/tiger#328](https://github.com/amtep/tiger/issues/328).
 
 Tiger reports "The substitution parameter $X$ is not defined anywhere as a key" unless `X` is a loc key or in `BUILTIN_MACROS` (`src/ck3/tables/localization.rs`, "LAST UPDATED CK3 VERSION 1.12.3", "collected by analyzing tiger's own output"). The engine fills many placeholders from code, so most reports are false positives: 2,763 on vanilla 1.20 (2,317 in V19), +446 from new 1.20 GUI loc (`$HOSTILITY_NAME$`, `$OLD_TENET$`, `$NEW_TENET$`, `$IS_LAST_ITEM$`, ...). A few are real (`$holy_order_poor_clares$`, the Japanese `$cathedral_royal_nave_01_domicilebuilding$`). Refresh the table for 1.20, checking that each candidate is only used where code supplies it (GUI-only keys, for example), or find a better rule.
+
+CK3 1.21 added the 26 placeholders of new 1.21 loc (908 vanilla reports): `$PARTICIPANT_GROUP$`, which `_situations.info` documents, and 25 that only keys the engine fills use (named in the binary, trigger and effect tooltips, messages; `cfef2fea`). The names from 1.20 and before are still unchecked.
 
 ## F29. Icons with arguments in loc (`@icon:frame:color!`)
 
@@ -436,9 +438,11 @@ Tested in game (T49): with no matching entry the game logs "Couldn't determine '
 
 ## F85. Context names in tooltips the engine builds
 
-**Effort:** M. **Value:** L. **Vanilla:** 27 reports. **Issue:** [amtep/tiger#347](https://github.com/amtep/tiger/issues/347).
+**Effort:** M. **Value:** L. **Vanilla:** 27 reports (63 in 1.21). **Issue:** [amtep/tiger#347](https://github.com/amtep/tiger/issues/347).
 
 Engine-built tooltips pass named context objects that are not global promotes in the data types dump: `KILLER` (`effects_l_english.yml:2608`), `TARGET_INNOVATION` (`triggers/culture_triggers_l_english.yml:95`; both near related code in the binary), and likely `COURTIER`, `EMPLOYER`, `HOST`, `SUB_REGION`, `TAX_SLOT`, `PHASE`, `TARGET`. Tiger reports "unknown datafunction X". `LandedTitle` (`situation_effects_l_english.yml:2-8`) is unclear. Accept these names in the loc keys that the engine uses for those tooltips (like F28 for `$PARAM$` placeholders).
+
+CK3 1.21 adds `TYPE`, the aspiration, in the `set_confederation_aspiration_*` effect tooltips (`effects_l_english.yml:3870`, 36 reports).
 
 ## F86. Accessory variation `pattern_layout` with plain numbers
 
@@ -468,7 +472,6 @@ From an audit of the 41 `.info` files that 1.20 didn't change. Each gap predates
 - h. Achievements: `happened` is the one trigger not marked optional (`_achievements.info:38`); add `req_field` (`src/data/achievements.rs:43`). All 198 vanilla achievements have it.
 - i. Dynamic CoA definitions: require `item`, and `coat_of_arms` in each item (`_dynamic_definitions.info:3`, `:7`; `src/data/coa.rs:446`).
 - j. Legend seeds: "Each property defined on the chronicle must be set here" (`_legend_seeds.info:39`), but the missing-property check in `legends.rs:231-266` runs only inside a `chronicle_properties` block, so a seed without one passes. The block form of a property (`:46-51`) doesn't require `target` (`legends.rs:246`).
-- k. Holdings: `buildings` lists "First levels" and "doesn't include the primary building" (`_holdings.info:12-13`); `holdings.rs:66` checks existence only. Building already records `is_upgrade` (`buildings.rs:36-46`).
 - l. Table styles: `default` "Only one can be set" (`_table_styles.info:35-37`), not enforced (`table_styles.rs:31`). The style key is also the settings dropdown's loc key (`settings_l_english.yml:115-118`, `settings_layout.txt:125`); check it, marked `// undocumented`.
 - m. 2d event effects: the `trigger` "Receives the event scope" (`_event_2d_effects.info:14-16`), but `event_effect_2d.rs:29` only takes a block (`TODO: use validate_call`). Follow `EventBackground` in `event_themes.rs`.
 - n. `divide_war_chest`: `effects.log:2886` says `faction`, vanilla (3 uses) and the binary say `fraction`, which tiger takes (`src/ck3/effect_validation.rs:815`). Add ``advice_field("faction", "docs say `faction` but it's `fraction`")``.
@@ -513,7 +516,7 @@ From an audit of the 41 `.info` files that 1.20 didn't change. Each gap predates
 
 ## F95. `name` in the `attach` blocks of asset entities
 
-**Effort:** S. **Value:** L. **Vanilla:** 6 reports. Game test T45. **Issue:** [amtep/tiger#374](https://github.com/amtep/tiger/issues/374).
+**Effort:** S. **Value:** L. **Vanilla:** 6 reports (64 in 1.21: 56 in the new trade entities, `trade_entities.asset`). Game test T45. **Issue:** [amtep/tiger#374](https://github.com/amtep/tiger/issues/374).
 
 Unit entities attach their horse as `attach = { name = mount root = "unit_horse_4_entity" }`, and their states address it as `propagate_state = { mount = ... }`. `src/data/assets.rs` checks every value in an `attach` block as an asset and reports "asset mount not defined". In game the horse shows and animates. Treat `name` as the attachment's name.
 
@@ -534,3 +537,40 @@ Unit entities attach their horse as `attach = { name = mount root = "unit_horse_
 **Effort:** S to M. **Value:** L. **Vanilla:** 0 reports expected. Game test T57. **Issue:** [amtep/tiger#381](https://github.com/amtep/tiger/issues/381).
 
 In the first run of game test T57 (1.20.1.2), a test faith with `main_rite = baltic_pagan` got none of the rite's tenets or doctrines, and nothing was logged. That rite's `faith` field names the vanilla faith `baltic_pagan`. Faith history can assign a rite to another faith from a date on: vanilla `catholic` and `orthodox` get `roman_rite` and `byzantine_rite`, whose `faith` is `christian_faith`, in `history/faiths/00_christianity.txt`. Warn when a faith's `main_rite` names a rite whose `faith` is another faith, and the faith's history never lists it as `main_rite` or in `rites`.
+
+## F99. Variable map links and their function-call form
+
+**Effort:** M. **Value:** L. **Vanilla:** no uses (1.21).
+
+1.21 adds the global links `variable_map`, `local_variable_map` and `global_variable_map`, written as a call, e.g. `variable_map(our_relations_with|title:k_france)` (`event_targets.log`). Tiger's prefix table only knows `prefix:key`, so it doesn't have them, and a mod that uses one gets an unknown-token report. Support the call form in the scope chain parser (the name, then a key target after `|`), with the map's value scopes unchecked like `var:`. The map triggers, effects and iterators of 1.21 are already in the tables.
+
+## F100. Untyped key lookups among the global datafunctions
+
+**Effort:** S to M. **Value:** M. **Vanilla:** unknown (1.21); typing `GetBuildingType` found 9 reports of a stale key (`legal_codes_1`).
+
+The data types dump describes 116 global promotes and 116 global functions as "Get the X object with the provided key in their database", so their argument is a database key. munch-data-types writes `DType(Unknown)` for every argument, because the dump gives no argument types, and tiger then accepts any argument. Tiger types 33 and 41 of them with `IType(Item::X)` by hand. 51 older lookups are untyped, and about 45 of their datatypes have a matching item (e.g. `GetGovernmentType`, `GetHoldingType`, `GetMenAtArmsType`, `GetCultureEraType`). Type each one whose item is the database it names, with a vanilla run per batch. `check_tables.py todos` lists them.
+
+## F101. Older table entries that disagree with the 1.21 docs
+
+**Effort:** M. **Value:** M. **Vanilla:** unknown.
+
+`scripts/check_tables.py --all` (update-ck3 skill) lists older entries whose types or fields disagree with the docs. `traits` gives 13 triggers: `situation_top_has_county` takes a landed title where the docs say province; `is_opposite_of_trait`, `is_important_decision` and the four `has_player_court_position_automation_*` take only a scope where the docs give a database key and a target; `days_travelled` is a date in the docs; `has_trait_category` is a choice list in the docs; `vassal_contract_obligation_level(_score)` and `army_number_maa_regiments_of_(base_)type` are unchecked. `params` gives 99 lines: 21 docs fields that tiger lacks, 67 fields that the docs don't mention, and 11 docs block forms that tiger takes as a value. Triage them; each change needs its evidence.
+
+
+## F102. Older building load rules from the game binary
+
+**Effort:** S. **Value:** M. **Vanilla:** unknown.
+
+The 1.21 binary (`building_type.cpp`) logs these at load, and tiger doesn't check them: a building that is its own `next_building`; `next_building` on or to a building with `is_graphical_background = yes`; `fallback` without an `is_enabled` trigger (the TODO in `buildings.rs`; the game resets the fallback modifiers); `override_modifiers` without `requires_dlc_flag` (the game disables its modifiers); an unknown or repeated holding in `county_holding_modifier`; more than one sound parameter in an asset. They are older than 1.21, so batch 1 of the 1.21 update left them out.
+
+## F103. `draggable_behavior` and `drop_target` in Vic3 and EU5
+
+**Effort:** S. **Value:** L. **Vanilla:** unknown.
+
+CK3 1.21 vanilla gives both GUI properties blocks of their own properties (`draggable_id`, `on_drag_start`, `accept_draggable_id`, `on_receive_drop`, ...), and tiger expects a block in CK3 only. For Vic3 and EU5, where upstream added them, tiger still expects a value. Vic3 1.15.2 vanilla uses blocks too (`construction_queue.gui:354`, `:369`, `construction_panel.gui:501`, `:516`), which vic3-tiger reports as "expected value, found block" (checked 2026-11-29); EU5 isn't checked. Extend the guard in `src/gui/properties.rs` to Vic3, and to EU5 once its vanilla is checked. Validating the properties inside the blocks is a separate step.
+
+## F104. Accessory tags that CK3 morph genes set
+
+**Effort:** S. **Value:** M. **Vanilla:** 141 reports.
+
+CK3 morph gene settings set accessory tags with `set_tags` (`10_genes_special_misc.txt:45` `set_tags = "baldness_1" # Setting the tag to be used in the hairstyles accessories script`, `:73`; `08_genes_special_visual_traits.txt:394`), but tiger accepts `set_tags` in morph genes only for Imperator and collects `Item::AccessoryTag` only from accessory genes. So 138 hairstyle `required_tags` (`baldness_1`, `baldness_2`, `disease`) are reported as missing, and the 3 `set_tags` as unknown fields. Older than 1.21 (1.20.1.2 `hairstyles.txt` already has 63 `baldness_2`). Accept `set_tags` in CK3 morph gene settings, and add their tags in the morph gene's `add_subitems`.
