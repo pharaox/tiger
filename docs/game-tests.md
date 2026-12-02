@@ -1529,7 +1529,7 @@ Outcomes:
 - File `events/zz_tiger_test5_events.txt`, hidden event `zz_tiger_test5.70` (play a merchant with a trade route, a raised army and a domicile). It logs a `T70` line for: a. `has_trade_good_type` in a `trade_good_type` scope and in a `random_trade_route`; c. the link form (`set_variable` from `army_number_maa_regiments_of_type:light_footmen`, logged) and the block form (`army_number_maa_regiments_of_type = { type = light_footmen value >= 0 }`) in a `random_army`; d. `acumen >= 0` in character and domicile scope. e. `add_competitiveness_modifier_for_character` with `duration_desc`, in a `random_held_trade_market`. f. `add_trade_good_price_modifier`, `add_price_modifier_for_character` and `create_commission_trade_route` (commissioner your liege, destination that market) without a duration; it logs whether the route was created.
 - Check: `error.log` at load and after the event, and `debug.log`.
 - Outcomes: whatever logs an error like the bogus values is wrong in tiger's table, and the TODOs get resolved either way.
-- Result: **Done** (2026-11-29). a: route scope is a load error ("Inconsistent trigger scopes"); tiger is right. c: the army block form is a load error ("Failed to read 'type'"); tiger now takes a compared value only (the docs' Traits). d: character scope is a load error; tiger is right. e: `duration_desc` runs like `desc`, a bogus key gives "Failed to read"; tiger accepts it. f: no errors without a duration, but the commission route "Ends in 0 days" (with `years = 1`, 12 months); tiger requires the route's duration, and the two price modifiers stay optional (effect untested). Also found: `primary_good = trade_good_grain` is a load error ("Failed to find a valid event target link"), so it takes only a target, despite the docs example.
+- Result: **Done** (2026-11-29). a: route scope is a load error ("Inconsistent trigger scopes"); tiger is right. c: the army block form is a load error ("Failed to read 'type'"); tiger now takes a compared value only (the docs' Traits). d: character scope is a load error; tiger is right. e: `duration_desc` runs like `desc`, a bogus key gives "Failed to read"; tiger accepts it. f: no errors without a duration, but the commission route "Ends in 0 days" (with `years = 1`, 12 months); tiger requires the route's duration, and the two price modifiers stay optional (effect untested). Also found: `primary_good = trade_good_grain` is a load error ("Failed to find a valid event target link"), so it takes only a target, despite the docs example. Correction (self-review, 2026-12-02): c used `type`, but the character `number_maa_regiments_of_type` takes `target`, so only the `type` form is shown to fail; the `target` form is T87a.
 
 ### T71. Trade loc keys and roots (batch 2)
 
@@ -1677,3 +1677,18 @@ Tiger accepts four forms from vanilla 1.21 that the docs don't have and the bina
 - Outcomes, for a to c: the bogus control is reported and the vanilla form isn't: tiger is right to accept it (drop the TODO in a). Neither is reported: the test settles nothing, and the TODO stays. The vanilla form is reported: tiger should reject it again. For d: the designer and the start work without a crash or an error about the design type: tiger is right.
 - Result: **Done** (2026-11-29). a: neither `streaming = persistent` nor `streaming = zz_bogus` is reported, so it settles nothing; the TODO stays. b: only the bogus key is reported ("Unexpected token"); right. c: `targets_nothing = yes` gives no error, and the bogus key gives "Failed to read" and "No targets are set. Did you mean to use 'targets_nothing = yes'?"; right. d: the custom merchant goes through the character designer and starts, without related errors; right.
 
+### T87. Forms that only the docs or vanilla comments show (self-review)
+
+The self-review of the 1.21 branch found forms that tiger accepts or rejects on the docs' word, or on vanilla comments, with no vanilla use. One session, each with a bogus control; check `error.log` (and the effect, where noted).
+
+- **a.** `army_number_maa_regiments_of_type = { target = light_footmen value >= 0 }` and `army_number_maa_regiments_of_base_type = { type = <base> value >= 0 }` in an army (tiger now takes only a compared value).
+- **b.** `is_in_opposite_participant_group` in a character scope and outside one (docs: `Supported Scopes: none`, but it describes the scoped character).
+- **c.** `add_trade_good_price_modifier` without a duration: how long the modifier lasts.
+- **d.** `trade_good_need` with `dynasty_perk`, and a district with `asset` (docs only; neither is in the binary strings).
+- **e.** Trade good type `category`, goods listed directly in a trade good category, and `target_type = trade_market` in an interaction.
+- **f.** Character history `create_betrothal_matrilineal` and a later `break_betrothal`.
+- **g.** Region `province_modifier` and `county_modifier`, and flavorization `title_laws`.
+- **h.** The law group `can_propose` tooltip on the Propose button for a non-member (tiger has it as not tooltipped).
+- **i.** Government `affected_by_development` and `administrative_title_maa_setup`, which are still standalone strings in the binary (tiger reports them as replaced).
+- **j.** `include_inactive = yes` in `every_built_regular_district`.
+- Result: open.

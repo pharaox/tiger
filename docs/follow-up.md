@@ -144,7 +144,7 @@ Tested in game (T51): storing several types in one variable works, but every com
 
 Tiger reports "The substitution parameter $X$ is not defined anywhere as a key" unless `X` is a loc key or in `BUILTIN_MACROS` (`src/ck3/tables/localization.rs`, "LAST UPDATED CK3 VERSION 1.12.3", "collected by analyzing tiger's own output"). The engine fills many placeholders from code, so most reports are false positives: 2,763 on vanilla 1.20 (2,317 in V19), +446 from new 1.20 GUI loc (`$HOSTILITY_NAME$`, `$OLD_TENET$`, `$NEW_TENET$`, `$IS_LAST_ITEM$`, ...). A few are real (`$holy_order_poor_clares$`, the Japanese `$cathedral_royal_nave_01_domicilebuilding$`). Refresh the table for 1.20, checking that each candidate is only used where code supplies it (GUI-only keys, for example), or find a better rule.
 
-CK3 1.21 added the 26 placeholders of new 1.21 loc (908 vanilla reports): `$PARTICIPANT_GROUP$`, which `_situations.info` documents, and 25 that only keys the engine fills use (named in the binary, trigger and effect tooltips, messages; `cfef2fea`). The names from 1.20 and before are still unchecked.
+CK3 1.21 added the 26 placeholders of new 1.21 loc (908 vanilla reports): `$PARTICIPANT_GROUP$`, which `_situations.info` documents, and 25 that only keys the engine fills use (named in the binary, trigger and effect tooltips, messages), now in `BUILTIN_MACROS`. The names from 1.20 and before are still unchecked.
 
 ## F29. Icons with arguments in loc (`@icon:frame:color!`)
 
@@ -170,7 +170,7 @@ The type `icon_tenet_popularity` (`gui/window_faith.gui:2670`) uses `ScriptedGui
 
 When a loc chain starts with a name that is both a saved scope and a game concept (`friend`, `rival`, `court_chaplain`, `family`), tiger warns that the game concept takes precedence, then reports "`friend` returns CString but a scope type is needed here". 168 + 161 vanilla reports, mostly 1.20 PAM loc. If the precedence claim holds, these are vanilla bugs (the text shows the concept instead of the character); if not, they are false positives. A game test settles it: an event that saves `scope:friend` and shows `[friend.GetFirstName]`.
 
-Tested in game (T47): at the start of a chain the saved scope wins, so the reports are false positives. `friend.Self.GetFirstName` fails ("Could not find promote for 'Self'"), so tiger's `.Self` advice is wrong too.
+Tested in game (T47): at the start of a chain the saved scope wins, so the reports are false positives. `friend.Self.GetFirstName` fails ("Could not find promote for 'Self'"), so tiger's `.Self` advice is wrong too. As a bare function argument, e.g. `GetTrait('brave').GetName( owner )`, the game concept wins (T75, 1.21), so tiger is right there; only the chain start needs fixing.
 
 ## F34. Portrait light cone angles
 
@@ -438,11 +438,11 @@ Tested in game (T49): with no matching entry the game logs "Couldn't determine '
 
 ## F85. Context names in tooltips the engine builds
 
-**Effort:** M. **Value:** L. **Vanilla:** 27 reports (63 in 1.21). **Issue:** [amtep/tiger#347](https://github.com/amtep/tiger/issues/347).
+**Effort:** M. **Value:** L. **Vanilla:** 27 reports (27 more in 1.21, besides 36 for `TYPE`, which are right). **Issue:** [amtep/tiger#347](https://github.com/amtep/tiger/issues/347).
 
 Engine-built tooltips pass named context objects that are not global promotes in the data types dump: `KILLER` (`effects_l_english.yml:2608`), `TARGET_INNOVATION` (`triggers/culture_triggers_l_english.yml:95`; both near related code in the binary), and likely `COURTIER`, `EMPLOYER`, `HOST`, `SUB_REGION`, `TAX_SLOT`, `PHASE`, `TARGET`. Tiger reports "unknown datafunction X". `LandedTitle` (`situation_effects_l_english.yml:2-8`) is unclear. Accept these names in the loc keys that the engine uses for those tooltips (like F28 for `$PARAM$` placeholders).
 
-CK3 1.21 adds `TYPE`, the aspiration, in the `set_confederation_aspiration_*` effect tooltips (`effects_l_english.yml:3870`, 36 reports).
+Not `TYPE` in the 1.21 `set_confederation_aspiration_*` tooltips (`effects_l_english.yml:3870`): the game itself fails on it ("Could not find promote for 'TYPE'", game test session of T76), so those reports are right.
 
 ## F86. Accessory variation `pattern_layout` with plain numbers
 
@@ -514,12 +514,6 @@ From an audit of the 41 `.info` files that 1.20 didn't change. Each gap predates
 
 `src/desc.rs` counts any `desc = { ... }` block in a `first_valid` as unconditional and warns "multiple unconditional desc in one first_valid" for the entries after it. In game, a block whose `triggered_desc`s all fail is skipped, and `first_valid` moves on to the fallback. Count a block as unconditional only if it contains an unconditional desc. The other 6 vanilla reports of this message follow a plain `desc = key` and are right.
 
-## F95. `name` in the `attach` blocks of asset entities
-
-**Effort:** S. **Value:** L. **Vanilla:** 6 reports (64 in 1.21: 56 in the new trade entities, `trade_entities.asset`). Game test T45. **Issue:** [amtep/tiger#374](https://github.com/amtep/tiger/issues/374).
-
-Unit entities attach their horse as `attach = { name = mount root = "unit_horse_4_entity" }`, and their states address it as `propagate_state = { mount = ... }`. `src/data/assets.rs` checks every value in an `attach` block as an asset and reports "asset mount not defined". In game the horse shows and animates. Treat `name` as the attachment's name.
-
 ## F96. Loc of portrait animations with `barbershop = no`
 
 **Effort:** S. **Value:** L. **Vanilla:** 5 reports (`grand_marshal`, `thinking_all`, `prayer_muslim`, `spiritual_fulfillment`, `menacing_wooden_sword` in `animations.txt`). Game test T58. **Issue:** [amtep/tiger#377](https://github.com/amtep/tiger/issues/377).
@@ -540,7 +534,7 @@ In the first run of game test T57 (1.20.1.2), a test faith with `main_rite = bal
 
 ## F99. Variable map links and their function-call form
 
-**Effort:** M. **Value:** L. **Vanilla:** no uses (1.21).
+**Effort:** M. **Value:** L. **Vanilla:** no uses (1.21). **Issue:** [amtep/tiger#388](https://github.com/amtep/tiger/issues/388).
 
 1.21 adds the global links `variable_map`, `local_variable_map` and `global_variable_map`, written as a call, e.g. `variable_map(our_relations_with|title:k_france)` (`event_targets.log`). Tiger's prefix table only knows `prefix:key`, so it doesn't have them, and a mod that uses one gets an unknown-token report. Support the call form in the scope chain parser (the name, then a key target after `|`), with the map's value scopes unchecked like `var:`. The map triggers, effects and iterators of 1.21 are already in the tables.
 
@@ -556,7 +550,6 @@ The data types dump describes 116 global promotes and 116 global functions as "G
 
 `scripts/check_tables.py --all` (update-ck3 skill) lists older entries whose types or fields disagree with the docs. `traits` gives 13 triggers: `situation_top_has_county` takes a landed title where the docs say province; `is_opposite_of_trait`, `is_important_decision` and the four `has_player_court_position_automation_*` take only a scope where the docs give a database key and a target; `days_travelled` is a date in the docs; `has_trait_category` is a choice list in the docs; `vassal_contract_obligation_level(_score)` and `army_number_maa_regiments_of_(base_)type` are unchecked. `params` gives 99 lines: 21 docs fields that tiger lacks, 67 fields that the docs don't mention, and 11 docs block forms that tiger takes as a value. Triage them; each change needs its evidence.
 
-
 ## F102. Older building load rules from the game binary
 
 **Effort:** S. **Value:** M. **Vanilla:** unknown.
@@ -571,6 +564,54 @@ CK3 1.21 vanilla gives both GUI properties blocks of their own properties (`drag
 
 ## F104. Accessory tags that CK3 morph genes set
 
-**Effort:** S. **Value:** M. **Vanilla:** 141 reports.
+**Effort:** S. **Value:** M. **Vanilla:** 141 reports. **Issue:** [amtep/tiger#387](https://github.com/amtep/tiger/issues/387).
 
 CK3 morph gene settings set accessory tags with `set_tags` (`10_genes_special_misc.txt:45` `set_tags = "baldness_1" # Setting the tag to be used in the hairstyles accessories script`, `:73`; `08_genes_special_visual_traits.txt:394`), but tiger accepts `set_tags` in morph genes only for Imperator and collects `Item::AccessoryTag` only from accessory genes. So 138 hairstyle `required_tags` (`baldness_1`, `baldness_2`, `disease`) are reported as missing, and the 3 `set_tags` as unknown fields. Older than 1.21 (1.20.1.2 `hairstyles.txt` already has 63 `baldness_2`). Accept `set_tags` in CK3 morph gene settings, and add their tags in the morph gene's `add_subitems`.
+
+## F105. Scope saves in `limit = { always = no }` suppressor blocks
+
+**Effort:** M. **Value:** L. **Vanilla:** 4 reports (1.21, all in `gdp_merchant_sponsor_construction_interaction.txt`).
+
+Vanilla silences the game's "scope never set" errors with dead blocks such as `if = { limit = { always = no } save_scope_value_as = { name = barony value = yes } }`. Tiger validates the block like live code, so the save redefines the scope as a value, and later uses report "`scope:barony` produces any primitive scope". The code supplies `scope:barony`, `scope:building_type` and `scope:gold_cost` to `merchant_sponsor_construction_interaction`, which tiger now defines (step 7 of the 1.21 update), but the suppressor still overrides them. Vanilla has 26 such `always = no` limits in 16 files; only these 4 reports come from one. Validate such a body on a copy of the scope context, so that it can't change the live one.
+
+## F106. Clippy fails in CI with the current stable Rust
+
+**Effort:** S. **Value:** M. **Issue:** [amtep/tiger#390](https://github.com/amtep/tiger/issues/390).
+
+The `clippy` job (`cargo clippy -p ck3-tiger`, latest stable, `RUSTFLAGS=-D warnings`) fails on `main` and on PRs (#389): 21 warnings from newer clippy lints, all in code older than the 1.21 update (`useless_borrows_in_formatting` 16, `question_mark` 2, `needless_bool` 1, `assert_is_empty` 2), plus a Vic3 `collapsible_if` (`src/vic3/effect_validation.rs:390`) that the failing CK3 step hides. All mechanical; for `assert_is_empty`, allowing it in `Cargo.toml` reads better than clippy's `assert_ne!(content, [] as [&Token; 0])`. The same Vic3 block passes a plain string to `msg`, so its report shows `{role}` literally. Fix it in a separate PR against `main`; re-running the PR checks then passes.
+
+## F107. Vic3 and EU5 ban `variable` in the variable map iterators
+
+**Effort:** S. **Value:** L. **Vanilla:** unknown (Vic3, EU5).
+
+`validate_inside_iterator` (`src/validate.rs`) bans `variable` in every iterator except the list ones. The 1.21 update lets CK3's `*_key_in_*variable_map` iterators take it (their docs require it), gated to CK3 in the self-review because it changed Vic3 and EU5 too. Vic3 and EU5 list the same iterators; check their docs and extend the branch to them.
+
+## F108. Building `fallback` requires `is_enabled`
+
+**Effort:** S. **Value:** L. **Vanilla:** 0.
+
+`_buildings.info` (1.20 and 1.21): `fallback` "Requires a 'is_enabled' trigger to be configured as well". `src/ck3/data/buildings.rs` has it as a TODO. All 5 vanilla buildings with a fallback have `is_enabled`.
+
+## F109. `market_capital` needs a holding
+
+**Effort:** M. **Value:** L. **Vanilla:** unknown.
+
+`_landed_titles.info`: "Must be a Barony with a holding, in a County that is a de jure vassal of the Duchy once history has run. Applies to every bookmark." The binary: "Market capital '{}' of '{}' isn't a barony with a holding in one of its de jure counties; using the capital county's capital." Tiger checks the tier and the de jure position (`titles.rs`, and `Titles::market_capitals()` for roads), not the holding at each bookmark date.
+
+## F110. Spline style load checks from the binary
+
+**Effort:** S. **Value:** L. **Vanilla:** 0.
+
+The binary logs a repeated `texture_set` name in one effect ("Cannot use multiple texture sets with same name"), a style that lists `terrain_types` but has connections enabled ("junction style blending only works on non-connecting styles"), and an empty `effectname` or `shaderfile`. `src/ck3/data/spline_network.rs` checks none of them.
+
+## F111. Betrothals in character history
+
+**Effort:** M. **Value:** L. **Vanilla:** 0.
+
+The binary logs a `break_betrothal` without a betrothal and a character that is already betrothed ("Trying to break betrothal of {} but they are not betrothed", "Character {} or {} is already betrothed"). Tiger checks only one betrothal per date entry, by key name in `validate_history`; `validate_life_event` could return betrothal events, so that `validate_life` tracks them as it does spouses.
+
+## F112. Laws in the wrong flavorization list
+
+**Effort:** S. **Value:** L. **Vanilla:** 0.
+
+`_flavourization.info` 1.21: `realm_laws` "Only matches laws stored on the character", `title_laws` "Only matches laws stored on the title". Tiger accepts any law in either (`flavorization.rs`), though `laws.rs` tells title laws (`can_title_have`) from realm laws. A law in the wrong list never matches.
