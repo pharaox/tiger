@@ -11,3 +11,27 @@ pdxmesh = {
 	file = "zz_tiger_test.mesh"
 	streaming = always
 }
+
+# OK: an attachment's name, which the states address in propagate_state (vanilla units and trade entities)
+entity = {
+	name = "zz_tiger_test_ok_entity"
+	pdxmesh = "zz_tiger_test_ok_mesh"
+	attach = { name = mount root = "zz_tiger_test_attached_entity" }
+	default_state = "idle"
+	state = {
+		name = "idle"
+		propagate_state = { mount = "idle" }
+	}
+}
+
+entity = {
+	name = "zz_tiger_test_attached_entity"
+	pdxmesh = "zz_tiger_test_ok_mesh"
+}
+
+# Mistake: the attached entity doesn't exist
+entity = {
+	name = "zz_tiger_test_bad_entity"
+	pdxmesh = "zz_tiger_test_ok_mesh"
+	attach = { name = mount root = "zz_tiger_test_missing_entity" }
+}

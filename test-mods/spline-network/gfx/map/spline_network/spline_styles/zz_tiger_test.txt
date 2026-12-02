@@ -33,4 +33,6 @@ zz_tiger_test_spline_style_bad = {
 			texture = { file = "gfx/map/spline_network/zz_no_such_texture.dds" }
 		}
 	}
+	# deliberate mistake: a value the game doesn't know
+	connections = always
 }

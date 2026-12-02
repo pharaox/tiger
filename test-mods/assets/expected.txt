@@ -1,3 +1,4 @@
 error choice gfx/models/zz_tiger_test/zz_tiger_test.asset:12:14: expected one of Never, persistent
+error missing-item gfx/models/zz_tiger_test/zz_tiger_test.asset:36:34: asset zz_tiger_test_missing_entity not defined in gfx/models/
 warning missing-file gfx/models/zz_tiger_test/zz_tiger_test.asset:11:10: file gfx/models/zz_tiger_test/zz_tiger_test.mesh does not exist
 warning missing-file gfx/models/zz_tiger_test/zz_tiger_test.asset:4:10: file gfx/models/zz_tiger_test/zz_tiger_test.mesh does not exist

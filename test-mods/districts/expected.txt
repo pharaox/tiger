@@ -34,10 +34,14 @@ error validation common/holdings/zz_tiger_test.txt:4:2: `primary_building` has b
 error validation common/holdings/zz_tiger_test.txt:5:2: `buildings` has been replaced by districts
 error validation common/holdings/zz_tiger_test.txt:7:16: castle_holding_district is the primary district and in `districts`
     common/holdings/zz_tiger_test.txt:6:21 (primary)
-error validation common/scripted_effects/zz_tiger_test.txt:10:30: zz_district_ok is not a district of type special
-error validation common/scripted_effects/zz_tiger_test.txt:11:26: zz_district_ok is not a district of type entrepot
-error validation common/scripted_effects/zz_tiger_test.txt:13:14: zz_district_ok is not a district of type trade_post
-error validation common/scripted_effects/zz_tiger_test.txt:9:23: zz_district_ok is not a district of type great_district
+error validation common/scripted_effects/zz_tiger_test.txt:10:30: zz_district_ok is a district of type regular, not special
+    common/districts/zz_tiger_test.txt:2:1 (defined here)
+error validation common/scripted_effects/zz_tiger_test.txt:11:26: zz_district_ok is a district of type regular, not entrepot
+    common/districts/zz_tiger_test.txt:2:1 (defined here)
+error validation common/scripted_effects/zz_tiger_test.txt:13:14: zz_district_ok is a district of type regular, not trade_post
+    common/districts/zz_tiger_test.txt:2:1 (defined here)
+error validation common/scripted_effects/zz_tiger_test.txt:9:23: zz_district_ok is a district of type regular, not great_district
+    common/districts/zz_tiger_test.txt:2:1 (defined here)
 untidy duplicate-item common/districts/zz_tiger_test.txt:29:45: building zz_building_line is listed twice
     common/districts/zz_tiger_test.txt:29:28 (first one)
 untidy duplicate-item common/holdings/zz_tiger_test.txt:7:55: district zz_district_ok is listed twice

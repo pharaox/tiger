@@ -15,5 +15,7 @@
  zz_default_task_gui_name: "Default task"
  zz_task_no_key_gui_name: "Task without key"
  zz_task_no_key_desc: "Task without key"
+ zz_task_breakpoints_gui_name: "Task with breakpoints"
+ zz_task_breakpoints_desc: "Task with breakpoints"
  zz_tiger_test_duration: "Duration"
  zz_tiger_test_trade_modifier: "Trade modifier"

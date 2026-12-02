@@ -2,7 +2,7 @@
 	any_army = {
 		# OK: the link form
 		army_number_maa_regiments_of_type:light_footmen >= 1
-		# Mistake: the block form, which only the character version takes
+		# Mistake: the block form; with `type` it is a load error (`target` is untested)
 		army_number_maa_regiments_of_type = {
 			type = light_footmen
 			value >= 1

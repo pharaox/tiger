@@ -8,3 +8,8 @@ zz_tiger_test_spawn_effect = {
 		}
 	}
 }
+
+# OK: the value form, which the docs show
+zz_tiger_test_create_maa_effect = {
+	create_maa_regiment = light_footmen
+}

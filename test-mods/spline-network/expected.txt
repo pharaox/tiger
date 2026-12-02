@@ -1,3 +1,4 @@
+error choice gfx/map/spline_network/spline_styles/zz_tiger_test.txt:37:16: expected one of none, hidden
 error conflict gfx/map/spline_network/spline_styles/zz_tiger_test.txt:29:53: terrain desert is also mapped by dirtroad_sand
     gfx/map/spline_network/spline_styles/00_default.txt:74:20 (other one)
 error conflict gfx/map/spline_network/spline_styles/zz_tiger_test.txt:29:60: terrain wetlands is also mapped by zz_tiger_test_spline_style

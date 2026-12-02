@@ -60,3 +60,15 @@ zz_caravan_empty = {
 zz_caravan_none = {
 	speed = 0.5
 }
+
+# Mistake: no valid spline types
+zz_caravan_no_types = {
+	valid_spline_types = { }
+	route_entities = {
+		zz_entity = {
+			entity = "gdp_chinese_merchant_cart_01_entity"
+			position = 0
+			entity_length = 1
+		}
+	}
+}

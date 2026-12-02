@@ -27,10 +27,12 @@ error validation history/titles/zz_tiger_test.txt:3:15: `change_development_leve
 tips suggest-localization common/landed_titles/zz_tiger_test.txt:17:1: you can define localization `c_nf_zz_mismatch_article`
 tips suggest-localization common/landed_titles/zz_tiger_test.txt:2:1: you can define localization `c_nf_zz_family_article`
 tips suggest-localization common/landed_titles/zz_tiger_test.txt:45:1: you can define localization `c_nf_zz_no_adj_article`
+tips suggest-localization common/landed_titles/zz_tiger_test.txt:51:1: you can define localization `c_nf_zz_property_first_article`
 warning conflict common/landed_titles/zz_tiger_test.txt:18:9: title type title_type_merchant_family differs from title_type_noble_family, which the key implies
     common/title_types/00_title_types.txt:72:1 (implied type)
 warning conflict common/landed_titles/zz_tiger_test.txt:52:2: `definite_form` before `type` is overridden by title_type_noble_family
     common/title_types/00_title_types.txt:78:3 (title type's property)
 warning history history/characters/zz_tiger_test.txt:12:3: only one betrothal can be created per date entry
+    history/characters/zz_tiger_test.txt:11:3 (first one)
 warning missing-localization common/landed_titles/zz_tiger_test.txt:59:1: missing english localization key d_zz_no_adj_adj
 warning title-tier common/landed_titles/zz_tiger_test.txt:41:19: market capital `b_aksum` is not in de jure `d_zz_duchy_2`

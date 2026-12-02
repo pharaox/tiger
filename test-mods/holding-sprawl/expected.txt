@@ -1,4 +1,4 @@
 error missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:22:15: pdxmesh zz_no_such_mesh not defined in gfx/models/
-error missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:25:22: holding sprawl pattern zz_no_such_pattern not defined in common/holding_sprawl_patterns/
 error missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:5:1: holding sprawl graphics `default` is missing
 error validation common/holding_sprawl_patterns/zz_tiger_test.txt:5:9: expected 3 numbers
+warning missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:25:22: holding sprawl pattern zz_no_such_pattern not defined in common/holding_sprawl_patterns/

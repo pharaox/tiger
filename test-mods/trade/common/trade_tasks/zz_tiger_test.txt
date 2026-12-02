@@ -32,3 +32,13 @@ zz_task_no_key = {
 	icon = "gfx/interface/icons/trade/acumen.dds"
 	animation = trade_deal
 }
+
+# Mistake: breakpoints that don't increase
+zz_task_breakpoints = {
+	aptitude = {
+		value = diplomacy
+	}
+	aptitude_level_breakpoints = { 5 13 8 21 }
+	icon = "gfx/interface/icons/trade/acumen.dds"
+	animation = trade_deal
+}
