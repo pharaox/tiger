@@ -158,7 +158,7 @@ One commit per item type, largest report groups first.
 
 ### 7. Install
 
-Back up the user's installed tiger binary, then copy `target/release/ck3-tiger` over it. Then, in the mods (ask the user where they are):
+Back up the user's installed tiger binary, then install a release build of the pushed commit with `scripts/deterministic-hasher.patch` applied (`git archive HEAD` into a scratch folder, `git apply` the patch, build there). Always with the patch: without it, even single-threaded runs differ, and the mods' confs need stable output. Then, in the mods (ask the user where they are):
 
 - Delete the conf sections that hid false positives from the outdated tiger, once step 6.2 has explained what they covered.
 - Update the mods' tiger skill: the false positives the update fixed, the new known ones with their upstream issues, and the docs issues that in-game tests settled.
