@@ -1,2 +1,4 @@
 error conflict common/law_groups/zz_tiger_test.txt:3:12: law male_preference_law is in law group succession_gender_laws
-    common/laws/00_succession_laws.txt:2455:19 (law group)
+    common/laws/00_succession_laws.txt:2457:19 (law group)
+warning scopes common/scripted_triggers/zz_tiger_test.txt:8:16: `title_law_group_at_minimum_level` is for landed title but scope seems to be character
+    common/scripted_triggers/zz_tiger_test.txt:8:2 (scope was deduced from `any_ruler` here)

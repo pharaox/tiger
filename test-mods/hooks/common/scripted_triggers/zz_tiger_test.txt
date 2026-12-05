@@ -1,0 +1,16 @@
+﻿# valid: the duration the docs allow, in the form vanilla uses
+zz_tiger_test_can_add_hook_trigger = {
+	can_add_hook = {
+		target = root
+		type = loyalty_hook
+		years = 5
+	}
+}
+
+# Mistake: an unknown hook type
+zz_tiger_test_bad_hook_trigger = {
+	can_add_hook = {
+		target = root
+		type = zz_no_such_hook
+	}
+}

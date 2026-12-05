@@ -1,2 +1,3 @@
-untidy unneeded common/decisions/zz_tiger_test.txt:21:2: `ai_approval` is ignored without `requires_approve`
-warning field-missing common/decisions/zz_tiger_test.txt:13:2: `requires_approve` needs `ai_approval`
+untidy unneeded common/decisions/zz_tiger_test.txt:24:2: `ai_approval` is ignored without `requires_approve`
+untidy unneeded common/decisions/zz_tiger_test.txt:32:2: `cooldown_on_execute` has no effect without `cooldown`
+warning field-missing common/decisions/zz_tiger_test.txt:16:2: `requires_approve` needs `ai_approval`

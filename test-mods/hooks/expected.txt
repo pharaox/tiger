@@ -1,0 +1,1 @@
+error missing-item common/scripted_triggers/zz_tiger_test.txt:14:10: hook zz_no_such_hook not defined in common/hook_types/

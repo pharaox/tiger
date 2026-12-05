@@ -5,26 +5,27 @@ error conflict common/districts/zz_tiger_test.txt:37:16: building zz_building_li
     common/districts/zz_tiger_test.txt:4:16 (other one)
 error conflict common/holdings/zz_tiger_test.txt:6:21: castle_holding_district is the primary district of two holding types
     common/holdings/00_holdings.txt:6:21 (other one)
-error field-missing common/buildings/zz_tiger_test.txt:59:19: required field `reference` missing
-error field-missing common/buildings/zz_tiger_test.txt:69:20: expected exactly 1 of trade_good, trade_good_category
-error field-missing common/buildings/zz_tiger_test.txt:87:25: required field `province_size` missing
+error field-missing common/buildings/zz_tiger_test.txt:60:19: required field `reference` missing
+error field-missing common/buildings/zz_tiger_test.txt:70:20: expected exactly 1 of trade_good, trade_good_category
+error field-missing common/buildings/zz_tiger_test.txt:88:25: required field `province_size` missing
 error field-missing common/districts/zz_tiger_test.txt:13:19: required field `primary_building` missing
 error field-missing common/districts/zz_tiger_test.txt:17:15: required field `reference` missing
 error missing-item common/districts/zz_tiger_test.txt:30:16: district type zz_no_such_district not defined in common/districts/
 error missing-item common/modifiers/zz_tiger_test.txt:4:2: could not find district type or holding type zz_no_such
-error range common/buildings/zz_tiger_test.txt:72:12: should be more than 0
+error range common/buildings/zz_tiger_test.txt:73:12: should be more than 0
+error unknown-field common/buildings/zz_tiger_test.txt:74:3: unknown field `skip_internal_fullfilment`
 error unknown-field common/districts/zz_tiger_test.txt:21:3: unknown field `domicile_building`
-error unknown-field common/scripted_effects/zz_tiger_test.txt:16:25: unknown token `zz_no_such_district`
-error validation common/buildings/zz_tiger_test.txt:58:2: `type` has been replaced by `type` in districts
-error validation common/buildings/zz_tiger_test.txt:63:2: `can_rebuild` has been replaced by `can_rebuild` in districts
-error validation common/buildings/zz_tiger_test.txt:64:2: `rebuild_cost` has been replaced by `rebuild_cost` in districts
-error validation common/buildings/zz_tiger_test.txt:65:20: expected exactly 1 of trade_good, trade_good_category
-error validation common/buildings/zz_tiger_test.txt:75:44: only need-type trade good categories can be building needs
-error validation common/buildings/zz_tiger_test.txt:77:31: expected exactly 1 of parameter, not_parameter
-error validation common/buildings/zz_tiger_test.txt:82:30: cannot combine fields parameter, not_parameter
-error validation common/buildings/zz_tiger_test.txt:88:2: `duchy_capital_county_modifier = ` is only for duchy_capital buildings
-error validation common/buildings/zz_tiger_test.txt:89:2: `great_project_type = ` is only for great buildings
-error validation common/buildings/zz_tiger_test.txt:99:2: `cost = ` is only for buildings other than great buildings
+error unknown-field common/scripted_effects/zz_tiger_test.txt:19:25: unknown token `zz_no_such_district`
+error validation common/buildings/zz_tiger_test.txt:100:2: `cost = ` is only for buildings other than great buildings
+error validation common/buildings/zz_tiger_test.txt:59:2: `type` has been replaced by `type` in districts
+error validation common/buildings/zz_tiger_test.txt:64:2: `can_rebuild` has been replaced by `can_rebuild` in districts
+error validation common/buildings/zz_tiger_test.txt:65:2: `rebuild_cost` has been replaced by `rebuild_cost` in districts
+error validation common/buildings/zz_tiger_test.txt:66:20: expected exactly 1 of trade_good, trade_good_category
+error validation common/buildings/zz_tiger_test.txt:76:44: only need-type trade good categories can be building needs
+error validation common/buildings/zz_tiger_test.txt:78:31: expected exactly 1 of parameter, not_parameter
+error validation common/buildings/zz_tiger_test.txt:83:30: cannot combine fields parameter, not_parameter
+error validation common/buildings/zz_tiger_test.txt:89:2: `duchy_capital_county_modifier = ` is only for duchy_capital buildings
+error validation common/buildings/zz_tiger_test.txt:90:2: `great_project_type = ` is only for great buildings
 error validation common/districts/zz_tiger_test.txt:15:2: `can_rebuild = ` is only for great districts
 error validation common/districts/zz_tiger_test.txt:16:2: `rebuild_cost = ` is only for great districts
 error validation common/districts/zz_tiger_test.txt:29:16: pb_guild_01 is the primary building and in `buildings`
@@ -34,22 +35,25 @@ error validation common/holdings/zz_tiger_test.txt:4:2: `primary_building` has b
 error validation common/holdings/zz_tiger_test.txt:5:2: `buildings` has been replaced by districts
 error validation common/holdings/zz_tiger_test.txt:7:16: castle_holding_district is the primary district and in `districts`
     common/holdings/zz_tiger_test.txt:6:21 (primary)
-error validation common/scripted_effects/zz_tiger_test.txt:10:30: zz_district_ok is a district of type regular, not special
+error validation common/scripted_effects/zz_tiger_test.txt:10:23: zz_district_ok is a district of type regular, not great_district
     common/districts/zz_tiger_test.txt:2:1 (defined here)
-error validation common/scripted_effects/zz_tiger_test.txt:11:26: zz_district_ok is a district of type regular, not entrepot
+error validation common/scripted_effects/zz_tiger_test.txt:11:30: zz_district_ok is a district of type regular, not special
     common/districts/zz_tiger_test.txt:2:1 (defined here)
-error validation common/scripted_effects/zz_tiger_test.txt:13:14: zz_district_ok is a district of type regular, not trade_post
+error validation common/scripted_effects/zz_tiger_test.txt:12:26: zz_district_ok is a district of type regular, not entrepot
     common/districts/zz_tiger_test.txt:2:1 (defined here)
-error validation common/scripted_effects/zz_tiger_test.txt:9:23: zz_district_ok is a district of type regular, not great_district
+error validation common/scripted_effects/zz_tiger_test.txt:13:31: zz_district_ok is a district of type regular, not duchy_capital
+    common/districts/zz_tiger_test.txt:2:1 (defined here)
+error validation common/scripted_effects/zz_tiger_test.txt:14:31: zz_district_great is a district of type great_district, not duchy_capital
+    common/districts/zz_tiger_test.txt:42:2 (defined here)
+error validation common/scripted_effects/zz_tiger_test.txt:16:14: zz_district_ok is a district of type regular, not trade_post
     common/districts/zz_tiger_test.txt:2:1 (defined here)
 untidy duplicate-item common/districts/zz_tiger_test.txt:29:45: building zz_building_line is listed twice
     common/districts/zz_tiger_test.txt:29:28 (first one)
 untidy duplicate-item common/holdings/zz_tiger_test.txt:7:55: district zz_district_ok is listed twice
     common/holdings/zz_tiger_test.txt:7:40 (first one)
-untidy unneeded common/buildings/zz_tiger_test.txt:62:2: docs say `character_faith_modifier` but it's `character_rite_modifier`
-untidy unneeded common/buildings/zz_tiger_test.txt:73:3: docs say `skip_internal_fullfilment` but it's `skip_internal_fulfillment`
-untidy unneeded common/buildings/zz_tiger_test.txt:76:2: docs say `market_faith_modifier` but it's `market_rite_modifier`
+untidy unneeded common/buildings/zz_tiger_test.txt:63:2: docs say `character_faith_modifier` but it's `character_rite_modifier`
+untidy unneeded common/buildings/zz_tiger_test.txt:77:2: docs say `market_faith_modifier` but it's `market_rite_modifier`
 warning missing-item common/modifiers/zz_tiger_test.txt:2:2: modifier format zz_district_ok_district_build_speed not defined in common/modifier_definition_formats/
 warning missing-item common/modifiers/zz_tiger_test.txt:4:2: modifier format zz_no_such_district_build_speed not defined in common/modifier_definition_formats/
-warning missing-localization common/buildings/zz_tiger_test.txt:93:1: missing english localization key zz_building_special
+warning missing-localization common/buildings/zz_tiger_test.txt:94:1: missing english localization key zz_building_special
 warning missing-localization common/districts/zz_tiger_test.txt:13:1: missing english localization key zz_district_bad

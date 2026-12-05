@@ -50,10 +50,11 @@ zz_building_ok = {
 }
 
 # Mistakes: the 1.20 type and rebuild fields; needs with both a good and a category, with
-# neither, of 0, and of a category that isn't need-type; the docs spellings of
-# skip_internal_fulfillment, market_rite_modifier and character_rite_modifier; parameter and
-# not_parameter together; a market size modifier without the size; duchy capital and great
-# building fields outside such districts; and a triggered name without a reference
+# neither, of 0, and of a category that isn't need-type; the 1.21.0 docs spelling of
+# skip_internal_fulfillment; the docs spellings of market_rite_modifier and
+# character_rite_modifier; parameter and not_parameter together; a market size modifier
+# without the size; duchy capital and great building fields outside such districts; and a
+# triggered name without a reference
 zz_building_line = {
 	type = special
 	triggered_name = {

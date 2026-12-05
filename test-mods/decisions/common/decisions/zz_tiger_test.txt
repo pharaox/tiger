@@ -1,8 +1,11 @@
-﻿# valid: the documented bool form of requires_approve, with ai_approval
+﻿# valid: the documented bool form of requires_approve, with ai_approval, and a cooldown that
+# doesn't start on execution
 zz_tiger_test_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	requires_approve = yes
 	ai_approval = { value = 1 }
+	cooldown = { years = 1 }
+	cooldown_on_execute = no
 	effect = { add_prestige = 1 }
 	ai_check_interval = 0
 }
@@ -19,6 +22,14 @@ zz_tiger_test_decision_2 = {
 zz_tiger_test_decision_3 = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	ai_approval = { value = 1 }
+	effect = { add_prestige = 1 }
+	ai_check_interval = 0
+}
+
+# deliberate mistake (untidy): cooldown_on_execute without a cooldown
+zz_tiger_test_decision_4 = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	cooldown_on_execute = no
 	effect = { add_prestige = 1 }
 	ai_check_interval = 0
 }

@@ -4,3 +4,6 @@
 	# deliberate mistake: only two numbers
 	node = { 1.0 2.0 }
 }
+
+# valid: the docs allow an empty pattern, which removes all sprawl
+zz_tiger_test_empty_pattern = {}

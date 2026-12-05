@@ -1,0 +1,14 @@
+﻿zz_tiger_test_province_modifier = {
+	supply_limit = 500
+	# deliberate mistake: a character modif, used as a province modifier
+	monthly_prestige = 1
+}
+
+zz_tiger_test_county_modifier = {
+	popular_opinion_add = 5
+}
+
+zz_tiger_test_county_modifier_bad = {
+	# deliberate mistake: a province-only modif, used as a county modifier
+	monthly_agricultural_tax = 1
+}

@@ -1,2 +1,5 @@
-error modifiers map_data/geographical_regions/zz_tiger_test.txt:7:3: `monthly_prestige` is a modifier for character but expected province
+error missing-item map_data/geographical_regions/zz_tiger_test.txt:13:20: modifier zz_no_such_modifier not defined in common/modifiers/
+error modifiers common/modifiers/zz_tiger_test.txt:13:2: `monthly_agricultural_tax` is a modifier for province but expected county
+error modifiers common/modifiers/zz_tiger_test.txt:4:2: `monthly_prestige` is a modifier for character but expected province
+error structure map_data/geographical_regions/zz_tiger_test.txt:12:22: expected value, found block
 error validation map_data/geographical_regions/zz_tiger_test.txt:3:2: `generate_modifiers` has been replaced by generate_prosperity_modifiers

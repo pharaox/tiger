@@ -1,0 +1,2 @@
+error missing-item history/faiths/zz_tiger_test.txt:7:4: province 99999 not defined in map_data/definition.csv
+error missing-item history/faiths/zz_tiger_test.txt:8:11: character 99999999 not defined in history/characters/

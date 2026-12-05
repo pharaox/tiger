@@ -1,5 +1,6 @@
-error validation common/subject_contracts/contracts/zz_tiger_test.txt:5:4: the default obligation level must not have `is_valid`
+error missing-item common/subject_contracts/contracts/zz_tiger_test.txt:5:28: message zz_no_such_message not defined in common/messages
+error validation common/subject_contracts/contracts/zz_tiger_test.txt:8:4: the default obligation level must not have `is_valid`
 error validation common/subject_contracts/groups/zz_tiger_test.txt:4:2: `is_beneficiary_relationship = ` is only for is_tributary = yes
-warning missing-localization common/subject_contracts/contracts/zz_tiger_test.txt:2:1: missing english localization key zz_tiger_test_obligations
+warning missing-localization common/subject_contracts/contracts/zz_tiger_test.txt:3:1: missing english localization key zz_tiger_test_obligations
 warning missing-localization common/subject_contracts/groups/zz_tiger_test.txt:2:1: missing english localization key zz_tiger_test_group
 warning missing-localization common/subject_contracts/groups/zz_tiger_test.txt:2:1: missing english localization key zz_tiger_test_group_desc

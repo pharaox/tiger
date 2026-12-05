@@ -1,0 +1,6 @@
+﻿zz_tiger_test_region_effect = {
+	situation:dynastic_cycle = {
+		# deliberate mistake: in a situation instead of a situation sub-region
+		remove_geographical_region = geographical_region:world_steppe_west
+	}
+}

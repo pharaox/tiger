@@ -1,26 +1,56 @@
 ﻿# The descriptor replaces vanilla's graphics, so `default` is missing (reported at
 # zz_tiger_test_sprawl)
 
-# valid: the fields vanilla uses
+# valid: every documented field, with a fixed point minimum_population
 zz_tiger_test_sprawl = {
-	tiers_to_randomize = 1
-	minimum_population = 40
 	graphical_culture = { western_building_gfx }
+	minimum_population = 40.5
 	specific_provinces = { 496 }
+	follow_holding_model = no
+	sprawl_patterns = { western_pattern zz_tiger_test_pattern zz_tiger_test_empty_pattern }
+	tiers_to_randomize = 1
 	tier = {
 		priority = 0
 		population_ratio = 0.6
 		population_per_building = 1.5
 		meshes = { "building_western_sprawl_01_mesh" }
 	}
-	sprawl_patterns = { western_pattern zz_tiger_test_pattern }
+}
+
+# valid: following the holding model, as the docs advise
+zz_tiger_test_sprawl_follow = {
+	follow_holding_model = yes
+	graphical_culture = { steppe_building_gfx }
+	sprawl_patterns = { western_pattern }
 }
 
 zz_tiger_test_sprawl_bad = {
+	# deliberate mistake: an unknown pattern
+	sprawl_patterns = { zz_no_such_pattern }
 	tier = {
+		# deliberate mistake: a ratio above 1
+		population_ratio = 1.5
 		# deliberate mistake: an unknown mesh
 		meshes = { "zz_no_such_mesh" }
 	}
-	# deliberate mistake: an unknown pattern
-	sprawl_patterns = { zz_no_such_pattern }
+}
+
+zz_tiger_test_sprawl_no_patterns = {
+	# deliberate mistake: no sprawl_patterns
+	graphical_culture = { western_building_gfx }
+	minimum_population = 100
+	tier = {
+		# deliberate mistake: no meshes
+		priority = 1
+	}
+}
+
+zz_tiger_test_sprawl_follow_bad = {
+	# deliberate mistake: no sprawl_patterns
+	follow_holding_model = yes
+	graphical_culture = { steppe_building_gfx }
+	# deliberate mistake (untidy): a tier
+	tier = {
+		meshes = { "building_western_sprawl_01_mesh" }
+	}
 }

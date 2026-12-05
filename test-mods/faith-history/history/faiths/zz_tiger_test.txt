@@ -1,0 +1,11 @@
+﻿# valid: the docs' example, St. Wenceslaus (506) buried in Prague (4125)
+# Mistakes: an unknown burial province and an unknown character
+quranist = {
+	867.1.1 = {
+		saints = {
+			4125 = 506
+			99999 = 506
+			4125 = 99999999
+		}
+	}
+}

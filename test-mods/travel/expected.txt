@@ -1,0 +1,2 @@
+warning scopes common/scripted_effects/zz_tiger_test.txt:6:3: `add_travel_option` is for travel plan but scope seems to be character
+    common/scripted_effects/zz_tiger_test.txt:2:2 (scope was deduced from `every_ruler` here)

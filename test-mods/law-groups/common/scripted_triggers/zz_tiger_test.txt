@@ -1,0 +1,9 @@
+﻿# valid: a title law group trigger in a title
+zz_tiger_test_title_law_trigger = {
+	title:k_france = { title_law_group_at_maximum_level = title_succession_laws }
+}
+
+# deliberate mistake: a title law group trigger in a character
+zz_tiger_test_title_law_trigger_bad = {
+	any_ruler = { title_law_group_at_minimum_level = title_succession_laws }
+}

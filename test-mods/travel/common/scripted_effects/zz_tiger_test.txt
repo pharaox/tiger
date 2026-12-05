@@ -1,0 +1,8 @@
+﻿zz_tiger_test_travel_effect = {
+	every_ruler = {
+		# valid: in a travel plan
+		current_travel_plan ?= { add_travel_option = adventurers_scout_for_talent_option }
+		# deliberate mistake: in a character
+		add_travel_option = adventurers_scout_for_talent_option
+	}
+}

@@ -1,4 +1,9 @@
-error missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:22:15: pdxmesh zz_no_such_mesh not defined in gfx/models/
+error missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:34:15: pdxmesh zz_no_such_mesh not defined in gfx/models/
 error missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:5:1: holding sprawl graphics `default` is missing
+error range common/holding_sprawl_graphics/zz_tiger_test.txt:32:22: should be between 0 (inclusive) and 1 (inclusive)
 error validation common/holding_sprawl_patterns/zz_tiger_test.txt:5:9: expected 3 numbers
-warning missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:25:22: holding sprawl pattern zz_no_such_pattern not defined in common/holding_sprawl_patterns/
+untidy unneeded common/holding_sprawl_graphics/zz_tiger_test.txt:53:2: the docs say to give a `follow_holding_model` type no tiers
+warning field-missing common/holding_sprawl_graphics/zz_tiger_test.txt:38:36: required field `sprawl_patterns` missing
+warning field-missing common/holding_sprawl_graphics/zz_tiger_test.txt:42:9: required field `meshes` missing
+warning field-missing common/holding_sprawl_graphics/zz_tiger_test.txt:48:35: required field `sprawl_patterns` missing
+warning missing-item common/holding_sprawl_graphics/zz_tiger_test.txt:29:22: holding sprawl pattern zz_no_such_pattern not defined in common/holding_sprawl_patterns/

@@ -1,0 +1,4 @@
+﻿# valid: a level message whose loc uses the code-supplied obligation parameters
+zz_tiger_test_level_message = {
+	display = feed
+}

@@ -1,5 +1,8 @@
 ﻿# A level keyed `default` is the default by being first, so it must not have is_valid
+# Mistake: an unknown level_decreased_message
 zz_tiger_test_obligations = {
+	level_increased_message = zz_tiger_test_level_message
+	level_decreased_message = zz_no_such_message
 	obligation_levels = {
 		default = {
 			is_valid = { always = yes }

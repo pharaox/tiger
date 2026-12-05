@@ -1,2 +1,7 @@
 ﻿l_english:
  zz_region: "Region"
+ zz_region_old: "Old region"
+ zz_tiger_test_province_modifier: "Province modifier"
+ zz_tiger_test_county_modifier: "County modifier"
+ zz_region_county: "County region"
+ zz_tiger_test_county_modifier_bad: "Bad county modifier"

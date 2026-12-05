@@ -1,2 +1,4 @@
 ﻿l_english:
  zz_tiger_test_dummy: "Test"
+ zz_tiger_test_level_message: "From $OLD_OBLIGATION$ to $NEW_OBLIGATION$"
+ zz_tiger_test_level_message_desc: "From $OLD_OBLIGATION$ to $NEW_OBLIGATION$"
