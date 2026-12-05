@@ -1,6 +1,6 @@
 # `.info` files and the tiger code that validates them
 
-Every `.info` file in the CK3 game folder (214 in 1.21.0.3) and the tiger code that validates its folder. When an update changes an `.info` file, this says which validator to compare it with; when it adds one, add a row. Paths are under `src/ck3/data/` unless given in full. "not loaded" means tiger doesn't read the folder at all (see F6 in [follow-up.md](follow-up.md)).
+Every `.info` file in the CK3 game folder (216 in 1.21.1.1) and the tiger code that validates its folder. When an update changes an `.info` file, this says which validator to compare it with; when it adds one, add a row. Paths are under `src/ck3/data/` unless given in full. "not loaded" means tiger doesn't read the folder at all (see F6 in [follow-up.md](follow-up.md)).
 
 | .info | Tiger code |
 | --- | --- |
@@ -92,6 +92,8 @@ Every `.info` file in the CK3 game folder (214 in 1.21.0.3) and the tiger code t
 | common/graphical_unit_types/_graphical_unit_types.info | graphical_unit_types.rs |
 | common/great_projects/types/_great_project_types.info | greatprojects.rs |
 | common/guest_system/_guest_system.info | courtier_guest_mgmt.rs |
+| common/holding_sprawl_graphics/_holding_sprawl_graphics.info | holding_sprawl.rs |
+| common/holding_sprawl_patterns/_holding_sprawl_patterns.info | holding_sprawl.rs |
 | common/holdings/_holdings.info | holdings.rs |
 | common/holy_orders/_holy_orders.info | holyorders.rs |
 | common/hook_types/_hooks.info | hooks.rs |

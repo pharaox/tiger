@@ -268,7 +268,7 @@ Tiger ignores `exists = scope:x` anywhere inside `NOT`/`NOR` (`trigger.rs`, `if 
 
 ## F56. `filter` in any list iterator
 
-**Effort:** S. **Value:** L. **Vanilla:** 1 report (`defenders_of_highgod_decision`), plus 1 in `any_held_title`. **Issue:** [amtep/tiger#345](https://github.com/amtep/tiger/issues/345).
+**Effort:** S. **Value:** L. **Vanilla:** 2 reports (`defenders_of_highgod_decision`, and since 1.21.1 `any_confederation_member` in `mpo_decisions.txt`), plus 1 in `any_held_title`. **Issue:** [amtep/tiger#345](https://github.com/amtep/tiger/issues/345).
 
 Tiger accepts `filter = { }` only in `any_in_de_facto_hierarchy` and `any_in_de_jure_hierarchy`. Game test T24 (1.20.1.2): `any_vassal = { filter = { always = no } count = all always = no }` is true, so `filter` restricts the counted items in `any_vassal` too. Accept it in every `any_` iterator (`// undocumented`; the docs mention it for none).
 
@@ -401,12 +401,6 @@ A use of `scope:y` (or list `y`) inside `trigger_if = { limit = { exists = scope
 **Effort:** M. **Value:** L. **Issue:** [amtep/tiger#364](https://github.com/amtep/tiger/issues/364). **Vanilla:** 4 reports (`diarch_changed_own_contract_effect`).
 
 `00_diarchy_scripted_effects.txt:264-277` tests the bool `scope:diarch` passed by the send option, then re-saves `scope:diarch` as a character before using it. Tiger deduces the callee expects a character and reports "expects scope:diarch to be character but scope:diarch seems to be bool" at the callers. Don't carry deductions about a named scope past a `save_scope_as` of the same name in the callee. Related to F1.
-
-## F80. `remove_geographical_region` scope
-
-**Effort:** S. **Value:** L. **Vanilla:** 1 report (`test_decision.txt:365`, debug only). **Issue:** [amtep/tiger#345](https://github.com/amtep/tiger/issues/345).
-
-`effects.log` gives `remove_geographical_region` "Supported Scopes: situation_sub_region", like `add_geographical_region`. Tiger has `Scopes::Situation` and `Scope(GeographicalRegion)` (`src/ck3/tables/effects.rs:791`, also on main). Make it match `add_geographical_region`.
 
 ## F81. `?=` in character history date entries
 
@@ -615,3 +609,9 @@ The binary logs a `break_betrothal` without a betrothal and a character that is 
 **Effort:** S. **Value:** L. **Vanilla:** 0.
 
 `_flavourization.info` 1.21: `realm_laws` "Only matches laws stored on the character", `title_laws` "Only matches laws stored on the title". Tiger accepts any law in either (`flavorization.rs`), though `laws.rs` tells title laws (`can_title_have`) from realm laws. A law in the wrong list never matches.
+
+## F113. Holding sprawl types that tie or can't be chosen
+
+**Effort:** S. **Value:** L. **Vanilla:** 0 (1.21.1 removed `steppe_building_gfx` from `sprawl_empty` when it added `sprawl_follow_holding` for it). **Test:** T89.
+
+`_holding_sprawl_graphics.info` 1.21.1 picks one type per province, "first match wins": the type listing the province in `specific_provinces`, then for each building_gfx "its type with the highest minimum_population reached", then `default`. Tiger doesn't report two types that tie (the same building_gfx and `minimum_population`, or the same province in two `specific_provinces` lists), nor a type other than `default` with neither `graphical_culture` nor `specific_provinces`, which can never be chosen. Add a `validate_all` pass with a `TigerHashMap`, in load order with a `loc_msg` to the first type, at the severity T89 supports; the unreachable type can be untidy now.

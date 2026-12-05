@@ -1595,7 +1595,7 @@ Outcomes:
 
 ### T77. `set_great_district` with a special district (review)
 
-- Tiger reports a district whose `type` isn't `great_district` in `add_great_district(_slot)` and `set_great_district(_slot)`, from their docs ("Add the specified great district"). Vanilla passes `forbidden_city_01_district` (`type = special`) to `set_great_district` (`00_great_project_types.txt:4206`). The binary type-checks entrepot districts ("is not an entrepot district") but has no such message for great districts.
+- Tiger reports a district whose `type` isn't `great_district` in `add_great_district(_slot)` and `set_great_district(_slot)`, from their docs ("Add the specified great district"). Vanilla passes `forbidden_city_01_district` (`type = special`) to `set_great_district` (`00_great_project_types.txt:4206`). The binary type-checks entrepot districts ("is not an entrepot district"). (Correction, 1.21.1: it has "District type '%s' is not a great district" too, next to "already has a great district", so likely for `add_great_district`.)
 - No files. In a province with a free great district slot, run `effect set_great_district = forbidden_city_01_district`, then check the holding view and `error.log`.
 - Outcomes: an error, or nothing built: tiger is right and the vanilla use is a bug. The district appears in the great district slot: the effect takes any district, and tiger should accept it.
 - Result: **Done** (2026-11-29): in Praha (no great district slot), `set_great_district = forbidden_city_01_district` builds it as the great district, like the control `mandala_capital_01_district`; no errors. Tiger accepts any district in `set_great_district` (the other great district effects are untested).
@@ -1687,8 +1687,24 @@ The self-review of the 1.21 branch found forms that tiger accepts or rejects on 
 - **d.** `trade_good_need` with `dynasty_perk`, and a district with `asset` (docs only; neither is in the binary strings).
 - **e.** Trade good type `category`, goods listed directly in a trade good category, and `target_type = trade_market` in an interaction.
 - **f.** Character history `create_betrothal_matrilineal` and a later `break_betrothal`.
-- **g.** Region `province_modifier` and `county_modifier`, and flavorization `title_laws`.
+- **g.** Flavorization `title_laws`. (The region `province_modifier` and `county_modifier` dropped out: in 1.21.1 the docs and vanilla give modifier keys.)
 - **h.** The law group `can_propose` tooltip on the Propose button for a non-member (tiger has it as not tooltipped).
 - **i.** Government `affected_by_development` and `administrative_title_maa_setup`, which are still standalone strings in the binary (tiger reports them as replaced).
 - **j.** `include_inactive = yes` in `every_built_regular_district`.
 - Result: open.
+
+### T88. Forms that only the 1.21.1 docs show (1.21.1 update)
+
+The 1.21.1 docs add forms that vanilla doesn't use. One session, each with a bogus control; check `error.log` (and the effect, where noted).
+
+- **a.** `set_duchy_capital_district` with a district whose `type` isn't `duchy_capital` (tiger reports it, from the docs: "Add the specified duchy capital district", marked `TODO: verify`). For `add_duchy_capital_district` the binary settles it: "District type '%s' is not a duchy capital district" sits with "already has a duchy capital district", as the great district messages do for `add_great_district`. But T77 found that `set_great_district` takes any district despite the same docs wording. Like T77, in a duchy capital province run `effect set_duchy_capital_district = mandala_capital_01_district`, then check the holding view and `error.log`; control: a duchy capital district from `common/districts`. If it builds, tiger should accept any district in `set_duchy_capital_district`.
+- Result: open.
+
+### T89. Two holding sprawl types for one culture (1.21.1 review)
+
+- The docs pick one holding sprawl type per province ("first match wins"; for each building_gfx "its type with the highest minimum_population reached") but don't say which of two tied types wins. Tiger reports neither (F113).
+- Files: a mod with two types in two files, `zz_a.txt` and `zz_b.txt`, both `graphical_culture = { western_building_gfx }` with no `minimum_population`; `zz_a` with `sprawl_patterns = { western_pattern }` and a tier, `zz_b` with `sprawl_patterns = { empty_pattern }`.
+- Look at a western county capital with sprawl, then rename the files to swap their load order and look again.
+- Outcomes: the first loaded type wins (the later one is dead: an error at the later one), the last wins (a mod can override by adding a type: untidy at most), or something else. Then add the tie check of F113 at that severity.
+- Result: open.
+
