@@ -130,6 +130,14 @@ Lessons from past updates, for situations that are likely to come up again.
 - A stale table gives false positives only where a mod uses values vanilla doesn't, and hides errors where the game dropped a value, so a vanilla run shows neither. Compare each table with its source.
 - Docs lists can be incomplete too: the `create_title_and_vassal_change` docs list 7 "valid types for use in script", but the same text names others, and vanilla uses 17 (`independency` 100 times). Tiger keeps the full list from the `recent_history` docs.
 
+## Patch Releases During Review (1.21.1)
+
+- 1.21.1 came out while the 1.21.0 PR was in review. It went on the same branch as new commits, without a rebase, so that the hashes in review replies stay valid, and review comments that the patch settled got replies citing the new commits. All eight steps still ran, each smaller: one survey diffed the logs, `.info` files, defines, tooltip structs and folders; the baselines were the PR head on the old vanilla (an existing run) and on the new; the step 3 run served as the checkpoint; step 5 covered only the changed `.info` files.
+
+## Old Gaps That New Content Trips More Often (1.21.1)
+
+- A group that the old tiger already had can still be a tiger gap, and new content can make it much larger. In 1.21.1, `#TOOLTIP:` ids generated in part by a code block went from 9 reports to 54 (tiger checked the literal prefix as the id), `$EXCESS_COUNT$` gained a third key, and `can_add_hook` durations gained a use. Check a growing old group against the docs and the binary like any update gap, rather than classifying it as vanilla.
+
 ## Rewriting Branch History
 
 - To fold fix-up commits into earlier ones, or to fix commit messages before pushing: back up the branch, rebase with a scripted todo list, then check that `git diff <backup> HEAD` is empty and run clippy on every rewritten commit. Ask the user before touching the staging area or stashing.
