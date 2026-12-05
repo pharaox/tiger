@@ -38,6 +38,8 @@ GitHub: [amtep/tiger](https://github.com/amtep/tiger) (upstream). Wiki: [Overvie
   ./target/release/ck3-tiger --game <game-dir> --config <conf> --show-vanilla --json mod-test-vanilla/descriptor.mod > <out>.json
   ```
 
+- Run **at most 2 tiger processes at once** on the machine, counting those of other sessions (`pgrep -c ck3-tiger`). Each takes about 4 GB of memory, and more have run the machine out of memory. For several runs, use `xargs -P 2` or run them one after another.
+
 ## Guidelines
 
 ### General
