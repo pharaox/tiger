@@ -72,3 +72,20 @@ zz_interaction_district = {
 		}
 	}
 }
+
+# Mistake: the deprecated ai_potential; with a fallback frequency of 0 it is still used, since
+# the merchants use the override
+zz_interaction_merchants = {
+	category = interaction_category_diplomacy
+	ai_frequency = 0
+	ai_frequency_by_tier_government_override = {
+		government = merchant_government
+		barony = 0
+		county = 100
+		duchy = 20
+		kingdom = 10
+		empire = 10
+		hegemony = 10
+	}
+	ai_potential = { is_ai = yes }
+}

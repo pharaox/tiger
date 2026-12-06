@@ -1,9 +1,11 @@
 ﻿zz_tiger_test_road_effect = {
 	every_road_in_province = {
-		# valid: a tier, and a script value
+		# valid: a tier
 		set_road_tier = 3
-		set_road_tier = { value = 2 add = 1 }
 		# deliberate mistake: a tier above 5
 		set_road_tier = 7
+		# deliberate mistakes: the docs show an integer, not a script value
+		set_road_tier = { value = 2 add = 1 }
+		set_road_tier = 2.5
 	}
 }

@@ -1,0 +1,2 @@
+﻿# Mistake: overrides the vanilla file without merchant_sponsor_construction_interaction,
+# which the game refers to by name (reported at the first interaction of the mod)

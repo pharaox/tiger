@@ -4,6 +4,7 @@ error conflict gfx/map/spline_network/spline_styles/zz_tiger_test.txt:29:53: ter
 error conflict gfx/map/spline_network/spline_styles/zz_tiger_test.txt:29:60: terrain wetlands is also mapped by zz_tiger_test_spline_style
     gfx/map/spline_network/spline_styles/zz_tiger_test.txt:4:20 (other one)
 error missing-item gfx/map/spline_network/spline_styles/zz_tiger_test.txt:29:20: terrain zz_no_such_terrain not defined in common/terrain_types/
+error missing-item gfx/map/spline_network/spline_types/zz_tiger_test.txt:20:26: no spline type has id 99
 error validation gfx/map/spline_network/spline_types/zz_tiger_test.txt:14:23: expected integer
 untidy duplicate-item gfx/map/spline_network/spline_styles/zz_tiger_test.txt:29:46: terrain plains is listed twice
     gfx/map/spline_network/spline_styles/zz_tiger_test.txt:29:39 (first one)

@@ -1,5 +1,6 @@
 error field-missing common/landed_titles/zz_tiger_test.txt:25:1: landless titles need a `capital`
 error field-missing common/scripted_effects/zz_tiger_test.txt:17:10: title type title_type_zz_test is landless, so `holder` is required
+error field-missing common/scripted_effects/zz_tiger_test.txt:20:2: title type title_type_default_dynamic is landless, so `holder` is required
 error field-missing history/provinces/zz_tiger_test.txt:25:16: required field `owner` missing
 error missing-item common/landed_titles/zz_tiger_test.txt:26:9: title type zz_no_such_type not defined in common/title_types/
 error missing-item common/scripted_triggers/zz_tiger_test.txt:3:22: title type zz_no_such_type not defined in common/title_types/

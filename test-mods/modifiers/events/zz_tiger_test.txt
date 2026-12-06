@@ -8,3 +8,17 @@ zz_tiger_test.1 = {
 		add_character_modifier = zz_tiger_test_modifier_2
 	}
 }
+
+# Checks modifier values, in the block and the link form
+zz_tiger_test.2 = {
+	hidden = yes
+	trigger = {
+		# valid: a character modifier
+		modifier_value = { type = stress_gain_mult value > 1.5 }
+		"modifier_value(stress_gain_mult)" <= 2.5
+		# deliberate mistakes: an unknown modifier, and a county modifier
+		modifier_value = { type = zz_no_such_modifier value > 1 }
+		"modifier_value(zz_no_such_modifier)" > 1
+		modifier_value = { type = baron_herd_contribution_add value > 1 }
+	}
+}

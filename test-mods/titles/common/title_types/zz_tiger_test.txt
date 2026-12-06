@@ -10,3 +10,8 @@ title_type_zz_test = {
 		can_use_nomadic_naming = no
 	}
 }
+
+# A landless default type, so that create_dynamic_title without a type needs a holder
+title_type_default_dynamic = {
+	landless = yes
+}

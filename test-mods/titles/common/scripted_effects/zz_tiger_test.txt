@@ -16,4 +16,9 @@
 		name = zz_tiger_test_title_name
 		type = title_type_zz_test
 	}
+	# Mistake: no type, so the default type, which this mod makes landless, without a holder
+	create_dynamic_title = {
+		tier = duchy
+		name = zz_tiger_test_title_name
+	}
 }

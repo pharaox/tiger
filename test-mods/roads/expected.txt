@@ -6,7 +6,8 @@ error missing-item common/roads/road_modifiers/zz_tiger_test.txt:31:11: road typ
 error modifiers common/roads/road_modifiers/zz_tiger_test.txt:17:4: `monthly_commerce_tax` is a modifier for province but expected character
 error range common/roads/road_types/zz_tiger_test.txt:21:9: should be between 0 and 5 (inclusive)
 error range common/roads/road_types/zz_tiger_test.txt:22:20: should be between 0 and 1 (inclusive)
-error range common/scripted_effects/zz_tiger_test.txt:7:19: road tiers are 0 to 5
+error range common/scripted_effects/zz_tiger_test.txt:6:19: should be between 0 and 5 (inclusive)
+error structure common/scripted_effects/zz_tiger_test.txt:8:19: expected value, found block
 error unknown-field common/roads/road_modifiers/zz_tiger_test.txt:18:4: unknown modifier `zz_no_such_modifier`
 error unknown-field common/roads/road_modifiers/zz_tiger_test.txt:22:2: unknown field `travel_modifier`
 error unknown-field common/roads/road_modifiers/zz_tiger_test.txt:24:2: unknown field `tier_6`
@@ -14,6 +15,7 @@ error validation common/roads/road_modifiers/zz_tiger_test.txt:31:46: zz_tiger_t
 error validation common/roads/road_modifiers/zz_tiger_test.txt:35:1: these road modifiers name no roads in `type`, so they apply to nothing
 error validation common/roads/road_types/zz_tiger_test.txt:23:14: a road needs at least 2 provinces
 error validation common/roads/road_types/zz_tiger_test.txt:37:21: province 2683 at the end of the road is not a market capital
+error validation common/scripted_effects/zz_tiger_test.txt:9:19: expected integer
 untidy duplicate-item common/roads/road_modifiers/zz_tiger_test.txt:31:90: road zz_tiger_test_road_2 is listed twice
     common/roads/road_modifiers/zz_tiger_test.txt:31:69 (first one)
 untidy duplicate-item common/roads/road_types/zz_tiger_test.txt:28:26: province 2092 is listed twice

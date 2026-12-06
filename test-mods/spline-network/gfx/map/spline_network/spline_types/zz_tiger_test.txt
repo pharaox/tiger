@@ -13,3 +13,9 @@ zz_tiger_test_spline_type_bad = {
 	# deliberate mistake: types are given by id
 	merge_with_types = { dirtroad }
 }
+
+zz_tiger_test_spline_type_unknown = {
+	id = 22
+	# deliberate mistake: no spline type has id 99 (20 is this mod's)
+	merge_with_types = { 20 99 }
+}
