@@ -534,19 +534,19 @@ In the first run of game test T57 (1.20.1.2), a test faith with `main_rite = bal
 
 ## F100. Untyped key lookups among the global datafunctions
 
-**Effort:** S to M. **Value:** M. **Vanilla:** unknown (1.21); typing `GetBuildingType` found 9 reports of a stale key (`legal_codes_1`).
+**Effort:** S to M. **Value:** M. **Vanilla:** unknown (1.21); typing `GetBuildingType` found 9 reports of a stale key (`legal_codes_1`). **Issue:** [amtep/tiger#396](https://github.com/amtep/tiger/issues/396).
 
 The data types dump describes 116 global promotes and 116 global functions as "Get the X object with the provided key in their database", so their argument is a database key. munch-data-types writes `DType(Unknown)` for every argument, because the dump gives no argument types, and tiger then accepts any argument. Tiger types 33 and 41 of them with `IType(Item::X)` by hand. 51 older lookups are untyped, and about 45 of their datatypes have a matching item (e.g. `GetGovernmentType`, `GetHoldingType`, `GetMenAtArmsType`, `GetCultureEraType`). Type each one whose item is the database it names, with a vanilla run per batch. `check_tables.py todos` lists them.
 
 ## F101. Older table entries that disagree with the 1.21 docs
 
-**Effort:** M. **Value:** M. **Vanilla:** unknown.
+**Effort:** M. **Value:** M. **Vanilla:** unknown. **Issue:** [amtep/tiger#397](https://github.com/amtep/tiger/issues/397).
 
-`scripts/check_tables.py --all` (update-ck3 skill) lists older entries whose types or fields disagree with the docs. `traits` gives 13 triggers: `situation_top_has_county` takes a landed title where the docs say province; `is_opposite_of_trait`, `is_important_decision` and the four `has_player_court_position_automation_*` take only a scope where the docs give a database key and a target; `days_travelled` is a date in the docs; `has_trait_category` is a choice list in the docs; `vassal_contract_obligation_level(_score)` and `army_number_maa_regiments_of_(base_)type` are unchecked. `params` gives 99 lines: 21 docs fields that tiger lacks, 67 fields that the docs don't mention, and 11 docs block forms that tiger takes as a value. Triage them; each change needs its evidence.
+`scripts/check_tables.py --all` (update-ck3 skill) lists older entries whose types or fields disagree with the docs. `traits` gives 11 triggers: `situation_top_has_county` takes a landed title where the docs say province; `is_opposite_of_trait`, `is_important_decision` and the four `has_player_court_position_automation_*` take only a scope where the docs give a database key and a target; `days_travelled` is a date in the docs; `has_trait_category` is a choice list in the docs; `vassal_contract_obligation_level(_score)` are unchecked (the review of #389 fixed `army_number_maa_regiments_of_(base_)type`). `params` gives 100 lines (1.21.1): 23 docs fields that tiger lacks, 66 fields that the docs don't mention, and 11 docs block forms that tiger takes as a value. Triage them; each change needs its evidence.
 
 ## F102. Older building load rules from the game binary
 
-**Effort:** S. **Value:** M. **Vanilla:** unknown.
+**Effort:** S. **Value:** M. **Vanilla:** unknown. **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395).
 
 The 1.21 binary (`building_type.cpp`) logs these at load, and tiger doesn't check them: a building that is its own `next_building`; `next_building` on or to a building with `is_graphical_background = yes`; `fallback` without an `is_enabled` trigger (the TODO in `buildings.rs`; the game resets the fallback modifiers); `override_modifiers` without `requires_dlc_flag` (the game disables its modifiers); an unknown or repeated holding in `county_holding_modifier`; more than one sound parameter in an asset. They are older than 1.21, so batch 1 of the 1.21 update left them out.
 
@@ -564,7 +564,7 @@ CK3 morph gene settings set accessory tags with `set_tags` (`10_genes_special_mi
 
 ## F105. Scope saves in `limit = { always = no }` suppressor blocks
 
-**Effort:** M. **Value:** L. **Vanilla:** 4 reports (1.21, all in `gdp_merchant_sponsor_construction_interaction.txt`).
+**Effort:** M. **Value:** L. **Vanilla:** 4 reports (1.21, all in `gdp_merchant_sponsor_construction_interaction.txt`). **Issue:** [amtep/tiger#350](https://github.com/amtep/tiger/issues/350).
 
 Vanilla silences the game's "scope never set" errors with dead blocks such as `if = { limit = { always = no } save_scope_value_as = { name = barony value = yes } }`. Tiger validates the block like live code, so the save redefines the scope as a value, and later uses report "`scope:barony` produces any primitive scope". The code supplies `scope:barony`, `scope:building_type` and `scope:gold_cost` to `merchant_sponsor_construction_interaction`, which tiger now defines (step 7 of the 1.21 update), but the suppressor still overrides them. Vanilla has 26 such `always = no` limits in 16 files; only these 4 reports come from one. Validate such a body on a copy of the scope context, so that it can't change the live one.
 
@@ -582,19 +582,19 @@ The `clippy` job (`cargo clippy -p ck3-tiger`, latest stable, `RUSTFLAGS=-D warn
 
 ## F108. Building `fallback` requires `is_enabled`
 
-**Effort:** S. **Value:** L. **Vanilla:** 0.
+**Effort:** S. **Value:** L. **Vanilla:** 0. **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395).
 
 `_buildings.info` (1.20 and 1.21): `fallback` "Requires a 'is_enabled' trigger to be configured as well". `src/ck3/data/buildings.rs` has it as a TODO. All 5 vanilla buildings with a fallback have `is_enabled`.
 
 ## F109. `market_capital` needs a holding
 
-**Effort:** M. **Value:** L. **Vanilla:** unknown.
+**Effort:** M. **Value:** L. **Vanilla:** unknown. **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395).
 
 `_landed_titles.info`: "Must be a Barony with a holding, in a County that is a de jure vassal of the Duchy once history has run. Applies to every bookmark." The binary: "Market capital '{}' of '{}' isn't a barony with a holding in one of its de jure counties; using the capital county's capital." Tiger checks the tier and the de jure position (`titles.rs`, and `Titles::market_capitals()` for roads), not the holding at each bookmark date.
 
 ## F110. Spline style load checks from the binary
 
-**Effort:** S. **Value:** L. **Vanilla:** 0.
+**Effort:** S. **Value:** L. **Vanilla:** 0. **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395).
 
 The binary logs a repeated `texture_set` name in one effect ("Cannot use multiple texture sets with same name"), a style that lists `terrain_types` but has connections enabled ("junction style blending only works on non-connecting styles"), and an empty `effectname` or `shaderfile`. `src/ck3/data/spline_network.rs` checks none of them.
 
@@ -606,13 +606,13 @@ The binary logs a `break_betrothal` without a betrothal, a character that is alr
 
 ## F112. Laws in the wrong flavorization list
 
-**Effort:** S. **Value:** L. **Vanilla:** 0.
+**Effort:** S. **Value:** L. **Vanilla:** 0. **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395).
 
 `_flavourization.info` 1.21: `realm_laws` "Only matches laws stored on the character", `title_laws` "Only matches laws stored on the title". Tiger accepts any law in either (`flavorization.rs`), though `laws.rs` tells title laws (`can_title_have`) from realm laws. A law in the wrong list never matches.
 
 ## F113. Holding sprawl types that tie or can't be chosen
 
-**Effort:** S. **Value:** L. **Vanilla:** 0 (1.21.1 removed `steppe_building_gfx` from `sprawl_empty` when it added `sprawl_follow_holding` for it). **Test:** T89 (done).
+**Effort:** S. **Value:** L. **Vanilla:** 0 (1.21.1 removed `steppe_building_gfx` from `sprawl_empty` when it added `sprawl_follow_holding` for it). **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395). **Test:** T89 (done).
 
 `_holding_sprawl_graphics.info` 1.21.1 picks one type per province, "first match wins": the type listing the province in `specific_provinces`, then for each building_gfx "its type with the highest minimum_population reached", then `default`. Tiger doesn't report two types that tie (the same building_gfx and `minimum_population`, or the same province in two `specific_provinces` lists), nor a type other than `default` with neither `graphical_culture` nor `specific_provinces`, which can never be chosen. T89 showed that of two types tied for a building_gfx, the first loaded wins without an error, so the later one is an error. Add a `validate_all` pass with a `TigerHashMap`, in load order with a `loc_msg` to the first type; the unreachable type can be untidy.
 
@@ -621,3 +621,15 @@ The binary logs a `break_betrothal` without a betrothal, a character that is alr
 **Effort:** S. **Value:** L. **Vanilla:** 0 (the 74 named building need amounts resolve to positive numbers). **Issue:** [amtep/tiger#394](https://github.com/amtep/tiger/issues/394).
 
 `validate_non_dynamic_script_value` accepts a number or the name of a non-dynamic script value, which always resolves to a number. A range check on such a field applies only to a number at the use site: `trade_good_need` `amount` (`buildings.rs`, "0 or less" in the binary) reports `amount = 0` but not a named value of 0. Let the function take a closure that checks the resolved number (my4ng's suggestion on #389), reporting at the use site with a `loc_msg` to the number.
+
+## F115. Trade route entities that mix land and naval spline types
+
+**Effort:** S. **Value:** L. **Vanilla:** 0. **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395). **Test:** T91 (done, partial).
+
+`_trade_route_entities.info` says `valid_spline_types` "Must be all land or all naval types; mixing the two is an error", and the binary logs "Trade route entity type '{}' mixes land and naval valid_spline_types". Tiger has a TODO for it (`trade_route_entities.rs`). T91 showed that a type with id 1 is naval, under any name, and that `anchor_type = 1` or `default_style = 1` alone doesn't make a type naval. Untested: a copy of `naval_route` with another id, which keeps `anchor_type = 1`, `default_style = 1` and `merge_with_types = { 1 }`. The docs' plural ("all naval types") suggests there can be several. Settle that in game, then report the first type of the other kind with a `loc_msg` to the first type, reading the ids directly like the `merge_with_types` check.
+
+## F116. District levels beyond the primary building line
+
+**Effort:** S. **Value:** L. **Vanilla:** 0. **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395). **Test:** none yet.
+
+The binary logs "Tried to set the district {} to level {} when its building chain does not go that far." and "Tried to set the district {} to a level less than 1.". Province history's `level` ("for the primary building line of the district") is the likely source, but the messages don't say so, and T90 showed that history skips other checks the binary has (district level requirements, slots, the district's building lines). Test a district `level` above its line's length in province history (e.g. `military_district` at level 5; its line has 4), then report it in `validate_district` (`prov_history.rs`) with `building_line` on the district's `primary_building`.
