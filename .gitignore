@@ -1,2 +1,13 @@
 settings.local.json
 __pycache__/
+# Empty read-only placeholders that the Claude Code sandbox creates to block writes
+/agents
+/commands
+/hooks
+/launch.json
+/loop.md
+/output-styles
+/routines
+/scheduled_tasks.json
+/settings.json
+/workflows

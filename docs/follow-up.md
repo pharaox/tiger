@@ -600,9 +600,9 @@ The binary logs a repeated `texture_set` name in one effect ("Cannot use multipl
 
 ## F111. Betrothals in character history
 
-**Effort:** M. **Value:** L. **Vanilla:** 0.
+**Effort:** M. **Value:** L. **Vanilla:** 0. **Issue:** [amtep/tiger#393](https://github.com/amtep/tiger/issues/393).
 
-The binary logs a `break_betrothal` without a betrothal and a character that is already betrothed ("Trying to break betrothal of {} but they are not betrothed", "Character {} or {} is already betrothed"). Tiger checks only one betrothal per date entry, by key name in `validate_history`; `validate_life_event` could return betrothal events, so that `validate_life` tracks them as it does spouses.
+The binary logs a `break_betrothal` without a betrothal, a character that is already betrothed, and a betrothed concubine ("Trying to break betrothal of {} but they are not betrothed", "Character {} or {} is already betrothed", "{} cannot be concubine while already betrothed"). Tiger checks only one betrothal per date entry, by key name in `validate_history`; `validate_life_event` could return betrothal events, so that `validate_life` tracks them as it does spouses.
 
 ## F112. Laws in the wrong flavorization list
 
@@ -612,6 +612,12 @@ The binary logs a `break_betrothal` without a betrothal and a character that is 
 
 ## F113. Holding sprawl types that tie or can't be chosen
 
-**Effort:** S. **Value:** L. **Vanilla:** 0 (1.21.1 removed `steppe_building_gfx` from `sprawl_empty` when it added `sprawl_follow_holding` for it). **Test:** T89.
+**Effort:** S. **Value:** L. **Vanilla:** 0 (1.21.1 removed `steppe_building_gfx` from `sprawl_empty` when it added `sprawl_follow_holding` for it). **Test:** T89 (done).
 
-`_holding_sprawl_graphics.info` 1.21.1 picks one type per province, "first match wins": the type listing the province in `specific_provinces`, then for each building_gfx "its type with the highest minimum_population reached", then `default`. Tiger doesn't report two types that tie (the same building_gfx and `minimum_population`, or the same province in two `specific_provinces` lists), nor a type other than `default` with neither `graphical_culture` nor `specific_provinces`, which can never be chosen. Add a `validate_all` pass with a `TigerHashMap`, in load order with a `loc_msg` to the first type, at the severity T89 supports; the unreachable type can be untidy now.
+`_holding_sprawl_graphics.info` 1.21.1 picks one type per province, "first match wins": the type listing the province in `specific_provinces`, then for each building_gfx "its type with the highest minimum_population reached", then `default`. Tiger doesn't report two types that tie (the same building_gfx and `minimum_population`, or the same province in two `specific_provinces` lists), nor a type other than `default` with neither `graphical_culture` nor `specific_provinces`, which can never be chosen. T89 showed that of two types tied for a building_gfx, the first loaded wins without an error, so the later one is an error. Add a `validate_all` pass with a `TigerHashMap`, in load order with a `loc_msg` to the first type; the unreachable type can be untidy.
+
+## F114. Range checks through named non-dynamic script values
+
+**Effort:** S. **Value:** L. **Vanilla:** 0 (the 74 named building need amounts resolve to positive numbers). **Issue:** [amtep/tiger#394](https://github.com/amtep/tiger/issues/394).
+
+`validate_non_dynamic_script_value` accepts a number or the name of a non-dynamic script value, which always resolves to a number. A range check on such a field applies only to a number at the use site: `trade_good_need` `amount` (`buildings.rs`, "0 or less" in the binary) reports `amount = 0` but not a named value of 0. Let the function take a closure that checks the resolved number (my4ng's suggestion on #389), reporting at the use site with a `loc_msg` to the number.

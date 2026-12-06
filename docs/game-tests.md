@@ -1706,5 +1706,70 @@ The 1.21.1 docs add forms that vanilla doesn't use. One session, each with a bog
 - Files: a mod with two types in two files, `zz_a.txt` and `zz_b.txt`, both `graphical_culture = { western_building_gfx }` with no `minimum_population`; `zz_a` with `sprawl_patterns = { western_pattern }` and a tier, `zz_b` with `sprawl_patterns = { empty_pattern }`.
 - Look at a western county capital with sprawl, then rename the files to swap their load order and look again.
 - Outcomes: the first loaded type wins (the later one is dead: an error at the later one), the last wins (a mod can override by adding a type: untidy at most), or something else. Then add the tie check of F113 at that severity.
-- Result: open.
+- Result: **Done** (2026-12-06): the first loaded type wins, so the later one never applies. Setup, to keep vanilla's types out of the tie: both types list `african_building_gfx`, which no vanilla type lists, and `history/provinces/zz_tiger_test89.txt` makes Prague (4125, Vratislav's capital) `akan` from 1066.1.2. `zz_t89_sprawl` has Japanese meshes in `grid_pattern_01`, so that it can't be mistaken for `default`'s western ring. With `zz_t89_sprawl` in `zz_tiger_test89_a.txt` (loaded first), Prague shows the grid; with the two files' contents swapped, no sprawl. Nothing in `error.log`. The debug tooltip of a barony shows its sprawl type's "Minimum population" and its "Current population" (Prague: 0.00 and 34.40).
 
+
+### T90. A building above its district level in province history (1.21.1 review)
+
+- Buildings have `district_level_requirement` (a script value; vanilla gives about 2,159 numbers and 9 blocks). In province history, the binary only logs "Invalid building type '{}' for district '{}' in province history" and "No room left for adding a building", nothing about the level. my4ng suggests checking history buildings against the district's `level` (review of #389, `prov_history.rs`). Tiger checks only that the building is in the district's lines.
+- Files: `history/provinces/zz_tiger_test90.txt`, replacing Udayagiri (vanilla `k_andhra.txt`):
+
+  ```
+  1122 = {
+  	culture = telugu
+  	rite = krishnaism
+  	holding = castle_holding
+  	1066.2.1 = {
+  		districts = {
+  			district = {
+  				type = military_district
+  				level = 1
+  				buildings = {
+  					mustering_grounds_1 # control: no requirement, must be built
+  					surveyors_hall_1 # under test: requirement 4 in a level 1 district
+  					rice_resource_building_1 # control: not of this district, must log "Invalid building type"
+  				}
+  			}
+  		}
+  	}
+  }
+  ```
+
+- Start the 1066 bookmark, open Udayagiri's military district, and search `error.log` for `1122`, `surveyors_hall_1` and `Invalid building type`.
+- Outcomes: `surveyors_hall_1` is built (history ignores the requirement: no check), or it is left out, with or without an error (check plain-number requirements against `level`, at that severity). Then add the history building lookup per district (#10 of the review), with the binary's "building chain does not go that far" check for `level`.
+- Result: **Done** (2026-12-06): history ignores the requirement, and more. The file's 1066.2.1 `districts` block also repeats vanilla's 1066.1.1 castle and rice districts, without the culture, rite and holding lines (the game merges a province defined in two files, T84). In the 1066 game, Udayagiri's military district is level 1 (Camp Grounds I) and holds Mustering Grounds, Surveyor's Hall and Rice Fields, shown as "3/1" (3 buildings, 1 slot); `has_building` is true for all three, and the district produces rice (+60). `error.log` has nothing for 1122: neither "Invalid building type ... in province history" for the rice building nor "No room left for adding a building". So history ignores `district_level_requirement`, the building slots and the district's building lines, and the binary's "Invalid building type" message doesn't cover a building of another district.
+
+### T91. What makes a spline type naval for trade route entities (1.21.1 review)
+
+- `_trade_route_entities.info` says `valid_spline_types` "Must be all land or all naval types; mixing the two is an error", and the binary logs "Trade route entity type '{}' mixes land and naval valid_spline_types". Nothing documents what makes a type naval. Vanilla's only naval type, `naval_route`, differs from `dirtroad` and `river` in `id`, `default_style` and `anchor_type` (all 1). my4ng suggests the check (review of #389, `trade_route_entities.rs`).
+- Files:
+  - `gfx/map/spline_network/spline_types/zz_tiger_test91.txt`, two types that no map segment uses, one naval only by `anchor_type` and one only by `default_style`:
+
+    ```
+    zz_t91_anchor = { id = 30 default_style = 0 color = { 1 0 0 } merge_with_types = { } anchor_sparsity = 1 anchor_type = 1 }
+    zz_t91_style = { id = 31 default_style = 1 color = { 0 1 0 } merge_with_types = { } anchor_sparsity = 1 anchor_type = 0 }
+    ```
+
+  - `gfx/map/spline_network/trade_route_entities/zz_tiger_test91.txt`, three entities that never spawn:
+
+    ```
+    zz_t91_control = { # both vanilla types: must log
+    	valid_spline_types = { "dirtroad" "naval_route" }
+    	possible = { always = no }
+    	route_entities = { lead = { entity = "horses_01_entity" position = 0 entity_length = 0.7 } }
+    }
+    zz_t91_by_anchor = { # logs if anchor_type decides
+    	valid_spline_types = { "dirtroad" "zz_t91_anchor" }
+    	possible = { always = no }
+    	route_entities = { lead = { entity = "horses_01_entity" position = 0 entity_length = 0.7 } }
+    }
+    zz_t91_by_style = { # logs if default_style decides
+    	valid_spline_types = { "dirtroad" "zz_t91_style" }
+    	possible = { always = no }
+    	route_entities = { lead = { entity = "horses_01_entity" position = 0 entity_length = 0.7 } }
+    }
+    ```
+
+- Start the game and search `error.log` for `mixes land and naval`.
+- Outcomes: a line for `zz_t91_by_anchor` means `anchor_type` decides, one for `zz_t91_by_style` means `default_style` does, and only the control's means the id (or name). Then tiger reads that field of each listed type and reports a mix (#8 of the review). No line even for the control means the check needs another setup.
+- Result: **Done** (2026-12-06): the id decides, and id 1 is naval. In the first run only `zz_t91_control` logged "mixes land and naval" (at the main menu). A second run added `zz_t91_id1 = { id = 1 default_style = 0 color = { 0 0 1 } merge_with_types = { } anchor_sparsity = 1 anchor_type = 0 }` and `zz_t91_by_id` with `{ "dirtroad" "zz_t91_id1" }`, which logged it too. The duplicate id 1 itself logged nothing. This shows that id 1 is naval, but not that it is the only criterion: a copy of `naval_route` with another id (keeping `anchor_type = 1`, `default_style = 1` and `merge_with_types = { 1 }`) is untested, and the docs' "all land or all naval types" suggests there can be several. So tiger keeps its TODO (user's choice, no further test).
