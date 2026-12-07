@@ -15,7 +15,7 @@ error missing-item common/modifiers/zz_tiger_test.txt:4:2: could not find distri
 error range common/buildings/zz_tiger_test.txt:73:12: should be more than 0
 error unknown-field common/buildings/zz_tiger_test.txt:74:3: unknown field `skip_internal_fullfilment`
 error unknown-field common/districts/zz_tiger_test.txt:21:3: unknown field `domicile_building`
-error unknown-field common/scripted_effects/zz_tiger_test.txt:19:25: unknown token `zz_no_such_district`
+error unknown-field common/scripted_effects/zz_tiger_test.txt:18:25: unknown token `zz_no_such_district`
 error validation common/buildings/zz_tiger_test.txt:100:2: `cost = ` is only for buildings other than great buildings
 error validation common/buildings/zz_tiger_test.txt:59:2: `type` has been replaced by `type` in districts
 error validation common/buildings/zz_tiger_test.txt:64:2: `can_rebuild` has been replaced by `can_rebuild` in districts
@@ -35,18 +35,20 @@ error validation common/holdings/zz_tiger_test.txt:4:2: `primary_building` has b
 error validation common/holdings/zz_tiger_test.txt:5:2: `buildings` has been replaced by districts
 error validation common/holdings/zz_tiger_test.txt:7:16: castle_holding_district is the primary district and in `districts`
     common/holdings/zz_tiger_test.txt:6:21 (primary)
-error validation common/scripted_effects/zz_tiger_test.txt:10:23: zz_district_ok is a district of type regular, not great_district
+error validation common/scripted_effects/zz_tiger_test.txt:10:30: zz_district_ok is a district of type regular, not special
     common/districts/zz_tiger_test.txt:2:1 (defined here)
-error validation common/scripted_effects/zz_tiger_test.txt:11:30: zz_district_ok is a district of type regular, not special
+error validation common/scripted_effects/zz_tiger_test.txt:11:26: zz_district_ok is a district of type regular, not entrepot
     common/districts/zz_tiger_test.txt:2:1 (defined here)
-error validation common/scripted_effects/zz_tiger_test.txt:12:26: zz_district_ok is a district of type regular, not entrepot
+error validation common/scripted_effects/zz_tiger_test.txt:12:31: zz_district_ok is a district of type regular, not duchy_capital
     common/districts/zz_tiger_test.txt:2:1 (defined here)
-error validation common/scripted_effects/zz_tiger_test.txt:13:31: zz_district_ok is a district of type regular, not duchy_capital
-    common/districts/zz_tiger_test.txt:2:1 (defined here)
-error validation common/scripted_effects/zz_tiger_test.txt:14:31: zz_district_great is a district of type great_district, not duchy_capital
+error validation common/scripted_effects/zz_tiger_test.txt:13:31: zz_district_great is a district of type great_district, not duchy_capital
     common/districts/zz_tiger_test.txt:42:2 (defined here)
-error validation common/scripted_effects/zz_tiger_test.txt:16:14: zz_district_ok is a district of type regular, not trade_post
+error validation common/scripted_effects/zz_tiger_test.txt:15:14: zz_district_ok is a district of type regular, not trade_post
     common/districts/zz_tiger_test.txt:2:1 (defined here)
+error validation common/scripted_effects/zz_tiger_test.txt:8:23: zz_district_ok is a district of type regular, not great_district
+    common/districts/zz_tiger_test.txt:2:1 (defined here)
+error validation common/scripted_effects/zz_tiger_test.txt:9:23: zz_district_special is a district of type special, not great_district
+    common/districts/zz_tiger_test.txt:35:2 (defined here)
 untidy duplicate-item common/districts/zz_tiger_test.txt:29:45: building zz_building_line is listed twice
     common/districts/zz_tiger_test.txt:29:28 (first one)
 untidy duplicate-item common/holdings/zz_tiger_test.txt:7:55: district zz_district_ok is listed twice

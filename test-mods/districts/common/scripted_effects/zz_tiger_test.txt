@@ -3,11 +3,10 @@
 	remove_district_type = zz_district_ok
 	build_random_district_building = { district = zz_district_ok }
 	add_special_district = zz_district_special
-	# OK: set_great_district takes other districts too
-	set_great_district = zz_district_special
 	# Mistakes: not a great, entrepot, trade post, special or duchy capital district, and an unknown
 	# district
 	add_great_district = zz_district_ok
+	set_great_district = zz_district_special
 	add_special_district_slot = zz_district_ok
 	add_entrepot_district = zz_district_ok
 	add_duchy_capital_district = zz_district_ok
