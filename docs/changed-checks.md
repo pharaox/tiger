@@ -200,7 +200,6 @@ Checks that existed before a game update and behave differently after it: relaxe
 | `county_potential_trade_good_modifier` in buildings accepts province modifiers too | relaxed | T72b; vanilla 1.21 (215 `trade_good_<good>_production_add` in tribal buildings) | `579217cb` |
 | Province history accepts `religion` (undocumented) | relaxed | vanilla 1.21 (267 provinces); T73b | `e6a29790` |
 | Holy site `faith_character_modifier` `name` needs no loc (see the `8ed3dc31` row) | relaxed | T74 (the game shows `HOLY_SITE_CHARACTER_MODIFIER_NAME` with or without it) | `abc852ae` |
-| `set_great_district` accepts any district, not only great districts | relaxed | vanilla 1.21 (`00_great_project_types.txt`, the Forbidden City); T77 | `abc852ae` |
 | Province history `province_size` must be at least 1 (0 was accepted) | tightened | binary ("Trying to set province size to invalid number"); T78 | `e6a29790` |
 | Landed titles: a property before `type` that the title type also sets is a warning | tightened | `_landed_titles.info` ("Any properties defined after this 'type = bla' definition will override"); T79 | `95f2a1a2` |
 | Character history `create_betrothal(_matrilineal)` accepts a character of the same gender | relaxed | T83 | `e6a29790` |
