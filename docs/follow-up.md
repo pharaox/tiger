@@ -90,7 +90,7 @@ Rewrite `ProvinceTerrains` and `ProvinceProperties` (`prov_terrain.rs`) to read 
 
 **Effort:** M. **Value:** M.
 
-89 modifiers in the tables have no loc in vanilla; 80 of the reported keys are the same as in V19. Investigate which really need loc (`SPECIAL_MODIF_LOC_TABLE`, generated ones) and which tiger reports wrongly.
+The static modifiers are done (1.21.2): `SPECIAL_MODIF_LOC_TABLE` has every key that differs from the modifier's name, and only the 13 `ai_` and 44 `subject_salary_` ones really have no loc. Left are the generated ones, e.g. `avar_opinion` or `archers_siege_value_mult`: find out which really need loc, and which tiger reports wrongly.
 
 ## F16. Reorder validators to `.info` order
 
@@ -633,3 +633,9 @@ The binary logs a `break_betrothal` without a betrothal, a character that is alr
 **Effort:** S. **Value:** L. **Vanilla:** 0. **Issue:** [amtep/tiger#395](https://github.com/amtep/tiger/issues/395). **Test:** none yet.
 
 The binary logs "Tried to set the district {} to level {} when its building chain does not go that far." and "Tried to set the district {} to a level less than 1.". Province history's `level` ("for the primary building line of the district") is the likely source, but the messages don't say so, and T90 showed that history skips other checks the binary has (district level requirements, slots, the district's building lines). Test a district `level` above its line's length in province history (e.g. `military_district` at level 5; its line has 4), then report it in `validate_district` (`prov_history.rs`) with `building_line` on the district's `primary_building`.
+
+## F117. The duration of `create_commission_trade_route` after 1.21.2
+
+**Effort:** S. **Value:** L. **Vanilla:** 0. **Issue:** none yet. **Test:** T92 (open).
+
+Tiger requires a duration (`validate_create_commission_trade_route`), because a route without one ended at once in 1.21.0 (T70f). The 1.21.2 docs say the duration "only sets how long until the merchant can freely cancel the contract, it doesn't expire on its own", so it may be optional now. The code has a `TODO: verify`. Run T92, then make the duration optional or replace the TODO.

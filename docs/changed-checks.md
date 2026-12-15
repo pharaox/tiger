@@ -221,3 +221,10 @@ Checks that existed before a game update and behave differently after it: relaxe
 | `remove_geographical_region` works in a situation sub-region (it took a situation), `add_travel_option` in a travel plan (it took a character), and `title_law_group_at_maximum_level` and `title_law_group_at_minimum_level` in a landed title (they took a character) | both | `effects.log` and `triggers.log` ("Supported Scopes", the same in 1.21.0.3); vanilla 1.21.1 (`remove_geographical_region` in `tgp_natural_disaster_events.txt` and `test_decision.txt`) | `b36a7c0a` |
 | Inspiration `is_valid` and `is_sponsor_valid` get their own scope context: scopes saved in the inspiration's effects are no longer known there, and reports point at the field | tightened | review of #389 (the game runs each separately) | `5c88b9f4` |
 | `move_budget_gold`, `move_budget_treasury`, `save_temporary_opinion_value_as`, `open_view_data`, `create_legend` and `trigger_situation_catalyst` written in another case get their own fields checked (e.g. `gold` was unknown in `Move_Budget_Gold`) | both | the effects table is looked up by lowercase name; review of #389 | `686e06e3` |
+
+## CK3 1.21.2
+
+| Change | Direction | Evidence | Commit |
+| --- | --- | --- | --- |
+| Great project `show_in_list` is reported as replaced by the trigger `is_shown_in_list` | both | 1.21.2 `_great_project_types.info`; vanilla agrees (it changed both its uses) | `d81aca88` |
+| 28 modifiers get their real loc key instead of `MOD_` plus their name, e.g. `MOD_MAX_PIETY_LEVEL` for `character_max_piety_level_add` (they were reported as missing loc) | relaxed | 1.21.2 localization and binary | `c96bfc9b` |

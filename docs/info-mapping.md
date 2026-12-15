@@ -1,6 +1,6 @@
 # `.info` files and the tiger code that validates them
 
-Every `.info` file in the CK3 game folder (216 in 1.21.1.1) and the tiger code that validates its folder. When an update changes an `.info` file, this says which validator to compare it with; when it adds one, add a row. Paths are under `src/ck3/data/` unless given in full. "not loaded" means tiger doesn't read the folder at all (see F6 in [follow-up.md](follow-up.md)).
+Every `.info` file in the CK3 game folder (216 in 1.21.2) and the tiger code that validates its folder. When an update changes an `.info` file, this says which validator to compare it with; when it adds one, add a row. Paths are under `src/ck3/data/` unless given in full. "not loaded" means tiger doesn't read the folder at all (see F6 in [follow-up.md](follow-up.md)).
 
 | .info | Tiger code |
 | --- | --- |

@@ -1773,3 +1773,14 @@ The 1.21.1 docs add forms that vanilla doesn't use. One session, each with a bog
 - Start the game and search `error.log` for `mixes land and naval`.
 - Outcomes: a line for `zz_t91_by_anchor` means `anchor_type` decides, one for `zz_t91_by_style` means `default_style` does, and only the control's means the id (or name). Then tiger reads that field of each listed type and reports a mix (#8 of the review). No line even for the control means the check needs another setup.
 - Result: **Done** (2026-12-06): the id decides, and id 1 is naval. In the first run only `zz_t91_control` logged "mixes land and naval" (at the main menu). A second run added `zz_t91_id1 = { id = 1 default_style = 0 color = { 0 0 1 } merge_with_types = { } anchor_sparsity = 1 anchor_type = 0 }` and `zz_t91_by_id` with `{ "dirtroad" "zz_t91_id1" }`, which logged it too. The duplicate id 1 itself logged nothing. This shows that id 1 is naval, but not that it is the only criterion: a copy of `naval_route` with another id (keeping `anchor_type = 1`, `default_style = 1` and `merge_with_types = { 1 }`) is untested, and the docs' "all land or all naval types" suggests there can be several. So tiger keeps its TODO (user's choice, no further test).
+
+## CK3 1.21.2: update (T92 and later)
+
+### T92. `create_commission_trade_route` without a duration after 1.21.2
+
+- Tiger requires the duration, because in T70f (1.21.0.3) a route without one was created without an error but "Ends in 0 days". The 1.21.2 docs changed: "The duration only sets how long until the merchant can freely cancel the contract, it doesn't expire on its own." The docs' example has a duration, and so does vanilla's only use.
+- Files: the test event of T70 (`zz_tiger_test5.70`, part f), with two routes to different markets or in two runs: the control with `years = 1`, then one without a duration. Both with `save_scope_as`.
+- Start as a merchant company head with a liege and run the event. For each route, log `is_commission_within_penalty_period` and look at the route in the trade window (its tooltip and whether it can be cancelled). Then let two months pass and check that both still exist.
+- Check `error.log` at load and after the event.
+- Outcomes: the route without a duration stays and can be cancelled freely (the duration is optional: use `validate_optional_duration`), or it ends, can't be cancelled, or logs an error (it stays mandatory, and the comment gets the new evidence).
+- Result: open.
