@@ -7,3 +7,6 @@
  zz_interaction_district_desc: "Interaction"
  zz_interaction_merchants: "Interaction"
  zz_interaction_merchants_desc: "Interaction"
+ zz_interaction_monopoly: "Interaction"
+ zz_interaction_monopoly_bad: "Interaction"
+ zz_interaction_monopoly_owned: "Interaction"

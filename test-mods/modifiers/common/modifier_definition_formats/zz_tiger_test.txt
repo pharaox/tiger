@@ -1,0 +1,9 @@
+﻿# OK: modifiers whose loc key isn't MOD_ plus their name
+character_max_piety_level_add = { decimals = 0 }
+character_opinion_from_high_prowess_add = { decimals = 1 }
+scheme_success_chance_max = { decimals = 0 }
+owned_contract_scheme_success_chance_add = { decimals = 1 }
+enemy_political_scheme_success_chance_growth_add = { decimals = 1 }
+
+# Mistake: a modifier without loc
+subject_salary_expense_gold_add = { decimals = 1 }

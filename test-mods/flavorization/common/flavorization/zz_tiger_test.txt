@@ -12,3 +12,18 @@ zz_flavor_bad = {
 	type = domicile
 	title_laws = { male_only_law }
 }
+
+# OK: only for titles of the holder's primary tier
+zz_flavor_primary_tier = {
+	type = title
+	tier = duchy
+	flavourization_rules = { only_primary_tier = yes }
+}
+
+# Mistakes: only_primary_tier isn't a bool, and it belongs in flavourization_rules
+zz_flavor_primary_tier_bad = {
+	type = title
+	tier = duchy
+	only_primary_tier = yes
+	flavourization_rules = { only_primary_tier = duchy }
+}

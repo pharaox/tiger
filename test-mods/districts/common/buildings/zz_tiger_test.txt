@@ -99,3 +99,7 @@ zz_building_great = {
 	great_project_type = gdp_republic_expand_great_plaza_project
 	cost = { gold = 10 }
 }
+
+# OK
+zz_building_unlocked = {
+}

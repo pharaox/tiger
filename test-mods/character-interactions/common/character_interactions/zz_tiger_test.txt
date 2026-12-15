@@ -89,3 +89,38 @@ zz_interaction_merchants = {
 	}
 	ai_potential = { is_ai = yes }
 }
+
+# OK: a trade monopoly target, and the triggers for it
+zz_interaction_monopoly = {
+	category = interaction_category_diplomacy
+	target_type = trade_monopoly
+	target_source = recipient
+	target_filter = trade_monopolies_in_owned_markets
+	can_be_picked_trade_monopoly = {
+		scope:target = {
+			is_dormant_monopoly = no
+			can_character_trade_in_monopoly = scope:actor
+		}
+	}
+	ai_frequency = 12
+}
+
+# Mistakes: the target is a trade monopoly, not a trade market, and an unknown target filter
+zz_interaction_monopoly_bad = {
+	category = interaction_category_diplomacy
+	target_type = trade_monopoly
+	target_filter = zz_trade_monopolies
+	can_be_picked_trade_monopoly = {
+		scope:target = { has_complete_trade_monopoly = no }
+	}
+	ai_frequency = 12
+}
+
+# OK: the other trade monopoly filter
+zz_interaction_monopoly_owned = {
+	category = interaction_category_diplomacy
+	target_type = trade_monopoly
+	target_source = actor
+	target_filter = owned_trade_monopolies
+	ai_frequency = 12
+}

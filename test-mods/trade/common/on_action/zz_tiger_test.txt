@@ -1,0 +1,9 @@
+﻿# The root is the trade monopoly. OK: a trade monopoly trigger. Mistake: a character effect
+on_trade_monopoly_reactivated = {
+	effect = {
+		if = {
+			limit = { is_dormant_monopoly = no }
+			add_gold = 1
+		}
+	}
+}

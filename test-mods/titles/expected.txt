@@ -10,6 +10,7 @@ error range history/provinces/zz_tiger_test.txt:41:18: should be between 1 and 1
 error range history/provinces/zz_tiger_test.txt:7:18: should be between 1 and 12 (inclusive)
 error title-tier common/landed_titles/zz_tiger_test.txt:35:19: market capital must be a barony
 error unknown-field common/scripted_effects/zz_tiger_test.txt:12:10: unknown token `zz_no_such_type`
+error unknown-field common/scripted_triggers/zz_tiger_test.txt:10:26: unknown token `zz_no_such_holding`
 error validation common/landed_titles/zz_tiger_test.txt:12:1: county with no baronies!
 error validation common/landed_titles/zz_tiger_test.txt:27:2: `market_capital = ` is only for duchies
 error validation history/characters/zz_tiger_test.txt:50:16: expected 4 numbers
@@ -36,4 +37,7 @@ warning conflict common/landed_titles/zz_tiger_test.txt:52:2: `definite_form` be
 warning history history/characters/zz_tiger_test.txt:12:3: only one betrothal can be created per date entry
     history/characters/zz_tiger_test.txt:11:3 (first one)
 warning missing-localization common/landed_titles/zz_tiger_test.txt:59:1: missing english localization key d_zz_no_adj_adj
+warning missing-localization common/scripted_effects/zz_tiger_test.txt:30:49: missing english localization key zz_no_such_name
+warning scopes common/scripted_effects/zz_tiger_test.txt:31:2: `set_title_name_custom_text` is for landed title but scope seems to be character
+    common/scripted_effects/zz_tiger_test.txt:28:2 (scope was deduced from `primary_title` here)
 warning title-tier common/landed_titles/zz_tiger_test.txt:41:19: market capital `b_aksum` is not in de jure `d_zz_duchy_2`

@@ -13,3 +13,6 @@
  zz_building_great: "Building"
  building_type_zz_building_great: "Building"
  zz_modifier: "Modifier"
+ zz_district_unlocked: "District"
+ zz_building_unlocked: "Building"
+ building_type_zz_building_unlocked: "Building"

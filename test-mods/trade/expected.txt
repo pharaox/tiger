@@ -31,6 +31,7 @@ error range gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:36:20:
 error range gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:42:12: should be at least 0 (inclusive)
 error title-tier common/trade/county_potential_trade_goods/zz_tiger_test.txt:6:3: expected a county
 error unknown-field common/scripted_effects/zz_tiger_test.txt:21:18: unknown token `trade_good_grain`
+error unknown-field common/scripted_triggers/zz_tiger_test.txt:20:24: unknown token `maybe`
 error unknown-field common/scripted_triggers/zz_tiger_test.txt:6:46: unknown token `zz_no_such_category`
 error unknown-field common/trade/trade_good_categories/zz_tiger_test.txt:40:3: unknown field `zz_good_ok`
 error unknown-field common/trade_tasks/zz_tiger_test.txt:11:3: unknown field `awful`
@@ -68,4 +69,9 @@ warning missing-localization common/trade/trade_good_types/zz_tiger_test.txt:8:1
 warning missing-localization common/trade/trade_good_types/zz_tiger_test.txt:8:1: missing english localization key zz_good_bad_desc
 warning missing-localization common/trade/trade_market_toll_levels/zz_tiger_test.txt:14:1: missing english localization key zz_toll_bad
 warning missing-localization common/trade_tasks/zz_tiger_test.txt:2:1: missing english localization key zz_task_gui_name
+warning scopes common/on_action/zz_tiger_test.txt:6:4: `add_gold` is for character but scope seems to be trade monopoly
+    common/on_action/zz_tiger_test.txt:2:1 (scope was supplied by the game engine)
+warning scopes common/scripted_triggers/zz_tiger_test.txt:21:36: `trade_good_type:trade_good_wine` produces trade good type but expected character
+warning scopes common/scripted_triggers/zz_tiger_test.txt:22:2: `is_commission_within_penalty_period` is for trade route but scope seems to be trade monopoly
+    common/scripted_triggers/zz_tiger_test.txt:20:2 (scope was deduced from `is_dormant_monopoly` here)
 warning unneeded gfx/map/spline_network/trade_route_entities/zz_tiger_test.txt:26:4: `count` has no effect with `path_offset`

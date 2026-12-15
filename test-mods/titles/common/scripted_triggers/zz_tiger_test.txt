@@ -2,3 +2,10 @@
 zz_tiger_test_title_trigger = {
 	exists = title_type:zz_no_such_type
 }
+
+# OK: a holding type key and a holding type scope. Mistake: an unknown holding type
+zz_tiger_test_holding_type_trigger = {
+	can_hold_holding_type = castle_holding
+	can_hold_holding_type = holding_type:city_holding
+	can_hold_holding_type = zz_no_such_holding
+}

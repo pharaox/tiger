@@ -5,3 +5,19 @@ zz_tiger_test_trade_trigger = {
 	exists = trade_good_category:zz_no_such_category
 	is_trade_monopoly_for_trade_good_category = zz_no_such_category
 }
+
+# OK: the trade triggers of 1.21.2
+zz_tiger_test_monopoly_trigger = {
+	is_dormant_monopoly = no
+	can_character_trade_in_monopoly = scope:zz_character
+}
+zz_tiger_test_commission_trigger = {
+	is_commission_within_penalty_period = yes
+}
+
+# Mistakes: not a bool, a trade good instead of a character, and a trade route trigger for a monopoly
+zz_tiger_test_monopoly_bad_trigger = {
+	is_dormant_monopoly = maybe
+	can_character_trade_in_monopoly = trade_good_type:trade_good_wine
+	is_commission_within_penalty_period = yes
+}

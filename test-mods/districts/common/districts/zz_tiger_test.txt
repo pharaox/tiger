@@ -3,6 +3,7 @@ zz_district_ok = {
 	primary_building = zz_building_ok
 	buildings = { zz_building_line }
 	unlocked_by = guild_district
+	district_track = rural
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/gdp_artisans_street_asia_crowd.dds"
 	}
@@ -23,11 +24,12 @@ zz_district_bad = {
 }
 
 # Mistakes: vanilla's primary building of guild_district, which is also listed here, a building
-# listed twice, an upgrade listed, and an unknown unlocking district
+# listed twice, an upgrade listed, an unknown unlocking district, and an unknown track
 zz_district_lists = {
 	primary_building = pb_guild_01
 	buildings = { pb_guild_01 zz_building_line zz_building_line pb_guild_02 }
 	unlocked_by = zz_no_such_district
+	district_track = zz_no_such_track
 }
 
 # Mistake: zz_building_line is also in the regular zz_district_ok
@@ -43,4 +45,15 @@ zz_district_great = {
 	primary_building = zz_building_great
 	can_rebuild = { always = yes }
 	rebuild_cost = { gold = 10 }
+	district_track = standard
+}
+
+# Mistake: an unknown district in the list of unlocking districts; the rest is OK
+zz_district_unlocked = {
+	primary_building = zz_building_unlocked
+	unlocked_by = {
+		guild_district
+		zz_no_such_district
+	}
+	district_track = urban
 }

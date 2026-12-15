@@ -22,3 +22,11 @@
 		name = zz_tiger_test_title_name
 	}
 }
+
+# OK: a name without an `_adj` key, since the adjective is the same as the name
+zz_tiger_test_title_name_effect = {
+	primary_title = { set_title_name_custom_text = zz_tiger_test_title_name }
+	# Mistakes: an unknown key, and a character instead of a title
+	primary_title = { set_title_name_custom_text = zz_no_such_name }
+	set_title_name_custom_text = zz_tiger_test_title_name
+}

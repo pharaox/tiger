@@ -1,0 +1,20 @@
+﻿# OK: all the documented scopes of is_shown_in_list
+zz_project_ok = {
+	icon = "gfx/interface/icons/great_projects/_default.dds"
+	is_shown_in_list = {
+		is_ai = no
+		scope:province = { is_coastal = yes }
+		exists = scope:great_project.var:zz_var
+		scope:owner = { is_ai = no }
+		scope:founder = { is_ai = no }
+	}
+}
+
+# Mistakes: scope:founder_heir, which is_shown_in_list doesn't have, and the field it replaces
+zz_project_bad = {
+	icon = "gfx/interface/icons/great_projects/_default.dds"
+	is_shown_in_list = {
+		scope:founder_heir = { is_ai = no }
+	}
+	show_in_list = no
+}

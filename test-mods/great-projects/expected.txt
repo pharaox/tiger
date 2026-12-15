@@ -1,0 +1,7 @@
+error strict-scopes common/great_projects/types/zz_tiger_test.txt:17:3: scope:founder_heir might not be available here
+    common/great_projects/types/zz_tiger_test.txt:16:2 (scopes initialized here)
+error validation common/great_projects/types/zz_tiger_test.txt:19:2: `show_in_list` has been replaced by is_shown_in_list
+tips suggest-localization common/great_projects/types/zz_tiger_test.txt:14:1: you can define localization `great_project_name_possessive_zz_project_bad`
+tips suggest-localization common/great_projects/types/zz_tiger_test.txt:14:1: you can define localization `great_project_name_zz_project_bad`
+tips suggest-localization common/great_projects/types/zz_tiger_test.txt:2:1: you can define localization `great_project_name_possessive_zz_project_ok`
+tips suggest-localization common/great_projects/types/zz_tiger_test.txt:2:1: you can define localization `great_project_name_zz_project_ok`
