@@ -226,5 +226,5 @@ Checks that existed before a game update and behave differently after it: relaxe
 
 | Change | Direction | Evidence | Commit |
 | --- | --- | --- | --- |
-| Great project `show_in_list` is reported as replaced by the trigger `is_shown_in_list` | both | 1.21.2 `_great_project_types.info`; vanilla agrees (it changed both its uses) | `d81aca88` |
-| 28 modifiers get their real loc key instead of `MOD_` plus their name, e.g. `MOD_MAX_PIETY_LEVEL` for `character_max_piety_level_add` (they were reported as missing loc) | relaxed | 1.21.2 localization and binary | `c96bfc9b` |
+| Great project `show_in_list` is reported as replaced by the trigger `is_shown_in_list` | both | 1.21.2 `_great_project_types.info`; vanilla agrees (it changed both its uses) | `3b8b8a98` |
+| 28 modifiers get their real loc key instead of `MOD_` plus their name, e.g. `MOD_MAX_PIETY_LEVEL` for `character_max_piety_level_add` (they were reported as missing loc) | relaxed | 1.21.2 localization and binary | `9ead4a83` |
